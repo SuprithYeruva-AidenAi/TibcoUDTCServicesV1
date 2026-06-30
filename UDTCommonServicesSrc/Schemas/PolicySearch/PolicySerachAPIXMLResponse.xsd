@@ -1,0 +1,92 @@
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="JSON">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="contracts" maxOccurs="unbounded" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element type="xs:string" minOccurs="0" name="contract_number"/>
+              <xs:element type="xs:string" minOccurs="0" name="product_name"/>
+              <xs:element type="xs:string" minOccurs="0" name="source_system"/>
+              <xs:element type="xs:string" minOccurs="0" name="contract_status"/>
+              <xs:element type="xs:string" minOccurs="0" name="contract_date"/>
+              <xs:element type="xs:string" minOccurs="0" name="plan_type"/>
+              <xs:element type="xs:string" minOccurs="0" name="line_of_business"/>
+              <xs:element type="xs:string" minOccurs="0" name="gom_control_number"/>
+              <xs:element type="xs:string" minOccurs="0" name="list_bill_number"/>
+              <xs:element type="xs:string" minOccurs="0" name="case_number"/>
+              <xs:element type="xs:string" minOccurs="0" name="team_code"/>
+              <xs:element name="related_parties" maxOccurs="unbounded" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" minOccurs="0" name="role"/>
+                    <xs:element name="party" maxOccurs="1" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                        	<xs:element type="xs:string" minOccurs="0"
+                        		name="enterprise_party_id" />
+                        	<xs:element type="xs:string" minOccurs="0"
+                        		name="unified_party_id" />
+                        	<xs:element type="xs:string" minOccurs="0"
+                        		name="party_type" />
+					      	<xs:element type="xs:string" minOccurs="0" name="prefix" />
+					      	<xs:element type="xs:string" minOccurs="0" name="first_name" />
+					      	<xs:element type="xs:string" minOccurs="0" name="middle_name" />
+					      	<xs:element type="xs:string" minOccurs="0" name="last_name" />
+					      	<xs:element type="xs:string" minOccurs="0" name="suffix" />
+                        	<xs:element type="xs:string" minOccurs="0"
+                        		name="organization_name" />
+                        	<xs:element type="xs:string" minOccurs="0"
+                        		name="tax_id" />
+                        	<xs:element type="xs:string" minOccurs="0"
+                        		name="date_of_birth" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="related_agents" maxOccurs="unbounded" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" minOccurs="0" name="role"/>
+                    <xs:element name="agent" maxOccurs="1" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" minOccurs="0" name="agent_writing_code"/>
+                          <xs:element type="xs:string" minOccurs="0" name="agent_type"/>
+                          <xs:element type="xs:string" minOccurs="0" name="prefix"/>
+                          <xs:element type="xs:string" minOccurs="0" name="first_name"/>
+                          <xs:element type="xs:string" minOccurs="0" name="middle_name"/>
+                          <xs:element type="xs:string" minOccurs="0" name="last_name"/>
+                          <xs:element type="xs:string" minOccurs="0" name="suffix"/>
+                          <xs:element type="xs:string" minOccurs="0" name="organization_name"/>
+                          <xs:element type="xs:string" minOccurs="0" name="tax_id"/>
+                          <xs:element type="xs:string" minOccurs="0" name="producer_code"/>
+                          <xs:element type="xs:string" minOccurs="0" name="producer_id"/>
+                          <xs:element type="xs:string" minOccurs="0" name="writing_code_active"/>
+                          <xs:element type="xs:string" minOccurs="0" name="writing_code_termination_date"/>
+                          <xs:element type="xs:string" minOccurs="0" name="enterprise_party_id"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="page" maxOccurs="1" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element type="xs:string" minOccurs="0" name="number"/>
+              <xs:element type="xs:string" minOccurs="0" name="size"/>
+              <xs:element type="xs:string" minOccurs="0" name="total_elements"/>
+              <xs:element type="xs:string" minOccurs="0" name="total_pages"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

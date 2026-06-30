@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/WorkItemRequest" xmlns:tns="http://www.example.org/WorkItemRequest" elementFormDefault="qualified">
+
+    <element name="WorkItemRequest" type="tns:WorkItemRequestType" nillable="true"></element>
+    
+    <complexType name="WorkItemRequestType">
+    	<sequence>
+    		<element name="requestHeader" type="tns:requestHeaderType"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyNumber" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="sourceSystem" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="workItemName" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="teamName" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="comments" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="uploadedFilesList"
+    			type="tns:uploadedFileListType" maxOccurs="unbounded"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="IsRush" type="boolean" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="requestHeaderType">
+    	<sequence>
+    		<element name="appName" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="requestId" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="userName" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="uploadedFileListType">
+    	<sequence>
+    		<element name="fileName" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="type" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="content" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+</schema>

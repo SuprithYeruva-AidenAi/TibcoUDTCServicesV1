@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:tns="http://www.example.com/namespaces/tns/1501586344101" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.example.com/namespaces/tns/1501586344101">
+  <xsd:element name="UpdateAddrRequest"
+  	type="tns:UpdateAddrRequestType">
+
+  </xsd:element>
+
+  <xsd:complexType name="UpdateAddrRequestType">
+  	<xsd:sequence>
+  		<xsd:element name="requestHeader"
+  			type="tns:requestHeaderType">
+  		</xsd:element>
+  		<xsd:element name="updateAddressDetails"
+  			type="tns:updateAddressDetailsType" maxOccurs="unbounded" minOccurs="1">
+  		</xsd:element>
+
+
+
+
+
+
+
+  	</xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="requestHeaderType">
+  	<xsd:sequence>
+  		<xsd:element name="appName" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  		<xsd:element name="requestId" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  		<xsd:element name="userName" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  	</xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="addressesType">
+  	<xsd:sequence>
+  		<xsd:element name="addressLine1" type="xsd:string" nillable="true" maxOccurs="1" minOccurs="0"></xsd:element>
+  		<xsd:element name="addressLine2" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  		<xsd:element name="addressLine3" type="xsd:string" nillable="true" maxOccurs="1" minOccurs="0"></xsd:element>
+  		<xsd:element name="addressType" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  		<xsd:element name="city" type="xsd:string" nillable="true" maxOccurs="1" minOccurs="0"></xsd:element>
+  		<xsd:element name="country" type="xsd:string" nillable="true" maxOccurs="1" minOccurs="0"></xsd:element>
+  		<xsd:element name="postalCode" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  		<xsd:element name="state" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  		<xsd:element name="addressBlob" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  		<xsd:element name="flipIndicator" type="xsd:string" nillable="true" maxOccurs="1" minOccurs="0"></xsd:element>
+  		<xsd:element name="clientLocationNumberDI"
+  			type="xsd:string" nillable="true" maxOccurs="1" minOccurs="0">
+  		</xsd:element>
+  		<xsd:element name="phoneNumber" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  	</xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="updateAddressDetailsType">
+  	<xsd:sequence>
+  		<xsd:element name="policyNumber" type="xsd:string"
+  			nillable="true" maxOccurs="1" minOccurs="0">
+  		</xsd:element>
+  		<xsd:element name="taxId" type="xsd:string" nillable="true" maxOccurs="1" minOccurs="0"></xsd:element>
+  		<xsd:element name="ownerName" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  		<xsd:element name="clientReferenceNumberDI"
+  			type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="lineOfBusiness" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  		<xsd:element name="sourceSystem" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  		<xsd:element name="isWorkItemType" type="xsd:string" maxOccurs="1" minOccurs="0" nillable="true"></xsd:element>
+  		<xsd:element name="addresses" type="tns:addressesType" maxOccurs="unbounded" minOccurs="0" nillable="true"></xsd:element>
+  	</xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

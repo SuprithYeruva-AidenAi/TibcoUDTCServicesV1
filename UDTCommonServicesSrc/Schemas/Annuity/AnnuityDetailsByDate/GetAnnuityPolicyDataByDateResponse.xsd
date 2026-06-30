@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:Q1="http://www.example.org/annuityPolicyDetailsSchema" xmlns:tns="http://www.example.org/GetAnnuityPolicyDataByDateResponse" elementFormDefault="qualified" targetNamespace="http://www.example.org/GetAnnuityPolicyDataByDateResponse">
+
+    <import namespace="http://www.example.org/annuityPolicyDetailsSchema" schemaLocation="AnnuityPolicyDetails.xsd"/>
+    <element name="annuityDetailsByDateResponse"
+    	type="tns:annuityDetailsByDateResponseType">
+    </element>
+
+    <complexType name="annuityDetailsByDateResponseType">
+    	<sequence>
+    		<element maxOccurs="1" minOccurs="0" name="status" type="tns:statusType"/>
+    		<element maxOccurs="1" minOccurs="0"
+    			name="annuityPolicyDetails" type="Q1:annuityPolicyDetailsType">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="statusType">
+    	<sequence>
+    		<element maxOccurs="1" minOccurs="1" name="statusCode" type="string"/>
+    		<element maxOccurs="1" minOccurs="1" name="statusMessage" type="string"/>
+    	</sequence>
+    </complexType>
+</schema>

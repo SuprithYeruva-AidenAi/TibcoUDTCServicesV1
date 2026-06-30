@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://tns.tibco.com/bw/json/1517567686705" elementFormDefault="qualified" targetNamespace="http://tns.tibco.com/bw/json/1517567686705">
+  <complexType name="QuoteElementType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="AllocationOptionsAllowed" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="AllocationOptionsElected" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="CDSC" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="CommutedValueIdentifier" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="ContractFee" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="ContractNumber" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="ContractValue" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="CostBasisAggregated" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="CostBasisVerified" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="CoverageSequence" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="CurrentCostBasis" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="HasD33Data" type="boolean" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="PenaltyFreeAmount" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="PolicySequence" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="PremiumTax" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="RiderFee" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="TotalPremiums" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="TotalPriorWithdrawals" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="TotalSurrenderCharge" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="ValueDate" type="string" nillable="true"/>   
+     </sequence>
+  </complexType>
+  <element name="QuoteElement" type="tns:QuoteElementType" nillable="true"/>
+</schema>

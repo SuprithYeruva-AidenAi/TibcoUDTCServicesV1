@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/LastBusinessDay" xmlns:tns="http://www.example.org/LastBusinessDay" elementFormDefault="qualified">
+
+    <element name="lastBusinessDay" type="tns:lastBusinessDayType" nillable="true"></element>
+
+    <complexType name="lastBusinessDayType">
+    	<sequence>
+    		<element name="lastBusinessDay" type="date" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="requestId" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+</schema>

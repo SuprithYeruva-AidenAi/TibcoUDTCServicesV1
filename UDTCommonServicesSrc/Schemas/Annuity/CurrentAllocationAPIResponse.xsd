@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://tns.tibco.com/bw/json/1505478167338" elementFormDefault="qualified" targetNamespace="http://tns.tibco.com/bw/json/1505478167338">
+  <complexType name="CurrentAllocationJsonElementType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="AllocationPercent" type="double"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="CoverageSequence" type="integer"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="PolicySequence" type="integer"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Fund">
+        <complexType>
+          <sequence>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="AssetClass" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="CurrentInterestRate" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="EffectiveStartDate" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="EffectiveEndDate" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="FixedFundSequence" type="integer"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="FundType" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="ID" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="LongName" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="PayoutValue" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="PercentOfTotal" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="ShortName" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="Type" type="integer"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="UnitValue" type="double"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="Units" type="double"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="Value" type="double"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="ValueDate" type="string"/>
+          </sequence>
+        </complexType>
+      </element>
+    </sequence>
+  </complexType>
+  <element name="CurrentAllocationJsonElement" type="tns:CurrentAllocationJsonElementType"/>
+  <complexType name="CurrentAllocationJsonElementArrayType">
+    <sequence>
+      <element maxOccurs="unbounded" minOccurs="0" ref="tns:CurrentAllocationJsonElement"/>
+    </sequence>
+  </complexType>
+  <element name="CurrentAllocationJsonElementArray" type="tns:CurrentAllocationJsonElementArrayType"/>
+</schema>

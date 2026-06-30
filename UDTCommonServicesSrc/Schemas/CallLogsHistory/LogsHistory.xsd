@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/LogsHistory" xmlns:tns="http://www.example.org/LogsHistory" elementFormDefault="qualified">
+
+    <element name="LogsHistoryInput" type="tns:LogsHistoryInputType"></element>
+    
+    <complexType name="LogsHistoryInputType">
+    	<sequence>
+    		<element name="RequestId" type="string"></element>
+    		<element name="ContractNumber" type="string"></element>
+    	</sequence>
+    </complexType>
+</schema>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/SourceSystemLOB" xmlns:tns="http://www.example.org/SourceSystemLOB" elementFormDefault="qualified">
+
+
+
+    <element name="systemData" type="tns:systemData"></element>
+    
+    <complexType name="systemData">
+    	<sequence>
+    		<element name="MapSystemLOB" type="tns:MapSystemLOB" maxOccurs="unbounded" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="MapSystemLOB">
+    	<sequence>
+    		<element name="LOB" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="sourceSystem" type="string" maxOccurs="1" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="getLOB">
+    	<sequence>
+    		<element ref="tns:getLOB"></element>
+    	</sequence>
+    </complexType>
+    <element name="getLOB" type="tns:getLOBData"></element>
+
+    <complexType name="getLOBData">
+    	<sequence>
+    		<element name="LOB" type="string" maxOccurs="1" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+
+    <element name="getLOBInput" type="tns:getLOBInput"></element>
+    
+    <complexType name="getLOBInput">
+    	<sequence>
+    		<element name="RequestID" type="string"></element>
+    		<element name="sourceSystem" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+</schema>

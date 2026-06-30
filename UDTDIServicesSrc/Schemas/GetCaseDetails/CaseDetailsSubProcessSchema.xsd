@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/CaseDetailsSchema" xmlns:tns="http://www.example.org/CaseDetailsSchema" elementFormDefault="qualified">
+
+    <element name="input" type="tns:CaseDetailsSubProcessInput"></element>
+    
+    <element name="output" type="string"></element>
+
+    <complexType name="CaseDetailsSubProcessInput">
+    	<sequence>
+    		<element name="requestId" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="caseNumber" type="string" maxOccurs="1" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+</schema>

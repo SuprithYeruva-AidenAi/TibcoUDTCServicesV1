@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:http="http://xsd.tns.tibco.com/bw/models/sharedresource/httpclient" xmlns:id="http://www.tibco.com/ws/2013/11/identity" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmlns:sca_ext="http://www.tibco.com/ns/sca/201311" xmlns:sslclient="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/sslclient" xmlns:subject="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/identity/subject" xmi:id="_1tp3cXBsEee6n7iGwW0HgA" name="UDTCommon.HttpClientResourceAnnuity" type="http:HttpClientConfiguration">
+  <identitySet xmi:id="_st7YkHEKEee6n7iGwW0HgA" appliesTo="namedResource" name="HttpClientIdentitySet" provides="confidentiality">
+    <sca_ext:intentMap xmi:id="_st7YkXEKEee6n7iGwW0HgA" provides="sca_ext:confidentiality">
+      <sca_ext:qualifier xmi:id="_st7YknEKEee6n7iGwW0HgA" name="transport">
+        <id:IdentityReference xmi:id="_st_qAHEKEee6n7iGwW0HgA" URI="UDTCommon.AnnuityIdentityProvider" type="subject:SubjectConfiguration"/>
+        <id:IdentityReference xmi:id="_bJzpQIvfEeesorPZ9_GuOQ" URI="UDTCommon.SampleSSLClientResource" type="sslclient:SSLClientConfiguration"/>
+      </sca_ext:qualifier>
+    </sca_ext:intentMap>
+  </identitySet>
+  <jndi:configuration xsi:type="http:HttpClientConfiguration" xmi:id="_1tqegHBsEee6n7iGwW0HgA" httpClientVersion="httpcomponents">
+    <substitutionBindings xmi:id="_H_fFsE68EeiSctixyM7vqA" template="useSingleThreadConnectionManager" propName="/APISettings/HTTPClient/DisableConnectionPooling"/>
+    <substitutionBindings xmi:id="_IgJiwE68EeiSctixyM7vqA" template="maxTotalConnections" propName="/APISettings/HTTPClient/MaximumTotalConnections"/>
+    <substitutionBindings xmi:id="_JX97kE68EeiSctixyM7vqA" template="maxTotalConnectionsPerHost" propName="/APISettings/HTTPClient/MaximumTotalConnectionsPerHost"/>
+    <substitutionBindings xmi:id="_PblD0E68EeiSctixyM7vqA" template="idleConnectionTimeout" propName="/APISettings/HTTPClient/IdleConnectionTimeout"/>
+    <tcpDetails xmi:id="_1tqegXBsEee6n7iGwW0HgA">
+      <substitutionBindings xmi:id="_sOXyQJksEeeSf_-IbIRwRQ" template="host" propName="/Annuity/MAMHost"/>
+      <substitutionBindings xmi:id="_udLMIJksEeeSf_-IbIRwRQ" template="port" propName="/Annuity/MAMPort"/>
+      <substitutionBindings xmi:id="_9HTbME67EeiSctixyM7vqA" template="connectionTimeout" propName="/APISettings/HTTPClient/ConnectionTimeout"/>
+      <substitutionBindings xmi:id="_BruBkE68EeiSctixyM7vqA" template="soTimeout" propName="/APISettings/HTTPClient/SocketTimeout"/>
+    </tcpDetails>
+  </jndi:configuration>
+</jndi:namedResource>

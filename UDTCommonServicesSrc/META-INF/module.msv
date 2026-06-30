@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<msv:DocumentRoot xmlns:msv="http://tns.tibco.com/bw/model/core/moduleSV">
+  <moduleSharedVariables>
+    <moduleSharedVariable name="LifeTranslationSPoutput" type="{http://www.example.org/LifeTranslation}resultSet" description="Shared variable configuration to fetch Translated values from Data base." initialValueMode="none"/>
+    <moduleSharedVariable name="InvokeTranslationLock" type="{http://www.w3.org/2001/XMLSchema}string" initialValueMode="none"/>
+    <moduleSharedVariable name="ArrayOutput" type="JSON" initialValueMode="none"/>
+    <moduleSharedVariable name="AgentArray" type="{AgentsSharedVariable}JSON" initialValueMode="none" initialValue=""/>
+    <moduleSharedVariable name="FutureAllocation" type="{FutureAllocation}JSON" initialValueMode="none"/>
+    <moduleSharedVariable name="CurrentAllocation" type="{CurrentAllocation}JSON" initialValueMode="none"/>
+  </moduleSharedVariables>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="http://www.example.org/LifeTranslation" location="../Schemas/PolicyCommonSchemas/LifeTranslation.xsd"/>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="" location="../Schemas/Annuity/PeopleAPIResponse.xsd"/>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="" location="../Schemas/Annuity/APIXMLResponse/AgentsAPIXMLResponse.xsd"/>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="AgentsSharedVariable" location="../Schemas/Annuity/APIXMLResponse/AgentsAPIXMLSharedVariableResponse.xsd"/>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="" location="../Schemas/Annuity/APIXMLResponse/FutureAllocationAPIXMLResponse.xsd"/>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="" location="../Schemas/Annuity/APIXMLResponse/CurrentAllocationAPIXMLResponse.xsd"/>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="" location="../Schemas/Annuity/APIXMLResponse/DeathBenefitQuoteAPIXMLResponse.xsd"/>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="" location="../Schemas/Annuity/APIXMLResponse/LegalHoldAPIXMLResponse.xsd"/>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="FutureAllocation" location="../Schemas/Annuity/APIXMLResponse/FutureAllocationAPIXMLResponse.xsd"/>
+  <import importType="http://www.w3.org/2001/XMLSchema" namespace="CurrentAllocation" location="../Schemas/Annuity/APIXMLResponse/CurrentAllocationAPIXMLResponse.xsd"/>
+</msv:DocumentRoot>

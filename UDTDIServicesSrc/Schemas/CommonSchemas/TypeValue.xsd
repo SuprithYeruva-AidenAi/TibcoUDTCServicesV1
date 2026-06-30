@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/TypeValue" xmlns:tns="http://www.example.org/TypeValue" elementFormDefault="qualified">
+
+    <element name="amount" type="tns:typeValuePair" nillable="true"></element>
+    
+    <complexType name="typeValuePair">
+    	<sequence>
+    		<element name="type" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="value" type="decimal" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <element name="percentage" type="tns:typeValuePair" nillable="true"></element>
+</schema>

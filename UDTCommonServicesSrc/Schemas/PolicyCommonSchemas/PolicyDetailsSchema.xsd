@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/PolicyDetailsSchema" xmlns:tns="http://www.example.org/PolicyDetailsSchema" elementFormDefault="qualified" xmlns:Q1="http://www.example.org/agentSchema" xmlns:Q2="http://www.example.org/PartySchema">
+
+    <import schemaLocation="PartySchema.xsd" namespace="http://www.example.org/PartySchema"></import>
+    <import schemaLocation="agentSchema.xsd" namespace="http://www.example.org/agentSchema"></import>
+    <element name="policyDetails" type="tns:policyDetailsType"></element>
+    
+    <complexType name="policyDetailsType">
+    	<sequence>
+
+    		<element nillable="true" name="contractDate" type="date"
+    			maxOccurs="1" minOccurs="1">
+    		</element>
+    		<element nillable="true" name="policyNumber" type="string"
+    			maxOccurs="1" minOccurs="1">
+    		</element>
+    		<element nillable="true" name="policyStatus" type="string"
+    			maxOccurs="1" minOccurs="1">
+    		</element>
+
+
+
+
+    		<element nillable="true" name="agents"
+    			type="Q1:agentElementsType" maxOccurs="unbounded"
+    			minOccurs="0">
+    		</element>
+    		<element nillable="true" name="parties"
+    			type="Q2:partyElementsType" maxOccurs="unbounded"
+    			minOccurs="0">
+    		</element>
+
+
+
+    		<element nillable="true" name="specialHandlingIndicator"
+    			type="string" maxOccurs="1" minOccurs="1">
+    		</element>
+
+    		<element name="SpecialHandling"
+    			type="tns:SpecialHandlngType" maxOccurs="unbounded" minOccurs="0" nillable="true">
+    		</element>
+    		<element nillable="true" name="asOfDate" type="date"
+    			maxOccurs="1" minOccurs="1">
+    		</element>
+
+
+    		<element name="issueDate" type="date" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="SpecialHandlngType">
+    	<sequence>
+            <element name="type" type="string" maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+            <element name="notes" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+</schema>

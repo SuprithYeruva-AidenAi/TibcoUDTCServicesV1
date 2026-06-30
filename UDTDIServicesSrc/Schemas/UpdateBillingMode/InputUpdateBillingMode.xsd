@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/InputUpdateBillingMode" xmlns:tns="http://www.example.org/InputUpdateBillingMode" elementFormDefault="qualified">
+
+    <element name="RequestUpdateBillingMode" type="tns:RequestUpdateBillingModeType"></element>
+    
+    <complexType name="RequestUpdateBillingModeType">
+    	<sequence>
+    		<element name="requestHeader" type="tns:requestHeader" maxOccurs="1" minOccurs="1"></element>
+    		<element name="policyNumber" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="billingFrequency" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="billingMethod" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="institutionType" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="pacNumber" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="shouldSuppressRepayment" type="boolean" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="isNewArrangement" type="boolean" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="groupNumber" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="listBillNumber" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="effectiveDate" type="dateTime" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="billAnniversary" type="dateTime" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="paidToDate" type="dateTime" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="billingToDate" type="dateTime" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="requestHeader">
+    	<sequence>
+    		<element name="appName" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="requestNo" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="userName" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    	</sequence>
+    </complexType>
+</schema>

@@ -1,0 +1,146 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "CheckByPhone",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/di/checkByPhone" : {
+      "post" : {
+        "summary" : "",
+        "description" : "Create a new item",
+        "operationId" : "createItem",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "body",
+          "in" : "body",
+          "description" : "",
+          "schema" : {
+            "$ref" : "#/definitions/cbpInputData"
+          },
+          "required" : true
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a cbpReturnData to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/cbpReturnData"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "cbpReturnData" : {
+      "type" : "object",
+      "required" : [ "cbpReturnMessage", "cbpBankName", "status" ],
+      "properties" : {
+        "status" : {
+          "$ref" : "#/definitions/statusType"
+        },
+        "cbpBankName" : {
+          "type" : "string"
+        },
+        "cbpReturnMessage" : {
+          "type" : "string"
+        }
+      }
+    },
+    "statusType" : {
+      "type" : "object",
+      "required" : [ "statusMessage", "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    },
+    "cbpInputData" : {
+      "type" : "object",
+      "required" : [ "requestHeader" ],
+      "properties" : {
+        "requestHeader" : {
+          "$ref" : "#/definitions/requestHeaderType"
+        },
+        "routingNumber" : {
+          "type" : "string"
+        },
+        "accountNumber" : {
+          "type" : "string"
+        },
+        "policyNumber1" : {
+          "type" : "string"
+        },
+        "policyNumberAmount1" : {
+          "type" : "integer"
+        },
+        "groupNumber1" : {
+          "type" : "string"
+        },
+        "groupNumberAmount1" : {
+          "type" : "integer"
+        },
+        "policyNumber2" : {
+          "type" : "string"
+        },
+        "policyNumberAmount2" : {
+          "type" : "integer"
+        },
+        "groupNumber2" : {
+          "type" : "string"
+        },
+        "groupNumberAmount2" : {
+          "type" : "integer"
+        },
+        "policyNumber3" : {
+          "type" : "string"
+        },
+        "policyNumberAmount3" : {
+          "type" : "integer"
+        },
+        "groupNumber3" : {
+          "type" : "string"
+        },
+        "groupNumberAmount3" : {
+          "type" : "integer"
+        },
+        "policyNumber4" : {
+          "type" : "string"
+        },
+        "policyNumberAmount4" : {
+          "type" : "integer"
+        },
+        "policyNumber5" : {
+          "type" : "string"
+        },
+        "policyNumberAmount5" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "requestHeaderType" : {
+      "type" : "object",
+      "required" : [ "appName", "requestNo", "userName" ],
+      "properties" : {
+        "appName" : {
+          "type" : "string"
+        },
+        "requestNo" : {
+          "type" : "string"
+        },
+        "userName" : {
+          "type" : "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/RelatedPoliciesSchemas" xmlns:tns="http://www.example.org/RelatedPoliciesSchemas" elementFormDefault="qualified">
+
+
+    <element name="PolicyDetailsInput" type="tns:PolicyDetailsInput"></element>
+    
+    <complexType name="PolicyDetailsInput">
+    	<sequence>
+    		<element name="policyNumber" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="requestId" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="sourceSystem" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="role" type="string" maxOccurs="unbounded"
+    			minOccurs="0">
+    		</element>
+    		<element name="LOB" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="firstName" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="lastName" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="organizationName" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="taxId" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="dateOfBirth" type="date" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="policyStatus" type="string"></element>
+    		<element name="address" type="tns:mapAddressType"
+    			maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    		<element name="phoneNumber" type="tns:mapPhoneType"
+    			maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    		<element name="emailAddress" type="tns:mapEmailAddressType"
+    			maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+
+
+    <element name="PolicyDetailsMapperInput"
+    	type="tns:PolicyDetailsMapperInput">
+    </element>
+    
+    <complexType name="PolicyDetailsMapperInput">
+    	<sequence>
+    		<element name="PolicyDetailsMapperInput"
+    			type="tns:PolicyDetailsInput" maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <element name="PolicyDetailsMapperOutput"
+    	type="tns:PolicyDetailsMapperOutput">
+    </element>
+    
+    <complexType name="PolicyDetailsMapperOutput">
+    	<sequence>
+    		<element name="PolicyDetailsMapperOutput"
+    			type="tns:PolicyDetailsMapOutput" maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="PolicyDetailsMapOutput">
+    	<sequence>
+    		<element name="policyNumber" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="requestId" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="sourceSystem" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="role" type="string" maxOccurs="unbounded"
+    			minOccurs="0">
+    		</element>
+    		<element name="LOB" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="policyStatus" type="string"></element>
+    		<element name="Address" type="tns:mapAddressType"
+    			maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    		<element name="phoneNumbers" type="tns:mapPhoneType"
+    			maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    		<element name="emailAddress" type="tns:mapEmailAddressType"
+    			maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    
+
+    <complexType name="NewComplexType"></complexType>
+
+    <complexType name="GetRelatedPoliciesByContractInput">
+    	<sequence>
+    		<element name="contractNumber" type="string"></element>
+    		<element name="partyId" type="string"></element>
+    		<element name="appName" type="string"></element>
+    		<element name="requestID" type="string"></element>
+    		<element name="userName" type="string"></element>
+    		<element name="sourceRequestId" type="string"></element>
+    	</sequence>
+    </complexType>
+
+    <element name="RelatedPoliciesByContractInput"
+    	type="tns:GetRelatedPoliciesByContractInput">
+    </element>
+
+    <element name="RelatedPoliciesByPartyInput"
+    	type="tns:RelatedPoliciesByPartyInput">
+    </element>
+    
+    <complexType name="RelatedPoliciesByPartyInput">
+    	<sequence>
+    		<element name="requestId" type="string"></element>
+    		<element name="contractNumber" type="string"></element>
+    		<element name="PartyId" type="string"></element>
+    		<element name="userName" type="string"></element>
+    		<element name="userRequestId" type="string"></element>
+    		<element name="appName" type="string"></element>
+    		<element name="sourceSystem" type="string"></element>
+    		<element name="loopIndicator" type="int"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="mapAddressType">
+    	<sequence>
+    		<element name="role" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="policyNumber" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="lineOfBusiness" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="addressLine1" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+
+    		<element name="addressLine2" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="addressLine3" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="addressLine4" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="addressLine5" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="addressType" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="city" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="country" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="postalCode" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="state" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="addressBlob" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="flipIndicator" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="clientLocationNumberDI" type="string"
+    			maxOccurs="1" minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="mapPhoneType">
+    	<sequence>
+    		<element name="contractNumber" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="phoneType" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="phoneNumber" type="string" maxOccurs="1" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="mapEmailAddressType">
+    	<sequence>
+    		<element name="contractNumber" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="emailType" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="emailAddress" type="string" maxOccurs="1" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="PhoneNumberMapType"></complexType>
+</schema>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.example.org/GetRelatedPolicies"
+	xmlns:tns="http://www.example.org/GetRelatedPolicies"
+	elementFormDefault="qualified" xmlns:pref="http://www.example.org/relatedPolicies">
+
+	<element name="GetRelatedPoliciesResponse"
+		type="tns:GetRelatedPoliciesResponse">
+	</element>
+
+	<complexType name="GetRelatedPoliciesResponse">
+		<sequence>
+			<element name="status" type="tns:status"></element>
+			<element name="relatedPolicies"
+				type="tns:relatedPolicies-PoliciesType" maxOccurs="unbounded" minOccurs="0" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="status">
+		<sequence>
+			<element name="statusCode" type="string" nillable="true"></element>
+			<element name="statusMessage" type="string"
+				nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="relatedPolicies-PoliciesType">
+		<sequence>
+			<element name="contractNumber" type="string" maxOccurs="1"
+				minOccurs="0" nillable="true">
+			</element>
+			<element name="contractStatus" type="string" maxOccurs="1"
+				minOccurs="1" nillable="true">
+			</element>
+			<element name="specialHandlingIndicator" type="string"
+				maxOccurs="1" minOccurs="1" nillable="true">
+			</element>
+			<element name="specialHandlingNotes"
+				type="tns:RelatedspecialHandlingNotesType" maxOccurs="unbounded"
+				minOccurs="0" nillable="true">
+			</element>
+			<element name="lineOfBusines" type="string" maxOccurs="1"
+				minOccurs="1" nillable="true">
+			</element>
+
+			<element name="productName" type="string" maxOccurs="1"
+				minOccurs="1" nillable="true">
+			</element>
+
+			<element name="agentName" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="sourceSystem" type="string" maxOccurs="1"
+				minOccurs="1" nillable="true">
+			</element>
+
+
+			<element name="agents" type="tns:RelatedPartiesAgentType"
+				maxOccurs="unbounded" minOccurs="0" nillable="true">
+			</element>
+			<element name="parties" type="tns:RelatedPoliciesPartyType"
+				maxOccurs="unbounded" minOccurs="0" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="RelatedPoliciesPartyType">
+		<sequence>
+			<element name="firstName" type="string" maxOccurs="1"
+				minOccurs="0" nillable="true">
+			</element>
+			<element name="lastName" type="string" maxOccurs="1"
+				minOccurs="0" nillable="true">
+			</element>
+			<element name="Name" type="string" maxOccurs="1"
+				minOccurs="0" nillable="true">
+			</element>
+			<element name="role" type="string" maxOccurs="1"
+				minOccurs="0" nillable="true">
+			</element>
+			<element name="taxId" type="string" maxOccurs="1"
+				minOccurs="0" nillable="true">
+			</element>
+			<element name="clientReferenceNumberDI" type="string"
+				maxOccurs="1" minOccurs="0" nillable="true">
+			</element>
+			<element name="addresses"
+				type="tns:RelatedPoliciesAddressType" maxOccurs="unbounded" minOccurs="0" nillable="true">
+			</element>
+			<element name="phoneNumbers"
+				type="tns:RelatedPoliciesPhoneType" maxOccurs="unbounded" minOccurs="0" nillable="true">
+			</element>
+			<element name="emailAddresses"
+				type="tns:RelatedPoliciesEmailType" maxOccurs="unbounded" minOccurs="0" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="RelatedPoliciesAddressType">
+		<sequence>
+			<element name="addressLine1" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="addressLine2" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="addressLine3" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="addressLine4" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="addressLine5" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="addressType" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="city" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="country" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="postalCode" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="state" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="addressBlob" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="flipIndicator" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="clientLocationNumberDI" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+		</sequence>
+	</complexType>
+
+	<complexType name="RelatedPoliciesPhoneType">
+		<sequence>
+			<element name="phoneNumber" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="phoneType" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+		</sequence>
+	</complexType>
+
+	<complexType name="RelatedPoliciesEmailType">
+		<sequence>
+			<element name="emailAddress" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="emailType" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+		</sequence>
+	</complexType>
+
+	<complexType name="RelatedspecialHandlingNotesType">
+		<sequence>
+			<element name="type" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="notes" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+		</sequence>
+	</complexType>
+
+	<complexType name="RelatedPartiesAgentType">
+		<sequence>
+			<element name="firstName" type="string" maxOccurs="1"
+				minOccurs="0" nillable="true">
+			</element>
+			<element name="lastName" type="string" maxOccurs="1"
+				minOccurs="0" nillable="true">
+			</element>
+			<element name="organizationName" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+            <element name="name" type="string" maxOccurs="1" minOccurs="0" nillable="true">
+			</element>
+        </sequence>
+	</complexType>
+</schema>

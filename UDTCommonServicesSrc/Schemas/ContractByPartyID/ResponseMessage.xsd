@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:Q1="http://tns.tibco.com/bw/json/1502107161894" xmlns:tns="http://www.example.org/ResponseMessage" elementFormDefault="qualified" targetNamespace="http://www.example.org/ResponseMessage">
+
+    <import namespace="http://tns.tibco.com/bw/json/1502107161894" schemaLocation="MDMContractDetailsResponseMap.xsd"/>
+    <element name="Response" type="tns:ResponseType"/>
+    
+    <complexType name="ResponseType">
+    	<sequence>
+    		<element maxOccurs="1" minOccurs="0" name="status" type="tns:statusType">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="ContractsDetails" type="Q1:MDMContractDetailsElementType"/>
+    	</sequence>
+    </complexType>
+
+    <complexType name="statusType">
+    	<sequence>
+    		<element maxOccurs="1" minOccurs="1" name="statusCode" type="string"/>
+    		<element maxOccurs="1" minOccurs="1" name="statusMessage" type="string"/>
+    	</sequence>
+    </complexType>
+</schema>

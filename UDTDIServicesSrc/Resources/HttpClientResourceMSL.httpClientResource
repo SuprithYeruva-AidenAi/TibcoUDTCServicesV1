@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:http="http://xsd.tns.tibco.com/bw/models/sharedresource/httpclient" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmi:id="_ANajQYjJEeeScswYDHpZeA" name="HttpClientResourceMSL" type="http:HttpClientConfiguration">
+  <jndi:configuration xsi:type="http:HttpClientConfiguration" xmi:id="_ANbxYIjJEeeScswYDHpZeA" httpClientVersion="commons" retryCount="3" idleConnectionTimeout="3000" useDefaultSSL="true">
+    <tcpDetails xmi:id="_ANbxYYjJEeeScswYDHpZeA">
+      <substitutionBindings xmi:id="_NdLyUJ-VEeewEuzlyTxIog" template="host" propName="/MSL/Host"/>
+      <substitutionBindings xmi:id="_Ot7BcJ-VEeewEuzlyTxIog" template="port" propName="/MSL/Port"/>
+    </tcpDetails>
+  </jndi:configuration>
+</jndi:namedResource>

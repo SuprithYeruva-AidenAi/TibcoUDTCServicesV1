@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:http="http://xsd.tns.tibco.com/bw/models/sharedresource/httpclient" xmlns:id="http://www.tibco.com/ws/2013/11/identity" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmlns:sca_ext="http://www.tibco.com/ns/sca/201311" xmlns:sslclient="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/sslclient" xmi:id="_KoDx8GokEeeLHInIrCpR_w" name="UDTCommon.HttpClientResource-MDM" type="http:HttpClientConfiguration">
+  <identitySet xmi:id="_LMNvMJbXEeeWQqaQAfwvtg" appliesTo="namedResource" name="HttpClientIdentitySet" provides="confidentiality">
+    <sca_ext:intentMap xmi:id="_LMNvMZbXEeeWQqaQAfwvtg" provides="sca_ext:confidentiality">
+      <sca_ext:qualifier xmi:id="_LMNvMpbXEeeWQqaQAfwvtg" name="transport">
+        <id:IdentityReference xmi:id="_LMYuUJbXEeeWQqaQAfwvtg" URI="UDTShared.SSLClientResource" type="sslclient:SSLClientConfiguration"/>
+      </sca_ext:qualifier>
+    </sca_ext:intentMap>
+  </identitySet>
+  <jndi:configuration xsi:type="http:HttpClientConfiguration" xmi:id="_KoFnIGokEeeLHInIrCpR_w" httpClientVersion="httpcomponents">
+    <substitutionBindings xmi:id="__OkIEE4KEeiSctixyM7vqA" template="useSingleThreadConnectionManager" propName="/APISettings/HTTPClient/DisableConnectionPooling"/>
+    <substitutionBindings xmi:id="_AaqHwE4LEeiSctixyM7vqA" template="maxTotalConnections" propName="/APISettings/HTTPClient/MaximumTotalConnections"/>
+    <substitutionBindings xmi:id="_B_R8ME4LEeiSctixyM7vqA" template="maxTotalConnectionsPerHost" propName="/APISettings/HTTPClient/MaximumTotalConnectionsPerHost"/>
+    <substitutionBindings xmi:id="_Eni-8E4LEeiSctixyM7vqA" template="idleConnectionTimeout" propName="/APISettings/HTTPClient/IdleConnectionTimeout"/>
+    <tcpDetails xmi:id="_KoFnIWokEeeLHInIrCpR_w">
+      <substitutionBindings xmi:id="_62-LMHd-Eeet9IdeJIA_Nw" template="host" propName="/MDM/MDMHost"/>
+      <substitutionBindings xmi:id="_8jySUHd-Eeet9IdeJIA_Nw" template="port" propName="/MDM/MDMPort"/>
+      <substitutionBindings xmi:id="_KspU8E4LEeiSctixyM7vqA" template="soTimeout" propName="/APISettings/HTTPClient/SocketTimeout"/>
+      <substitutionBindings xmi:id="_LQIcgE4LEeiSctixyM7vqA" template="connectionTimeout" propName="/APISettings/HTTPClient/ConnectionTimeout"/>
+    </tcpDetails>
+  </jndi:configuration>
+</jndi:namedResource>

@@ -1,0 +1,53 @@
+{
+    "records": [{
+        "name": "Cloud",
+        "items": [],
+        "url": "https://integration.cloud.tibco.com:443"
+    }],
+    "resources": [
+        {
+            "location": "Service Descriptors/UDTCommon.MDM.PolicySearch-PolicySearch.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTCommon.MDM.GetContractbyContractNumber-GetContractbyContractNumber.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTCommon.GetPolicyDetails-GetPolicyDetails.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTCommon.UpdateClientAddress-UpdateClientAddress.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTCommon.GetRelatedPolicies-GetRelatedPolicies.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTCommon.MDM.ContractByPartyId-ContractByPartyId.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTCommon.WorkItem.CreateWorkItem-CreateWorkItem.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTCommon.GetLifeIVRData-GetLifeIVRData.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTCommon.GetCallLogsHistory-GetCallLogsHistory.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTCommon.GetAnnuityPolicyDetailsByDate-GetAnnuityPolicyDetailsByDate.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTCommon.GetPolicyDetails-Resource.json",
+            "type": "generated"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:http="http://xsd.tns.tibco.com/bw/models/sharedresource/httpclient" xmlns:id="http://www.tibco.com/ws/2013/11/identity" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmlns:sca_ext="http://www.tibco.com/ns/sca/201311" xmlns:sslclient="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/sslclient" xmlns:subject="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/identity/subject" xmi:id="_KoDx8GokEeeLHInIrCpR_w" name="UDTShared.HttpClientResource" type="http:HttpClientConfiguration">
+  <identitySet xmi:id="_hzV40JIQEeeK3cpv8lfsrg" appliesTo="namedResource" name="HttpClientIdentitySet" provides="confidentiality">
+    <sca_ext:intentMap xmi:id="_hzV40ZIQEeeK3cpv8lfsrg" provides="sca_ext:confidentiality">
+      <sca_ext:qualifier xmi:id="_hzV40pIQEeeK3cpv8lfsrg" name="transport">
+        <id:IdentityReference xmi:id="_hzaxUJIQEeeK3cpv8lfsrg" URI="" type="sslclient:SSLClientConfiguration"/>
+        <id:IdentityReference xmi:id="_Zz56IJ8GEeu496epft_TMg" URI="udtsharedmodule.CustomerHubToken" type="subject:SubjectConfiguration"/>
+      </sca_ext:qualifier>
+    </sca_ext:intentMap>
+  </identitySet>
+  <jndi:configuration xsi:type="http:HttpClientConfiguration" xmi:id="_KoFnIGokEeeLHInIrCpR_w" httpClientVersion="httpcomponents" useDefaultSSL="true">
+    <tcpDetails xmi:id="_KoFnIWokEeeLHInIrCpR_w">
+      <substitutionBindings xmi:id="_YYueYJ0aEeemuvBgjW35AQ" template="host" propName="/MDM/Authentication/Host"/>
+      <substitutionBindings xmi:id="_aXM9QJ0aEeemuvBgjW35AQ" template="port" propName="/MDM/Authentication/Port"/>
+    </tcpDetails>
+  </jndi:configuration>
+</jndi:namedResource>

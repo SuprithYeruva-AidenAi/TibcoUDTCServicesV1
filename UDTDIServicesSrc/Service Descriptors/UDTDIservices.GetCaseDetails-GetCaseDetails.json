@@ -1,0 +1,182 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "GetCaseDetails",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/di/case/{caseNumber}" : {
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "get-v1-GetCaseDetails",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "caseNumber",
+          "in" : "path",
+          "description" : "",
+          "type" : "string",
+          "required" : true
+        }, {
+          "name" : "requestID",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "appName",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "userName",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a CaseDetails to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/CaseDetails"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "statusType" : {
+      "type" : "object",
+      "required" : [ "statusMessage", "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    },
+    "CaseDetails" : {
+      "type" : "object",
+      "required" : [ "status" ],
+      "properties" : {
+        "status" : {
+          "$ref" : "#/definitions/statusType"
+        },
+        "diCaseDetails" : {
+          "$ref" : "#/definitions/diCaseDetailsType"
+        }
+      }
+    },
+    "typeValuePair" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "casePolicies" : {
+      "type" : "object",
+      "required" : [ "installedPremiumAmt", "paymentDueDate", "policyNumber", "netUncollectedAmt", "policyStatus", "insuredName" ],
+      "properties" : {
+        "policyNumber" : {
+          "type" : "string"
+        },
+        "policyStatus" : {
+          "type" : "string"
+        },
+        "insuredName" : {
+          "type" : "string"
+        },
+        "installedPremiumAmt" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "netUncollectedAmt" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "paymentDueDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "partialPaymentAmt" : {
+          "$ref" : "#/definitions/typeValuePair"
+        }
+      }
+    },
+    "diCaseDetailsType" : {
+      "type" : "object",
+      "required" : [ "caseAddressLine2", "caseAddressLine3", "caseAddressLine1", "netPaymentAmt", "institutionType", "caseAddressState", "caseAddressZip", "unappliedPaymentAmt", "caseAddressCity", "casePaidToDate", "PACNumber", "caseNumber", "outstandingAmt", "caseName" ],
+      "properties" : {
+        "caseNumber" : {
+          "type" : "string"
+        },
+        "caseName" : {
+          "type" : "string"
+        },
+        "institutionType" : {
+          "type" : "string"
+        },
+        "PACNumber" : {
+          "type" : "string"
+        },
+        "caseAddressLine1" : {
+          "type" : "string"
+        },
+        "caseAddressLine2" : {
+          "type" : "string"
+        },
+        "caseAddressLine3" : {
+          "type" : "string"
+        },
+        "caseAddressCity" : {
+          "type" : "string"
+        },
+        "caseAddressState" : {
+          "type" : "string"
+        },
+        "caseAddressZip" : {
+          "type" : "string"
+        },
+        "unappliedPaymentAmt" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "outstandingAmt" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "netPaymentAmt" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "casePaidToDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "productHierarchy1" : {
+          "type" : "string"
+        },
+        "productHierarchy2" : {
+          "type" : "string"
+        },
+        "casePolicies" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/casePolicies",
+            "uniqueItems" : false
+          }
+        }
+      }
+    }
+  }
+}

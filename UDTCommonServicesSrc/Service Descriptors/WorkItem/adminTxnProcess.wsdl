@@ -1,0 +1,3768 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions xmlns:sch="http://glic.com/ilservice/admintxn" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://glic.com/ilservice/admintxn" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://glic.com/ilservice/admintxn">
+	<wsdl:types>
+		<xsd:schema xmlns="http://glic.com/ilservice/admintxn" xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://glic.com/ilservice/admintxn">
+			<xsd:element name="AdminTxnProcessRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="TXLife" type="TXLife_Type"/>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="AdminTxnProcessResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="TXLife" type="TXLife_Type"/>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="TXLife" type="TXLife_Type"/>
+			<xsd:complexType name="TXLife_Type">
+				<xsd:sequence>
+					<xsd:choice>
+						<xsd:sequence>
+							<xsd:element ref="UserAuthRequest"/>
+							<xsd:element maxOccurs="unbounded" ref="TXLifeRequest"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:element minOccurs="0" ref="UserAuthResponse"/>
+							<xsd:element maxOccurs="unbounded" ref="TXLifeResponse"/>
+							<xsd:element maxOccurs="unbounded" minOccurs="0" ref="ResponseStatus"/>
+						</xsd:sequence>
+						<xsd:sequence/>
+					</xsd:choice>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="Version" type="xsd:string"/>
+			</xsd:complexType>
+			<xsd:element name="UserAuthRequest" type="UserAuthRequest_Type"/>
+			<xsd:complexType name="UserAuthRequest_Type">
+				<xsd:sequence>
+					<xsd:choice minOccurs="0">
+						<xsd:sequence>
+							<xsd:element minOccurs="0" ref="UserLoginName"/>
+							<xsd:element minOccurs="0" ref="UserPswd"/>
+						</xsd:sequence>
+						<xsd:element minOccurs="0" ref="UserSessionKey"/>
+					</xsd:choice>
+					<xsd:element minOccurs="0" ref="UserDate"/>
+					<xsd:element minOccurs="0" ref="UserTime"/>
+					<xsd:element minOccurs="0" ref="AppName"/>
+					<xsd:element minOccurs="0" ref="AppVer"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="UserAuthResponse" type="UserAuthResponse_Type"/>
+			<xsd:complexType name="UserAuthResponse_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="SvrDate"/>
+					<xsd:element minOccurs="0" ref="SvrTime"/>
+					<xsd:element minOccurs="0" ref="UserSessionKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="ResponseStatus" type="ResponseStatus_Type"/>
+			<xsd:complexType name="ResponseStatus_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="ResponseStatusCode"/>
+					<xsd:element minOccurs="0" ref="ResponseStatusDesc"/>
+					<xsd:element minOccurs="0" ref="ResponseID"/>
+					<xsd:element minOccurs="0" ref="ResponseIDType"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="ExceptionStatus"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="ExceptionStatus" type="ExceptionStatus_Type"/>
+			<xsd:complexType name="ExceptionStatus_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="ExceptionCode"/>
+					<xsd:element minOccurs="0" ref="ExceptionDesc"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="TXLifeRequest" type="TXLifeRequest_Type"/>
+			<xsd:complexType name="TXLifeRequest_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="RequestSystem"/>
+					<xsd:element ref="TransRefGUID"/>
+					<xsd:element ref="TransType"/>
+					<xsd:element minOccurs="0" ref="TransSubType"/>
+					<xsd:element minOccurs="0" ref="TransExeDate"/>
+					<xsd:element minOccurs="0" ref="TransExeTime"/>
+					<xsd:element minOccurs="0" ref="MaxRecords"/>
+					<xsd:element minOccurs="0" ref="NextRecord"/>
+					<xsd:element minOccurs="0" ref="StartRecord"/>
+					<xsd:element minOccurs="0" ref="PrimaryObjectType"/>
+					<xsd:element minOccurs="0" ref="CorrelationGUID"/>
+					<xsd:element minOccurs="0" ref="CriteriaExpression"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="ChangeSubType"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="ProcessingInstruction"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifE"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+			</xsd:complexType>
+			<xsd:element name="TXLifeResponse" type="TXLifeResponse_Type"/>
+			<xsd:complexType name="TXLifeResponse_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="RequestSystem"/>
+					<xsd:element minOccurs="0" ref="TransRefGUID"/>
+					<xsd:element minOccurs="0" ref="TransType"/>
+					<xsd:element minOccurs="0" ref="TransSubType"/>
+					<xsd:element minOccurs="0" ref="TransExeDate"/>
+					<xsd:element minOccurs="0" ref="TransExeTime"/>
+					<xsd:element minOccurs="0" ref="MaxRecords"/>
+					<xsd:element minOccurs="0" ref="NextRecord"/>
+					<xsd:element minOccurs="0" ref="StartRecord"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifE"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="ResponseStatus"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+			</xsd:complexType>
+			<xsd:element name="OLifE" type="OLifE_Type"/>
+			<xsd:complexType name="OLifE_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="SourceInfo"/>
+					<xsd:element minOccurs="0" ref="CurrentLanguage"/>
+					<xsd:choice maxOccurs="unbounded" minOccurs="0">
+						<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Activity"/>
+						<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Holding"/>
+						<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Party"/>
+						<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Relation"/>
+						<xsd:element maxOccurs="unbounded" minOccurs="0" ref="FinancialStatement"/>
+						<xsd:element maxOccurs="unbounded" minOccurs="0" ref="FormInstance"/>
+						<xsd:element maxOccurs="unbounded" minOccurs="0" ref="CodeList"/>
+						<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+						<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+					</xsd:choice>
+				</xsd:sequence>
+				<xsd:attribute name="Version" type="xsd:string"/>
+			</xsd:complexType>
+			<xsd:element name="Holding" type="Holding_Type"/>
+			<xsd:complexType name="Holding_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="HoldingTypeCode"/>
+					<xsd:element minOccurs="0" ref="HoldingName"/>
+					<xsd:element minOccurs="0" ref="NextAnniversaryDate"/>
+					<xsd:element minOccurs="0" ref="Policy"/>
+					<xsd:element minOccurs="0" ref="Banking"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="Party" type="Party_Type"/>
+			<xsd:complexType name="Party_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="PartyTypeCode"/>
+					<xsd:element minOccurs="0" ref="CarrierAdminSystem"/>
+					<xsd:element minOccurs="0" ref="PartyKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="PartySysKey"/>
+					<xsd:element minOccurs="0" ref="FullName"/>
+					<xsd:element minOccurs="0" ref="GovtID"/>
+					<xsd:element minOccurs="0" ref="GovtIDTC"/>
+					<xsd:element minOccurs="0" ref="ResidenceState"/>
+					<xsd:element minOccurs="0" ref="ResidenceCountry"/>
+					<xsd:element minOccurs="0" ref="ResidenceZip"/>
+					<xsd:element minOccurs="0" ref="EstNetWorth"/>
+					<xsd:element minOccurs="0" ref="EstTotLiabilitiesAmt"/>
+					<xsd:element minOccurs="0" ref="PrefComm"/>
+					<xsd:element minOccurs="0" ref="BestTimeToCallFrom"/>
+					<xsd:element minOccurs="0" ref="BestTimeToCallTo"/>
+					<xsd:element minOccurs="0" ref="TaxOffice"/>
+					<xsd:element minOccurs="0" ref="LiquidNetWorthAmt"/>
+					<xsd:element minOccurs="0" ref="EstTotAssetsAmt"/>
+					<xsd:element minOccurs="0" ref="BusinessAssetAmt"/>
+					<xsd:choice maxOccurs="unbounded" minOccurs="0">
+						<xsd:element ref="Person"/>
+						<xsd:element ref="Organization"/>
+					</xsd:choice>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Address"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Phone"/>
+					<xsd:element minOccurs="0" ref="Producer"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="EMailAddress"/>
+					<xsd:element minOccurs="0" ref="FlipIndicator"/>
+					<xsd:element minOccurs="0" ref="PartyBlob"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Employment"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="GovtIDInfo"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="Person" type="Person_Type"/>
+			<xsd:complexType name="Person_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="PersonKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="PersonSysKey"/>
+					<xsd:element minOccurs="0" ref="FirstName"/>
+					<xsd:element minOccurs="0" ref="MiddleName"/>
+					<xsd:element minOccurs="0" ref="MiddleName1"/>
+					<xsd:element minOccurs="0" ref="MiddleName2"/>
+					<xsd:element minOccurs="0" ref="LastName"/>
+					<xsd:element minOccurs="0" ref="NickName"/>
+					<xsd:element minOccurs="0" ref="Initials"/>
+					<xsd:element minOccurs="0" ref="Prefix"/>
+					<xsd:element minOccurs="0" ref="Suffix"/>
+					<xsd:element minOccurs="0" ref="Title"/>
+					<xsd:element minOccurs="0" ref="Occupation"/>
+					<xsd:element minOccurs="0" ref="MarStat"/>
+					<xsd:element minOccurs="0" ref="Gender"/>
+					<xsd:element minOccurs="0" ref="BirthDate"/>
+					<xsd:element minOccurs="0" ref="Age"/>
+					<xsd:element minOccurs="0" ref="Citizenship"/>
+					<xsd:element minOccurs="0" ref="EstSalary"/>
+					<xsd:element minOccurs="0" ref="EstGrossAnnualOtherIncome"/>
+					<xsd:element minOccurs="0" ref="NetIncomeAmt"/>
+					<xsd:element minOccurs="0" ref="NetSavingsAmt"/>
+					<xsd:element minOccurs="0" ref="BirthCountry"/>
+					<xsd:element minOccurs="0" ref="BirthJurisdiction"/>
+					<xsd:element minOccurs="0" ref="BirthJurisdictionTC"/>
+					<xsd:element minOccurs="0" ref="BirthCity"/>
+					<xsd:element minOccurs="0" ref="AlternateTaxID"/>
+					<xsd:element minOccurs="0" ref="AlternateTaxIDTC"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="CauseOfDeath"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="Organization" type="Organization_Type"/>
+			<xsd:complexType name="Organization_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="OrganizationKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OrganizationSysKey"/>
+					<xsd:element minOccurs="0" ref="OrgForm"/>
+					<xsd:element minOccurs="0" ref="TrustType"/>
+					<xsd:element minOccurs="0" ref="TrustTypeDesc"/>
+					<xsd:element minOccurs="0" ref="AbbrName"/>
+					<xsd:element minOccurs="0" ref="EstabDate"/>
+					<xsd:element minOccurs="0" ref="DBA"/>
+					<xsd:element minOccurs="0" ref="OrgCode"/>
+					<xsd:element minOccurs="0" ref="OrgCodeName"/>
+					<xsd:element minOccurs="0" ref="OrgCodeFunction"/>
+					<xsd:element minOccurs="0" ref="BusinessDesc"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="SitusInfo"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+			</xsd:complexType>
+			<xsd:element name="OLifEExtension" type="OLifEExtension_Type"/>
+			<xsd:complexType name="OLifEExtension_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="ConditionalReceiptInd"/>
+					<xsd:element minOccurs="0" ref="ModeChangeInd"/>
+					<xsd:element minOccurs="0" ref="PaymentDraftDay"/>
+				</xsd:sequence>
+				<xsd:attribute name="VendorCode" type="xsd:string"/>
+				<xsd:attribute name="ExtensionCode" type="xsd:string"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+				<xsd:attribute name="SystemCode" type="xsd:string"/>
+				<xsd:attribute name="FreezeCode" type="xsd:string"/>
+				<xsd:attribute name="PurifyCode" type="xsd:string"/>
+				<xsd:attribute name="RestrictionCode" type="xsd:string"/>
+				<xsd:attribute name="FormNoSfx" type="xsd:string"/>
+				<xsd:attribute name="APLElected" type="xsd:string"/>
+				<xsd:attribute name="AutoLoanRepayAmt" type="xsd:decimal"/>
+				<xsd:attribute name="AutoLoanRepayInd" type="xsd:string"/>
+				<xsd:attribute name="InsuredToOwnerRelation" type="xsd:string"/>
+				<xsd:attribute name="TotalGrossPremDueAmt" type="xsd:decimal"/>
+				<xsd:attribute name="TotalLoanIntDueAmt" type="xsd:decimal"/>
+				<xsd:attribute name="TotalNetPremDueAmt" type="xsd:decimal"/>
+				<xsd:attribute name="BillDateHi" type="xsd:string"/>
+				<xsd:attribute name="BillDateLo" type="xsd:string"/>
+			</xsd:complexType>
+			<xsd:element name="CriteriaExpression" type="CriteriaExpression_Type"/>
+			<xsd:complexType name="CriteriaExpression_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="CriteriaOperator"/>
+					<xsd:element maxOccurs="unbounded" ref="Criteria"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="ProcessingInstruction" type="ProcessingInstruction_Type"/>
+			<xsd:complexType name="ProcessingInstruction_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="ProcessingInstructionKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="ProcessingInstructionSysKey"/>
+					<xsd:element minOccurs="0" ref="ProcessingInstructionType"/>
+					<xsd:element minOccurs="0" ref="ProcessingInstructionDesc"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="Address" type="Address_Type"/>
+			<xsd:complexType name="Address_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="AddressKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="AddressSysKey"/>
+					<xsd:element minOccurs="0" ref="AddressTypeCode"/>
+					<xsd:element minOccurs="0" ref="AttentionLine"/>
+					<xsd:element minOccurs="0" ref="Line1"/>
+					<xsd:element minOccurs="0" ref="Line2"/>
+					<xsd:element minOccurs="0" ref="Line3"/>
+					<xsd:element minOccurs="0" ref="Line4"/>
+					<xsd:element minOccurs="0" ref="Line5"/>
+					<xsd:element minOccurs="0" ref="MilitaryPOCode"/>
+					<xsd:element minOccurs="0" ref="MilitaryCode"/>
+					<xsd:element minOccurs="0" ref="MilitaryLOCCode"/>
+					<xsd:element minOccurs="0" ref="City"/>
+					<xsd:element minOccurs="0" ref="CityCode"/>
+					<xsd:element minOccurs="0" ref="CityForiegn"/>
+					<xsd:element minOccurs="0" ref="PostalCodeForiegn"/>
+					<xsd:element minOccurs="0" ref="Province"/>
+					<xsd:element minOccurs="0" ref="AddressState"/>
+					<xsd:element minOccurs="0" ref="AddressStateTC"/>
+					<xsd:element minOccurs="0" ref="Zip"/>
+					<xsd:element minOccurs="0" ref="AddressCountry"/>
+					<xsd:element minOccurs="0" ref="AddressCountryTC"/>
+					<xsd:element minOccurs="0" ref="PrefAddr"/>
+					<xsd:element minOccurs="0" ref="EndDate"/>
+					<xsd:element minOccurs="0" ref="StartDate"/>
+					<xsd:element minOccurs="0" ref="PostalDropCode"/>
+					<xsd:element minOccurs="0" ref="ReturnedMailInd"/>
+					<xsd:element minOccurs="0" ref="AddressFormatTC"/>
+					<xsd:element minOccurs="0" ref="AddressBarCodeInd"/>
+					<xsd:element minOccurs="0" ref="PreventOverrideInd"/>
+					<xsd:element minOccurs="0" ref="LegalAddressInd"/>
+					<xsd:element minOccurs="0" ref="Language"/>
+					<xsd:element minOccurs="0" ref="AddressValidInd"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="Phone" type="Phone_Type"/>
+			<xsd:complexType name="Phone_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="PhoneKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="PhoneSysKey"/>
+					<xsd:element minOccurs="0" ref="PhoneTypeCode"/>
+					<xsd:element minOccurs="0" ref="CountryCode"/>
+					<xsd:element minOccurs="0" ref="AreaCode"/>
+					<xsd:element minOccurs="0" ref="DialNumber"/>
+					<xsd:element minOccurs="0" ref="Ext"/>
+					<xsd:element minOccurs="0" ref="PrefPhone"/>
+					<xsd:element minOccurs="0" ref="BestTimeToCallFrom"/>
+					<xsd:element minOccurs="0" ref="BestTimeToCallTo"/>
+					<xsd:element minOccurs="0" ref="PhoneCountryTC"/>
+					<xsd:element minOccurs="0" ref="Sequence"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="EMailAddress" type="EMailAddress_Type"/>
+			<xsd:complexType name="EMailAddress_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="EMailAddressKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="EMailAddressSysKey"/>
+					<xsd:element minOccurs="0" ref="EMailType"/>
+					<xsd:element minOccurs="0" ref="AddrLine"/>
+					<xsd:element minOccurs="0" ref="PrefEMailAddr"/>
+					<xsd:element minOccurs="0" ref="Language"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="Producer" type="Producer_Type"/>
+			<xsd:complexType name="Producer_Type">
+				<xsd:sequence>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="CarrierAppointment"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="CarrierAppointment" type="CarrierAppointment_Type"/>
+			<xsd:complexType name="CarrierAppointment_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="CompanyProducerID"/>
+					<xsd:element minOccurs="0" ref="CarrierAppointmentCode"/>
+					<xsd:element minOccurs="0" ref="CarrierAppointmentName"/>
+					<xsd:element minOccurs="0" ref="ExpDate"/>
+					<xsd:element minOccurs="0" ref="CarrierApptTypeCode"/>
+					<xsd:element minOccurs="0" ref="CarrierApptStatus"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="ChangeSubType" type="ChangeSubType_Type"/>
+			<xsd:complexType name="ChangeSubType_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="ChangeSubTypeKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="ChangeSubTypeSysKey"/>
+					<xsd:element minOccurs="0" ref="ChangeTC"/>
+					<xsd:element minOccurs="0" ref="TranContentCode"/>
+					<xsd:element minOccurs="0" ref="ChangeBasedOn"/>
+					<xsd:element minOccurs="0" ref="ElementName"/>
+					<xsd:element minOccurs="0" ref="ChangeComment"/>
+					<xsd:element minOccurs="0" ref="ChangeKey"/>
+					<xsd:element minOccurs="0" ref="OriginalObjectKey"/>
+					<xsd:element minOccurs="0" ref="ChangeObjectType"/>
+					<xsd:element minOccurs="0" ref="OriginalObjectType"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="ChangeID" type="xsd:string"/>
+				<xsd:attribute name="OriginalObjectID" type="xsd:IDREF"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="KeyedValue" type="KeyedValue_Type"/>
+			<xsd:complexType name="KeyedValue_Type">
+				<xsd:sequence>
+					<xsd:element ref="KeyName"/>
+					<xsd:element minOccurs="0" ref="VendorCode"/>
+					<xsd:element maxOccurs="unbounded" ref="KeyValue"/>
+				</xsd:sequence>
+				<xsd:attribute name="tc" type="OLI_LU_VARIANTATT"/>
+			</xsd:complexType>
+			<xsd:element name="CauseOfDeath" type="CauseOfDeath_Type"/>
+			<xsd:complexType name="CauseOfDeath_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="CauseOfDeathTC"/>
+					<xsd:element ref="CausePrecedence"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="SitusInfo" type="SitusInfo_Type"/>
+			<xsd:complexType name="SitusInfo_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="SitusInfoKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="SitusInfoSysKey"/>
+					<xsd:element minOccurs="0" ref="SitusStatus"/>
+					<xsd:element minOccurs="0" ref="EffDate"/>
+					<xsd:element minOccurs="0" ref="EndDate"/>
+					<xsd:element minOccurs="0" ref="Jurisdiction"/>
+					<xsd:element minOccurs="0" ref="LineOfBusiness"/>
+					<xsd:element minOccurs="0" ref="Nation"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="UserPswd" type="xsd:string"/>
+			<xsd:element name="Criteria" type="Criteria_Type"/>
+			<xsd:complexType name="Criteria_Type">
+				<xsd:sequence>
+					<xsd:element ref="ObjectType"/>
+					<xsd:element ref="PropertyName"/>
+					<xsd:element minOccurs="0" ref="PropertyValue"/>
+					<xsd:element ref="Operation"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="Policy" type="Policy_Type"/>
+			<xsd:complexType name="Policy_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="CarrierAdminSystem"/>
+					<xsd:element minOccurs="0" ref="PolNumber"/>
+					<xsd:element minOccurs="0" ref="LineOfBusiness"/>
+					<xsd:element minOccurs="0" ref="ProductType"/>
+					<xsd:element minOccurs="0" ref="ProductCode"/>
+					<xsd:element minOccurs="0" ref="ProductVersionCode"/>
+					<xsd:element minOccurs="0" ref="CarrierCode"/>
+					<xsd:element minOccurs="0" ref="ParentCarrierCode"/>
+					<xsd:element minOccurs="0" ref="PlanName"/>
+					<xsd:element minOccurs="0" ref="MarketingName"/>
+					<xsd:element minOccurs="0" ref="PolicyStatus"/>
+					<xsd:element minOccurs="0" ref="PolicyStatusIndicator"/>
+					<xsd:element minOccurs="0" ref="IssueNation"/>
+					<xsd:element minOccurs="0" ref="Jurisdiction"/>
+					<xsd:element minOccurs="0" ref="BillNumber"/>
+					<xsd:element minOccurs="0" ref="ReinsuranceInd"/>
+					<xsd:element minOccurs="0" ref="ReinsuranceCode"/>
+					<xsd:element minOccurs="0" ref="ReinsuranceDesc"/>
+					<xsd:element minOccurs="0" ref="ConvertToPrivateInd"/>
+					<xsd:element minOccurs="0" ref="ReplacementType"/>
+					<xsd:element minOccurs="0" ref="CommissionOptionSelected"/>
+					<xsd:element minOccurs="0" ref="PolicyValue"/>
+					<xsd:element minOccurs="0" ref="PolFee"/>
+					<xsd:element minOccurs="0" ref="Duration"/>
+					<xsd:element minOccurs="0" ref="EffDate"/>
+					<xsd:element minOccurs="0" ref="IssueDate"/>
+					<xsd:element minOccurs="0" ref="TermDate"/>
+					<xsd:element minOccurs="0" ref="ReinstatementDate"/>
+					<xsd:element minOccurs="0" ref="StatusChangeDate"/>
+					<xsd:element minOccurs="0" ref="AsOfDate"/>
+					<xsd:element minOccurs="0" ref="PaidToDate"/>
+					<xsd:element minOccurs="0" ref="BilledToDate"/>
+					<xsd:element minOccurs="0" ref="LastCOIAnnivDate"/>
+					<xsd:element minOccurs="0" ref="PaymentMode"/>
+					<xsd:element minOccurs="0" ref="PaymentAmt"/>
+					<xsd:element minOccurs="0" ref="AnnualPaymentAmt"/>
+					<xsd:element minOccurs="0" ref="PaymentMethod"/>
+					<xsd:element minOccurs="0" ref="PaymentDueDate"/>
+					<xsd:element minOccurs="0" ref="LastNoticeDate"/>
+					<xsd:element minOccurs="0" ref="LastNoticeType"/>
+					<xsd:element minOccurs="0" ref="StatementBasis"/>
+					<xsd:element minOccurs="0" ref="LastNoGoodCheckDate"/>
+					<xsd:element minOccurs="0" ref="LastNoGoodCheckReason"/>
+					<xsd:element minOccurs="0" ref="GovtAllotmentSuspenseAcctAmt"/>
+					<xsd:element minOccurs="0" ref="PriorPolicyStatus"/>
+					<xsd:element minOccurs="0" ref="RenewalDate"/>
+					<xsd:element minOccurs="0" ref="MinPremiumInitialAmt"/>
+					<xsd:element minOccurs="0" ref="ChargeTotalAmt"/>
+					<xsd:element minOccurs="0" ref="FinReportingCarrierCode"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="JuvenilePolicyInd"/>
+					<xsd:element minOccurs="0" ref="PriorBillNumber"/>
+					<xsd:element minOccurs="0" ref="PriorIssueDate"/>
+					<xsd:element minOccurs="0" ref="TaxJurisdiction"/>
+					<xsd:element minOccurs="0" ref="TaxNation"/>
+					<xsd:element minOccurs="0" ref="ExchangeReasonCode"/>
+					<xsd:element minOccurs="0" ref="ParticipatingInd"/>
+					<xsd:element minOccurs="0" ref="SponsoringPlanCode"/>
+					<xsd:element minOccurs="0" ref="PremRefundAmt"/>
+					<xsd:element minOccurs="0" ref="SpecialHandling"/>
+					<xsd:element minOccurs="0" ref="FormNo"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Life"/>
+					<xsd:element minOccurs="0" ref="ApplicationInfo"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="ReinsuranceInfo"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="FinancialActivity"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="AltPremMode"/>
+					<xsd:element minOccurs="0" ref="GroupPolicy"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element minOccurs="0" ref="Beneficiary"/>
+					<xsd:element minOccurs="0" ref="Assignee"/>
+					<xsd:element minOccurs="0" ref="Documents"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="ProductID" type="xsd:IDREF"/>
+				<xsd:attribute name="CarrierPartyID" type="xsd:IDREF"/>
+				<xsd:attribute name="BankID" type="xsd:IDREF"/>
+				<xsd:attribute name="BankHoldingID" type="xsd:IDREF"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="ReinsuranceInfo" type="ReinsuranceInfo_Type"/>
+			<xsd:complexType name="ReinsuranceInfo_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="ReinsuranceInfoKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="ReinsuranceInfoSysKey"/>
+					<xsd:element minOccurs="0" ref="ReinsurersTreatyIdent"/>
+					<xsd:element minOccurs="0" ref="ReinsuranceEffDate"/>
+					<xsd:element minOccurs="0" ref="PolNumber"/>
+					<xsd:element minOccurs="0" ref="RetentionAmt"/>
+					<xsd:element minOccurs="0" ref="CarrierCode"/>
+					<xsd:element minOccurs="0" ref="CarrierName"/>
+					<xsd:element minOccurs="0" ref="ProductCode"/>
+					<xsd:element minOccurs="0" ref="PrimaryReinsNetAmtAtRisk"/>
+					<xsd:element minOccurs="0" ref="SecondaryReinsNetAmtAtRisk"/>
+					<xsd:element minOccurs="0" ref="PrimaryReinsCeededAmt"/>
+					<xsd:element minOccurs="0" ref="SecondaryReinsCeededAmt"/>
+					<xsd:element minOccurs="0" ref="RiderBenefitGroupTypeCode"/>
+					<xsd:element minOccurs="0" ref="RiderBenefitGroupTypeDesc"/>
+					<xsd:element minOccurs="0" ref="CedentsTreatyIdent"/>
+					<xsd:element minOccurs="0" ref="ReinsuredAmt"/>
+					<xsd:element minOccurs="0" ref="ReinsuranceRiskBasis"/>
+					<xsd:element minOccurs="0" ref="UltimateCededAmt"/>
+					<xsd:element minOccurs="0" ref="NetAmtAtRisk"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="Life" type="Life_Type"/>
+			<xsd:complexType name="Life_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="LifeKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="LifeSysKey"/>
+					<xsd:element minOccurs="0" ref="NonFortProv"/>
+					<xsd:element minOccurs="0" ref="QualPlanType"/>
+					<xsd:element minOccurs="0" ref="QualPlanSubType"/>
+					<xsd:element minOccurs="0" ref="QualPlanOriginationDate"/>
+					<xsd:element minOccurs="0" ref="TotCumPremAmt"/>
+					<xsd:element minOccurs="0" ref="LastPremAmt"/>
+					<xsd:element minOccurs="0" ref="LastPremDate"/>
+					<xsd:element minOccurs="0" ref="SuspenseAmt"/>
+					<xsd:element minOccurs="0" ref="LastPremExpenseCharge"/>
+					<xsd:element minOccurs="0" ref="MinPremAmt"/>
+					<xsd:element minOccurs="0" ref="InitDepositAmt"/>
+					<xsd:element minOccurs="0" ref="InitDepositDate"/>
+					<xsd:element minOccurs="0" ref="GDBDate"/>
+					<xsd:element minOccurs="0" ref="GDBValue"/>
+					<xsd:element minOccurs="0" ref="InitialPremAmt"/>
+					<xsd:element minOccurs="0" ref="CurrLoanIntRate"/>
+					<xsd:element minOccurs="0" ref="LastLoanAmt"/>
+					<xsd:element minOccurs="0" ref="LoanIntPaidToDate"/>
+					<xsd:element minOccurs="0" ref="LoanIntDue"/>
+					<xsd:element minOccurs="0" ref="LoanInterestRate"/>
+					<xsd:element minOccurs="0" ref="LoanIntTiming"/>
+					<xsd:element minOccurs="0" ref="LastLoanDate"/>
+					<xsd:element minOccurs="0" ref="MaxAvailableLoan"/>
+					<xsd:element minOccurs="0" ref="RegularLoanBalance"/>
+					<xsd:element minOccurs="0" ref="LoanBalance"/>
+					<xsd:element minOccurs="0" ref="FaceAmt"/>
+					<xsd:element minOccurs="0" ref="FaceUnits"/>
+					<xsd:element minOccurs="0" ref="ValuePerUnit"/>
+					<xsd:element minOccurs="0" ref="NetSurrValueAmt"/>
+					<xsd:element minOccurs="0" ref="CashValueAmt"/>
+					<xsd:element minOccurs="0" ref="CashValueErrorInd"/>
+					<xsd:element minOccurs="0" ref="DeathBenefitAmt"/>
+					<xsd:element minOccurs="0" ref="SurrenderChargeAmt"/>
+					<xsd:element minOccurs="0" ref="NetDeathBenefitAmt"/>
+					<xsd:element minOccurs="0" ref="CurrIntRate"/>
+					<xsd:element minOccurs="0" ref="CurrIntRateDate"/>
+					<xsd:element minOccurs="0" ref="DivType"/>
+					<xsd:element minOccurs="0" ref="DivPaidInCash"/>
+					<xsd:element minOccurs="0" ref="LastDivAmt"/>
+					<xsd:element minOccurs="0" ref="LastDivDate"/>
+					<xsd:element minOccurs="0" ref="TermDivAmt"/>
+					<xsd:element minOccurs="0" ref="ConversionCreditAmt"/>
+					<xsd:element minOccurs="0" ref="TotalRiskAmt"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Coverage"/>
+					<xsd:element minOccurs="0" ref="LifeUSA"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="LifeUSA" type="LifeUSA_Type"/>
+			<xsd:complexType name="LifeUSA_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="MaterialChangeDate"/>
+					<xsd:element minOccurs="0" ref="MECInd"/>
+					<xsd:element minOccurs="0" ref="MECDate"/>
+					<xsd:element minOccurs="0" ref="SevenPayPrem"/>
+					<xsd:element minOccurs="0" ref="TaxableAmt"/>
+					<xsd:element minOccurs="0" ref="TaxableIncomeAmt"/>
+					<xsd:element minOccurs="0" ref="MECType"/>
+					<xsd:element minOccurs="0" ref="BenefitChangeDate"/>
+					<xsd:element minOccurs="0" ref="Exchange1035Ind"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="Coverage" type="Coverage_Type"/>
+			<xsd:complexType name="Coverage_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="CoverageKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="CoverageSysKey"/>
+					<xsd:element minOccurs="0" ref="PlanName"/>
+					<xsd:element minOccurs="0" ref="ShortName"/>
+					<xsd:element minOccurs="0" ref="MarketingName"/>
+					<xsd:element minOccurs="0" ref="ProductCode"/>
+					<xsd:element minOccurs="0" ref="ProductVersionCode"/>
+					<xsd:element minOccurs="0" ref="CovNumber"/>
+					<xsd:element minOccurs="0" ref="FormNo"/>
+					<xsd:element minOccurs="0" ref="LifeCovStatus"/>
+					<xsd:element minOccurs="0" ref="Purpose"/>
+					<xsd:element minOccurs="0" ref="IssueNation"/>
+					<xsd:element minOccurs="0" ref="Jurisdiction"/>
+					<xsd:element minOccurs="0" ref="LifeCovTypeCode"/>
+					<xsd:element minOccurs="0" ref="IndicatorCode"/>
+					<xsd:element minOccurs="0" ref="RenewableInd"/>
+					<xsd:element minOccurs="0" ref="LivesType"/>
+					<xsd:element minOccurs="0" ref="ExpiryDate"/>
+					<xsd:element minOccurs="0" ref="PaymentStructure"/>
+					<xsd:element minOccurs="0" ref="PremFreezeDate"/>
+					<xsd:element minOccurs="0" ref="BenefitStructure"/>
+					<xsd:element minOccurs="0" ref="DeathBenefitOptType"/>
+					<xsd:element minOccurs="0" ref="DeathBenefitOptionName"/>
+					<xsd:element minOccurs="0" ref="GuaranteedCoverageOption"/>
+					<xsd:element minOccurs="0" ref="EquivalentAge"/>
+					<xsd:element minOccurs="0" ref="BeneDesignationWording"/>
+					<xsd:element minOccurs="0" ref="PaymentMode"/>
+					<xsd:element minOccurs="0" ref="CashSurrValue"/>
+					<xsd:element minOccurs="0" ref="CashValue"/>
+					<xsd:element minOccurs="0" ref="CurrentAmt"/>
+					<xsd:element minOccurs="0" ref="DeathBenefitAmt"/>
+					<xsd:element minOccurs="0" ref="CurrentNumberOfUnits"/>
+					<xsd:element minOccurs="0" ref="ValuePerUnit"/>
+					<xsd:element minOccurs="0" ref="MinPremAmt"/>
+					<xsd:element minOccurs="0" ref="ModalPremAmt"/>
+					<xsd:element minOccurs="0" ref="TargetPremAmt"/>
+					<xsd:element minOccurs="0" ref="AnnualPremAmt"/>
+					<xsd:element minOccurs="0" ref="ConversionDate"/>
+					<xsd:element minOccurs="0" ref="EffDate"/>
+					<xsd:element minOccurs="0" ref="TermDate"/>
+					<xsd:element minOccurs="0" ref="FinalPaymentDate"/>
+					<xsd:element minOccurs="0" ref="PaymentDueDate"/>
+					<xsd:element minOccurs="0" ref="LastPaymentDate"/>
+					<xsd:element minOccurs="0" ref="PremiumPerUnit"/>
+					<xsd:element minOccurs="0" ref="PremiumRatePerUnit"/>
+					<xsd:element minOccurs="0" ref="LastPremAmt"/>
+					<xsd:element minOccurs="0" ref="BenefitAmtAcc"/>
+					<xsd:element minOccurs="0" ref="BenefitAmtSick"/>
+					<xsd:element minOccurs="0" ref="BenefitScheduleType"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element minOccurs="0" ref="LineOfBusiness"/>
+					<xsd:element minOccurs="0" ref="PaidToDate"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+				<xsd:attribute name="CarrierLicenseID" type="xsd:IDREF"/>
+				<xsd:attribute name="IncreasedCoverageID" type="xsd:IDREF"/>
+			</xsd:complexType>
+			<xsd:element name="Activity" type="Activity_Type"/>
+			<xsd:complexType name="Activity_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="ActivityDetails"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="AltPremMode" type="AltPremMode_Type"/>
+			<xsd:complexType name="AltPremMode_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="PaymentMode"/>
+					<xsd:element minOccurs="0" ref="PaymentAmt"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="ApplicationInfo" type="ApplicationInfo_Type"/>
+			<xsd:complexType name="ApplicationInfo_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="TrackingID"/>
+					<xsd:element minOccurs="0" ref="HOAppFormNumber"/>
+					<xsd:element minOccurs="0" ref="ApplicationType"/>
+					<xsd:element minOccurs="0" ref="ApplicationJurisdiction"/>
+					<xsd:element minOccurs="0" ref="ApplicationCountry"/>
+					<xsd:element minOccurs="0" ref="FormalAppInd"/>
+					<xsd:element minOccurs="0" ref="SignedDate"/>
+					<xsd:element minOccurs="0" ref="SubmissionDate"/>
+					<xsd:element minOccurs="0" ref="SubmissionTime"/>
+					<xsd:element minOccurs="0" ref="RequestedIssueDate"/>
+					<xsd:element minOccurs="0" ref="RequestedPolDate"/>
+					<xsd:element minOccurs="0" ref="CWAAmt"/>
+					<xsd:element minOccurs="0" ref="TotalCWAAmt"/>
+					<xsd:element minOccurs="0" ref="PaymentForm"/>
+					<xsd:element minOccurs="0" ref="PremBalDue"/>
+					<xsd:element minOccurs="0" ref="MaxRiskAmt"/>
+					<xsd:element minOccurs="0" ref="HOAppFormType"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="CasePartyID" type="xsd:IDREF"/>
+				<xsd:attribute name="ReqPolicyDeliverToPartyID" type="xsd:IDREF"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="Banking" type="Banking_Type"/>
+			<xsd:complexType name="Banking_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="BankAcctType"/>
+					<xsd:element minOccurs="0" ref="AccountNumber"/>
+					<xsd:element minOccurs="0" ref="RoutingNum"/>
+					<xsd:element minOccurs="0" ref="AcctHolderName"/>
+					<xsd:element minOccurs="0" ref="BankName"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="Documents" type="Documents_Type"/>
+			<xsd:complexType name="Documents_Type">
+				<xsd:sequence>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Document"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="Document" type="Document_Type"/>
+			<xsd:complexType name="Document_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="DocumentType"/>
+					<xsd:element minOccurs="0" ref="ReRouteIndicator"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="Beneficiary" type="Beneficiary_Type"/>
+			<xsd:complexType name="Beneficiary_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="Line1"/>
+					<xsd:element minOccurs="0" ref="Line2"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="FinancialActivity" type="FinancialActivity_Type"/>
+			<xsd:complexType name="FinancialActivity_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="FinActivityType"/>
+					<xsd:element minOccurs="0" ref="FinActivityDate"/>
+					<xsd:element minOccurs="0" ref="PaymentMode"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Payment"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="PartyBlob" type="PartyBlob_Type"/>
+			<xsd:complexType name="PartyBlob_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="Line1"/>
+					<xsd:element minOccurs="0" ref="Line2"/>
+					<xsd:element minOccurs="0" ref="Line3"/>
+					<xsd:element minOccurs="0" ref="Line4"/>
+					<xsd:element minOccurs="0" ref="Line5"/>
+					<xsd:element minOccurs="0" ref="Line6"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="Assignee" type="Assignee_Type"/>
+			<xsd:complexType name="Assignee_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="AssigneeIndicator"/>
+					<xsd:element minOccurs="0" ref="Line1"/>
+					<xsd:element minOccurs="0" ref="Line2"/>
+					<xsd:element minOccurs="0" ref="Line3"/>
+					<xsd:element minOccurs="0" ref="Line4"/>
+					<xsd:element minOccurs="0" ref="Line5"/>
+					<xsd:element minOccurs="0" ref="Line6"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="Payment" type="Payment_Type"/>
+			<xsd:complexType name="Payment_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="PaymentAmt"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="Relation" type="Relation_Type"/>
+			<xsd:complexType name="Relation_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="RelationKey"/>
+					<xsd:element minOccurs="0" ref="OriginatingObjectType"/>
+					<xsd:element minOccurs="0" ref="RelatedObjectType"/>
+					<xsd:element minOccurs="0" ref="RelationRoleCode"/>
+					<xsd:element minOccurs="0" ref="RelationDescription"/>
+					<xsd:element minOccurs="0" ref="Dependent"/>
+					<xsd:element minOccurs="0" ref="InterestPercent"/>
+					<xsd:element minOccurs="0" ref="RelatedRefID"/>
+					<xsd:element minOccurs="0" ref="PrimaryAddressID"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="OriginatingObjectID" type="xsd:string"/>
+				<xsd:attribute name="RelatedObjectID" type="xsd:string"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="SourceInfo" type="SourceInfo_Type"/>
+			<xsd:complexType name="SourceInfo_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="CreationDate"/>
+					<xsd:element minOccurs="0" ref="CreationTime"/>
+					<xsd:element minOccurs="0" ref="SourceInfoName"/>
+					<xsd:element minOccurs="0" ref="SourceInfoDescription"/>
+					<xsd:element minOccurs="0" ref="SourceInfoComment"/>
+					<xsd:element minOccurs="0" ref="FileControlID"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="KeyedValue"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="AbbrName" type="xsd:string"/>
+			<xsd:element name="AccountNumber" type="xsd:string"/>
+			<xsd:element name="AcctHolderName" type="xsd:string"/>
+			<xsd:element name="ActivityDetails" type="xsd:string"/>
+			<xsd:element name="AddressBarCodeInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="AddressCountry" type="xsd:string"/>
+			<xsd:element name="AddressCountryTC" type="OLI_LU_NATION"/>
+			<xsd:element name="AddressFormatTC" type="OLI_LU_ADDRFORMATTC"/>
+			<xsd:element name="AddressKey" type="PERSISTKEY"/>
+			<xsd:element name="AddressState" type="xsd:string"/>
+			<xsd:element name="MilitaryPOCode" type="xsd:string"/>
+			<xsd:element name="MilitaryCode" type="xsd:string"/>
+			<xsd:element name="MilitaryLOCCode" type="xsd:string"/>
+			<xsd:element name="CityForiegn" type="xsd:string"/>
+			<xsd:element name="PostalCodeForiegn" type="xsd:string"/>
+			<xsd:element name="Province" type="xsd:string"/>
+			<xsd:element name="AddressStateTC" type="OLI_LU_STATE"/>
+			<xsd:element name="AddressSysKey" type="SYSKEY"/>
+			<xsd:element name="AddressTypeCode" type="OLI_LU_ADTYPE"/>
+			<xsd:element name="AddressValidInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="AddrLine" type="xsd:string"/>
+			<xsd:element name="Age" type="xsd:integer"/>
+			<xsd:element name="AlternateTaxID" type="xsd:string"/>
+			<xsd:element name="AlternateTaxIDTC" type="OLI_LU_GOVTIDTC"/>
+			<xsd:element name="AnnualPaymentAmt" type="xsd:decimal"/>
+			<xsd:element name="AnnualPremAmt" type="xsd:decimal"/>
+			<xsd:element name="ApplicationCountry" type="OLI_LU_NATION"/>
+			<xsd:element name="ApplicationJurisdiction" type="OLI_LU_STATE"/>
+			<xsd:element name="ApplicationType" type="OLI_LU_APPTYPE"/>
+			<xsd:element name="AppName" type="xsd:string"/>
+			<xsd:element name="AppVer" type="xsd:string"/>
+			<xsd:element name="AreaCode" type="xsd:string"/>
+			<xsd:element name="AttentionLine" type="xsd:string"/>
+			<xsd:element name="BankAcctType" type="OLI_LU_BANKACCTTYPE"/>
+			<xsd:element name="BankName" type="xsd:string"/>
+			<xsd:element name="BeneDesignationWording" type="xsd:string"/>
+			<xsd:element name="BenefitAmtAcc" type="xsd:decimal"/>
+			<xsd:element name="BenefitAmtSick" type="xsd:decimal"/>
+			<xsd:element name="BenefitChangeDate" type="xsd:date"/>
+			<xsd:element name="BenefitScheduleType" type="OLI_LU_BENEFITSCHEDTYPE"/>
+			<xsd:element name="BenefitStructure" type="OLI_LU_BENESTRUCTTYPE"/>
+			<xsd:element name="BestTimeToCallFrom" type="xsd:time"/>
+			<xsd:element name="BestTimeToCallTo" type="xsd:time"/>
+			<xsd:element name="BilledToDate" type="xsd:date"/>
+			<xsd:element name="BillingDetail" type="BillingDetail_Type"/>
+			<xsd:complexType name="BillingDetail_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="BilledToDate"/>
+					<xsd:element minOccurs="0" ref="DividendReductionAmt"/>
+					<xsd:element minOccurs="0" ref="NonDividendReductionAmt"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="BillingStatement" type="BillingStatement_Type"/>
+			<xsd:complexType name="BillingStatement_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="PaymentDueDate"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="BillingDetail"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="BillNumber" type="xsd:string"/>
+			<xsd:element name="BirthCity" type="xsd:string"/>
+			<xsd:element name="BirthCountry" type="OLI_LU_NATION"/>
+			<xsd:element name="BirthDate" type="xsd:date"/>
+			<xsd:element name="BirthJurisdiction" type="xsd:string"/>
+			<xsd:element name="BirthJurisdictionTC" type="OLI_LU_STATE"/>
+			<xsd:element name="BusinessAssetAmt" type="xsd:decimal"/>
+			<xsd:element name="BusinessDesc" type="xsd:string"/>
+			<xsd:element name="CarrierAdminSystem" type="xsd:string"/>
+			<xsd:element name="CarrierAppointmentCode" type="xsd:string"/>
+			<xsd:element name="CarrierAppointmentName" type="xsd:string"/>
+			<xsd:element name="CarrierApptStatus" type="OLI_LU_PROSTAT"/>
+			<xsd:element name="CarrierApptTypeCode" type="OLI_LU_PROTYPE"/>
+			<xsd:element name="CashValueErrorInd" type="xsd:string"/>
+			<xsd:element name="CashSurrValue" type="xsd:decimal"/>
+			<xsd:element name="CashValue" type="xsd:decimal"/>
+			<xsd:element name="CashValueAmt" type="xsd:decimal"/>
+			<xsd:element name="CauseOfDeathTC" type="OLI_LU_MEDCOND"/>
+			<xsd:element name="CausePrecedence" type="OLI_LU_PRECEDENCE"/>
+			<xsd:element name="ChangeBasedOn" type="OLI_LU_CHNGBASIS"/>
+			<xsd:element name="ChangeComment" type="xsd:string"/>
+			<xsd:element name="ChangeKey" type="xsd:string"/>
+			<xsd:element name="ChangeObjectType" type="OLI_LU_OBJECTTYPE"/>
+			<xsd:element name="ChangeSubTypeKey" type="PERSISTKEY"/>
+			<xsd:element name="ChangeSubTypeSysKey" type="SYSKEY"/>
+			<xsd:element name="ChangeTC" type="OLI_LU_CHNGTYPE"/>
+			<xsd:element name="ChargeTotalAmt" type="xsd:decimal"/>
+			<xsd:element name="Citizenship" type="OLI_LU_NATION"/>
+			<xsd:element name="City" type="xsd:string"/>
+			<xsd:element name="CityCode" type="xsd:string"/>
+			<xsd:element name="CodeDefinition" type="CodeDefinition_Type"/>
+			<xsd:complexType name="CodeDefinition_Type">
+				<xsd:sequence>
+					<xsd:choice minOccurs="0">
+						<xsd:element minOccurs="0" ref="EnumeratedTypeCodeValue"/>
+						<xsd:element minOccurs="0" ref="EnumeratedStringValue"/>
+					</xsd:choice>
+					<xsd:element minOccurs="0" ref="Name"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="CodeList" type="CodeList_Type"/>
+			<xsd:complexType name="CodeList_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="CodeListCode"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="CodeDefinition"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="CodeListCode" type="xsd:string"/>
+			<xsd:element name="CommissionOptionSelected" type="OLI_LU_COMMOPTION"/>
+			<xsd:element name="CompanyProducerID" type="xsd:string"/>
+			<xsd:element name="ConditionalReceiptInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="ConversionCreditAmt" type="xsd:decimal"/>
+			<xsd:element name="ConversionDate" type="xsd:date"/>
+			<xsd:element name="ConvertToPrivateInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="CountryCode" type="xsd:string"/>
+			<xsd:element name="CoverageKey" type="PERSISTKEY"/>
+			<xsd:element name="CoverageSysKey" type="SYSKEY"/>
+			<xsd:element name="CovNumber" type="xsd:string"/>
+			<xsd:element name="CreationDate" type="xsd:date"/>
+			<xsd:element name="CreationTime" type="xsd:time"/>
+			<xsd:element name="CriteriaOperator" type="CRITERIA_OPERATOR"/>
+			<xsd:element name="CurrentAmt" type="xsd:decimal"/>
+			<xsd:element name="CurrentLanguage" type="OLI_LU_LANGUAGES"/>
+			<xsd:element name="CurrentNumberOfUnits" type="xsd:double"/>
+			<xsd:element name="CurrIntRate" type="xsd:double"/>
+			<xsd:element name="CurrIntRateDate" type="xsd:date"/>
+			<xsd:element name="CurrLoanIntRate" type="xsd:double"/>
+			<xsd:element name="CWAAmt" type="xsd:decimal"/>
+			<xsd:element name="DBA" type="xsd:string"/>
+			<xsd:element name="DeathBenefitAmt" type="xsd:decimal"/>
+			<xsd:element name="DeathBenefitOptionName" type="xsd:string"/>
+			<xsd:element name="DeathBenefitOptType" type="OLI_LU_DTHBENETYPE"/>
+			<xsd:element name="Dependent" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="DependentDetails" type="xsd:string"/>
+			<xsd:element name="DialNumber" type="xsd:string"/>
+			<xsd:element name="DividendReductionAmt" type="xsd:decimal"/>
+			<xsd:element name="DivPaidInCash" type="xsd:decimal"/>
+			<xsd:element name="DivType" type="OLI_LU_DIVTYPE"/>
+			<xsd:element name="DocumentControlNumber" type="xsd:string"/>
+			<xsd:element name="Duration" type="xsd:integer"/>
+			<xsd:element name="EffDate" type="xsd:date"/>
+			<xsd:element name="ElementName" type="xsd:string"/>
+			<xsd:element name="EligibleDependents" type="EligibleDependents_Type"/>
+			<xsd:complexType name="EligibleDependents_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="DependentDetails"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="EMailAddressKey" type="PERSISTKEY"/>
+			<xsd:element name="EMailAddressSysKey" type="SYSKEY"/>
+			<xsd:element name="EMailType" type="OLI_LU_EMAILTYPE"/>
+			<xsd:element name="Employment" type="Employment_Type"/>
+			<xsd:complexType name="Employment_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="TerminationDate"/>
+					<xsd:element minOccurs="0" ref="SalaryMode"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="EmployerPartyID" type="xsd:IDREF"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="EndDate" type="xsd:date"/>
+			<xsd:element name="EnumeratedStringValue" type="xsd:string"/>
+			<xsd:element name="EnumeratedTypeCodeValue" type="ENUMERATEDTYPECODEVALUE_TYPE"/>
+			<xsd:complexType name="EnumeratedValue_Type">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="T" type="xsd:string"/>
+						<xsd:attribute name="DT" type="xsd:date"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:element name="EquivalentAge" type="xsd:integer"/>
+			<xsd:element name="EstabDate" type="xsd:date"/>
+			<xsd:element name="EstGrossAnnualOtherIncome" type="xsd:decimal"/>
+			<xsd:element name="EstNetWorth" type="xsd:decimal"/>
+			<xsd:element name="EstSalary" type="xsd:decimal"/>
+			<xsd:element name="EstTotAssetsAmt" type="xsd:decimal"/>
+			<xsd:element name="FlipIndicator" type="xsd:string"/>
+			<xsd:element name="EstTotLiabilitiesAmt" type="xsd:decimal"/>
+			<xsd:element name="Exchange1035Ind" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="ExchangeReasonCode" type="OLI_LU_EXCHGREASON"/>
+			<xsd:element name="ExpDate" type="xsd:date"/>
+			<xsd:element name="ExpiryDate" type="xsd:date"/>
+			<xsd:element name="Ext" type="xsd:string"/>
+			<xsd:element name="FaceAmt" type="xsd:decimal"/>
+			<xsd:element name="FaceUnits" type="xsd:double"/>
+			<xsd:element name="FileControlID" type="xsd:string"/>
+			<xsd:element name="FinActivityType" type="OLI_LU_FINACTTYPE"/>
+			<xsd:element name="FinalPaymentDate" type="xsd:date"/>
+			<xsd:element name="FinancialStatement" type="FinancialStatement_Type"/>
+			<xsd:complexType name="FinancialStatement_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="BillingStatement"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="FinReportingCarrierCode" type="xsd:string"/>
+			<xsd:element name="FirstName" type="xsd:string"/>
+			<xsd:element name="FormalAppInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="FormInstance" type="FormInstance_Type"/>
+			<xsd:element name="FormInstanceCategory" type="xsd:string"/>
+			<xsd:complexType name="FormInstance_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="FormInstanceCategory"/>
+					<xsd:element minOccurs="0" ref="DocumentControlNumber"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="FormNo" type="xsd:string"/>
+			<xsd:element name="FullName" type="xsd:string"/>
+			<xsd:element name="GDBDate" type="xsd:date"/>
+			<xsd:element name="GDBValue" type="xsd:decimal"/>
+			<xsd:element name="Gender" type="OLI_LU_GENDER"/>
+			<xsd:element name="GovtAllotmentSuspenseAcctAmt" type="xsd:decimal"/>
+			<xsd:element name="GovtID" type="xsd:string"/>
+			<xsd:element name="GovtIDCertificationDate" type="xsd:date"/>
+			<xsd:element name="GovtIDExpDate" type="xsd:date"/>
+			<xsd:element name="GovtIDInfo" type="GovtIDInfo_Type"/>
+			<xsd:complexType name="GovtIDInfo_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="GovtIDInfoKey"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="GovtIDInfoSysKey"/>
+					<xsd:element minOccurs="0" ref="GovtID"/>
+					<xsd:element minOccurs="0" ref="GovtIDStat"/>
+					<xsd:element minOccurs="0" ref="GovtIDTC"/>
+					<xsd:element minOccurs="0" ref="GovtIDCertificationDate"/>
+					<xsd:element minOccurs="0" ref="WithholdingRequiredInd"/>
+					<xsd:element minOccurs="0" ref="GovtIDIssueDate"/>
+					<xsd:element minOccurs="0" ref="GovtIDExpDate"/>
+					<xsd:element minOccurs="0" ref="GovtIDIssueAgency"/>
+					<xsd:element minOccurs="0" ref="Locality"/>
+					<xsd:element minOccurs="0" ref="Nation"/>
+					<xsd:element minOccurs="0" ref="Jurisdiction"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="GovtIDInfoKey" type="PERSISTKEY"/>
+			<xsd:element name="GovtIDInfoSysKey" type="SYSKEY"/>
+			<xsd:element name="GovtIDIssueAgency" type="xsd:string"/>
+			<xsd:element name="GovtIDIssueDate" type="xsd:date"/>
+			<xsd:element name="GovtIDStat" type="OLI_LU_GOVTIDSTAT"/>
+			<xsd:element name="GovtIDTC" type="OLI_LU_GOVTIDTC"/>
+			<xsd:element name="GroupPolicy" type="GroupPolicy_Type"/>
+			<xsd:complexType name="GroupPolicy_Type">
+				<xsd:sequence>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="EligibleDependents"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+				<xsd:attribute name="DataRep" type="DATAREP_TYPES"/>
+			</xsd:complexType>
+			<xsd:element name="GuaranteedCoverageOption" type="OLI_LU_GTDPURCHOPT"/>
+			<xsd:element name="HOAppFormNumber" type="xsd:string"/>
+			<xsd:element name="HOAppFormType" type="OLI_LU_ATTACHMENTTYPE"/>
+			<xsd:element name="HoldingName" type="xsd:string"/>
+			<xsd:element name="HoldingTypeCode" type="OLI_LU_HOLDTYPE"/>
+			<xsd:element name="IndicatorCode" type="OLI_LU_COVINDCODE"/>
+			<xsd:element name="InitDepositAmt" type="xsd:decimal"/>
+			<xsd:element name="InitDepositDate" type="xsd:date"/>
+			<xsd:element name="InitialPremAmt" type="xsd:decimal"/>
+			<xsd:element name="Initials" type="xsd:string"/>
+			<xsd:element name="InterestPercent" type="xsd:double"/>
+			<xsd:element name="IssueDate" type="xsd:date"/>
+			<xsd:element name="IssueNation" type="OLI_LU_NATION"/>
+			<xsd:element name="Jurisdiction" type="OLI_LU_STATE"/>
+			<xsd:element name="JuvenilePolicyInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="KeyName" type="xsd:string"/>
+			<xsd:element name="KeyValue" type="KeyValue_Type"/>
+			<xsd:complexType name="KeyValue_Type">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="VendorTC" type="xsd:nonNegativeInteger"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:element name="Language" type="OLI_LU_LANGUAGES"/>
+			<xsd:element name="LastCOIAnnivDate" type="xsd:date"/>
+			<xsd:element name="LastDivAmt" type="xsd:decimal"/>
+			<xsd:element name="LastDivDate" type="xsd:date"/>
+			<xsd:element name="LastLoanAmt" type="xsd:decimal"/>
+			<xsd:element name="LastName" type="xsd:string"/>
+			<xsd:element name="LastNoGoodCheckDate" type="xsd:date"/>
+			<xsd:element name="LastNoGoodCheckReason" type="OLI_LU_NGCHECK"/>
+			<xsd:element name="LastNoticeDate" type="xsd:date"/>
+			<xsd:element name="LastNoticeType" type="OLI_LU_NOTICETYPE"/>
+			<xsd:element name="LastPaymentDate" type="xsd:date"/>
+			<xsd:element name="LastPremAmt" type="xsd:decimal"/>
+			<xsd:element name="LastPremDate" type="xsd:date"/>
+			<xsd:element name="LastPremExpenseCharge" type="xsd:decimal"/>
+			<xsd:element name="LegalAddressInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="LifeCovTypeCode" type="OLI_LU_COVTYPE"/>
+			<xsd:element name="LifeCovStatus" type="OLI_LU_POLSTAT"/>
+			<xsd:element name="LifeKey" type="PERSISTKEY"/>
+			<xsd:element name="LifeSysKey" type="SYSKEY"/>
+			<xsd:element name="Line1" type="xsd:string"/>
+			<xsd:element name="Line2" type="xsd:string"/>
+			<xsd:element name="Line3" type="xsd:string"/>
+			<xsd:element name="Line4" type="xsd:string"/>
+			<xsd:element name="Line5" type="xsd:string"/>
+			<xsd:element name="Line6" type="xsd:string"/>
+			<xsd:element name="DocumentType" type="xsd:string"/>
+			<xsd:element name="ReRouteIndicator" type="xsd:string"/>
+			<xsd:element name="LineOfBusiness" type="OLI_LU_LINEBUS"/>
+			<xsd:element name="LiquidNetWorthAmt" type="xsd:decimal"/>
+			<xsd:element name="LivesType" type="OLI_LU_LIVESTYPE"/>
+			<xsd:element name="LoanIntPaidToDate" type="xsd:date"/>
+			<xsd:element name="LoanIntDue" type="xsd:decimal"/>
+			<xsd:element name="LoanInterestRate" type="xsd:double"/>
+			<xsd:element name="LoanIntTiming" type="OLI_LU_LOANTIMING"/>
+			<xsd:element name="LastLoanDate" type="xsd:date"/>
+			<xsd:element name="LoanBalance" type="xsd:decimal"/>
+			<xsd:element name="Locality" type="xsd:string"/>
+			<xsd:element name="MaxAvailableLoan" type="xsd:decimal"/>
+			<xsd:element name="MarketingName" type="xsd:string"/>
+			<xsd:element name="MarStat" type="OLI_LU_MARSTAT"/>
+			<xsd:element name="MaterialChangeDate" type="xsd:date"/>
+			<xsd:element name="MaxRecords" type="xsd:integer"/>
+			<xsd:element name="MaxRiskAmt" type="xsd:decimal"/>
+			<xsd:element name="MECDate" type="xsd:date"/>
+			<xsd:element name="MECInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="MECType" type="OLI_LU_MECTYPE"/>
+			<xsd:element name="MiddleName" type="xsd:string"/>
+			<xsd:element name="MiddleName1" type="xsd:string"/>
+			<xsd:element name="MiddleName2" type="xsd:string"/>
+			<xsd:element name="MinPremAmt" type="xsd:decimal"/>
+			<xsd:element name="MinPremiumInitialAmt" type="xsd:decimal"/>
+			<xsd:element name="ModalPremAmt" type="xsd:decimal"/>
+			<xsd:element name="ModeChangeInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="Name" type="xsd:string"/>
+			<xsd:element name="Nation" type="OLI_LU_NATION"/>
+			<xsd:element name="NetDeathBenefitAmt" type="xsd:decimal"/>
+			<xsd:element name="NetIncomeAmt" type="xsd:decimal"/>
+			<xsd:element name="NetSavingsAmt" type="xsd:decimal"/>
+			<xsd:element name="NetSurrValueAmt" type="xsd:decimal"/>
+			<xsd:element name="NextAnniversaryDate" type="xsd:date"/>
+			<xsd:element name="NextRecord" type="xsd:integer"/>
+			<xsd:element name="NickName" type="xsd:string"/>
+			<xsd:element name="NonDividendReductionAmt" type="xsd:decimal"/>
+			<xsd:element name="NonFortProv" type="OLI_LU_NONFORTPROV"/>
+			<xsd:element name="ObjectType" type="OLI_LU_OBJECTTYPE"/>
+			<xsd:element name="Occupation" type="xsd:string"/>
+			<xsd:element name="Operation" type="OLI_LU_OPERATION"/>
+			<xsd:element name="OrganizationKey" type="PERSISTKEY"/>
+			<xsd:element name="OrganizationSysKey" type="SYSKEY"/>
+			<xsd:element name="OrgCode" type="xsd:string"/>
+			<xsd:element name="OrgCodeFunction" type="OLI_LU_ORGFUNCT"/>
+			<xsd:element name="OrgCodeName" type="xsd:string"/>
+			<xsd:element name="OrgForm" type="OLI_LU_ORGFORM"/>
+			<xsd:element name="OriginalObjectKey" type="xsd:string"/>
+			<xsd:element name="OriginalObjectType" type="OLI_LU_OBJECTTYPE"/>
+			<xsd:element name="OriginatingObjectType" type="OLI_LU_OBJECTTYPE"/>
+			<xsd:element name="PaidToDate" type="xsd:date"/>
+			<xsd:element name="ParticipatingInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="PartyKey" type="PERSISTKEY"/>
+			<xsd:element name="PartySysKey" type="SYSKEY"/>
+			<xsd:element name="PartyTypeCode" type="OLI_LU_PARTY"/>
+			<xsd:element name="PaymentAmt" type="xsd:decimal"/>
+			<xsd:element name="PaymentDraftDay" type="xsd:integer"/>
+			<xsd:element name="PaymentDueDate" type="xsd:date"/>
+			<xsd:element name="PaymentForm" type="OLI_LU_PAYMENTFORM"/>
+			<xsd:element name="PaymentMethod" type="OLI_LU_PAYMETHOD"/>
+			<xsd:element name="PaymentMode" type="OLI_LU_PAYMODE"/>
+			<xsd:element name="PaymentStructure" type="OLI_LU_PAYMENTSTRUCTTYPE"/>
+			<xsd:element name="PersonKey" type="PERSISTKEY"/>
+			<xsd:element name="PersonSysKey" type="SYSKEY"/>
+			<xsd:element name="PhoneCountryTC" type="OLI_LU_NATION"/>
+			<xsd:element name="PhoneKey" type="PERSISTKEY"/>
+			<xsd:element name="PhoneSysKey" type="SYSKEY"/>
+			<xsd:element name="PhoneTypeCode" type="OLI_LU_PHONETYPE"/>
+			<xsd:element name="PlanName" type="xsd:string"/>
+			<xsd:element name="PolFee" type="xsd:decimal"/>
+			<xsd:element name="PolicyStatus" type="OLI_LU_POLSTAT"/>
+			<xsd:element name="PolicyValue" type="xsd:decimal"/>
+			<xsd:element name="PolicyStatusIndicator" type="xsd:string"/>
+			<xsd:element name="AssigneeIndicator" type="xsd:string"/>
+			<xsd:element name="PolNumber" type="xsd:string"/>
+			<xsd:element name="PostalDropCode" type="xsd:string"/>
+			<xsd:element name="PrefAddr" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="PrefComm" type="OLI_LU_PREFCOMM"/>
+			<xsd:element name="PrefEMailAddr" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="Prefix" type="xsd:string"/>
+			<xsd:element name="PrefPhone" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="PremBalDue" type="xsd:decimal"/>
+			<xsd:element name="PremFreezeDate" type="xsd:date"/>
+			<xsd:element name="PremiumPerUnit" type="xsd:decimal"/>
+			<xsd:element name="PremiumRatePerUnit" type="xsd:double"/>
+			<xsd:element name="PremRefundAmt" type="xsd:decimal"/>
+			<xsd:element name="PreventOverrideInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="PrimaryAddressID" type="xsd:IDREF"/>
+			<xsd:element name="PrimaryObjectType" type="OLI_LU_OBJECTTYPE"/>
+			<xsd:element name="PriorBillNumber" type="xsd:string"/>
+			<xsd:element name="PriorIssueDate" type="xsd:date"/>
+			<xsd:element name="PriorPolicyStatus" type="OLI_LU_POLSTAT"/>
+			<xsd:element name="ProcessingInstructionDesc" type="xsd:string"/>
+			<xsd:element name="ProcessingInstructionKey" type="PERSISTKEY"/>
+			<xsd:element name="ProcessingInstructionSysKey" type="SYSKEY"/>
+			<xsd:element name="ProcessingInstructionType" type="OLI_LU_PROCESSINGINSTRUCTION"/>
+			<xsd:element name="ProductType" type="OLI_LU_POLPROD"/>
+			<xsd:element name="ProductVersionCode" type="xsd:string"/>
+			<xsd:element name="PropertyName" type="xsd:string"/>
+			<xsd:element name="PropertyValue" type="PropertyValue_Type"/>
+			<xsd:complexType name="PropertyValue_Type">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="ACORD_TYPE_CODE"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:element name="Purpose" type="OLI_LU_HOLDPURPOSE"/>
+			<xsd:element name="QualPlanOriginationDate" type="xsd:date"/>
+			<xsd:element name="QualPlanSubType" type="OLI_LU_QUALPLANSUBTYPE"/>
+			<xsd:element name="QualPlanType" type="OLI_LU_QUALPLAN"/>
+			<xsd:element name="RegularLoanBalance" type="xsd:decimal"/>
+			<xsd:element name="ReinstatementDate" type="xsd:date"/>
+			<xsd:element name="ReinsuranceInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="ReinsuranceCode" type="xsd:string"/>
+			<xsd:element name="ReinsuranceDesc" type="xsd:string"/>
+			<xsd:element name="RelatedObjectType" type="OLI_LU_OBJECTTYPE"/>
+			<xsd:element name="RelatedRefID" type="xsd:string"/>
+			<xsd:element name="RelationDescription" type="OLI_LU_RELDESC"/>
+			<xsd:element name="RelationKey" type="PERSISTKEY"/>
+			<xsd:element name="RelationRoleCode" type="OLI_LU_REL"/>
+			<xsd:element name="RenewableInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="RenewalDate" type="xsd:date"/>
+			<xsd:element name="ReplacementType" type="OLI_LU_REPLACETYPE"/>
+			<xsd:element name="RequestedIssueDate" type="xsd:date"/>
+			<xsd:element name="RequestedPolDate" type="xsd:date"/>
+			<xsd:element name="ResidenceCountry" type="OLI_LU_NATION"/>
+			<xsd:element name="ResidenceState" type="OLI_LU_STATE"/>
+			<xsd:element name="ResidenceZip" type="xsd:string"/>
+			<xsd:element name="ReturnedMailInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:element name="RoutingNum" type="xsd:string"/>
+			<xsd:element name="SalaryMode" type="OLI_LU_PAYMODE"/>
+			<xsd:element name="Sequence" type="xsd:integer"/>
+			<xsd:element name="SevenPayPrem" type="xsd:decimal"/>
+			<xsd:element name="ShortName" type="xsd:string"/>
+			<xsd:element name="SignedDate" type="xsd:date"/>
+			<xsd:element name="SitusInfoKey" type="PERSISTKEY"/>
+			<xsd:element name="SitusInfoSysKey" type="SYSKEY"/>
+			<xsd:element name="SitusStatus" type="OLI_LU_SITUSSTAT"/>
+			<xsd:element name="SourceInfoComment" type="xsd:string"/>
+			<xsd:element name="SourceInfoDescription" type="xsd:string"/>
+			<xsd:element name="SourceInfoName" type="xsd:string"/>
+			<xsd:element name="SpecialHandling" type="OLI_LU_SPECIALHANDLING"/>
+			<xsd:element name="SponsoringPlanCode" type="xsd:string"/>
+			<xsd:element name="StartDate" type="xsd:date"/>
+			<xsd:element name="StartRecord" type="xsd:integer"/>
+			<xsd:element name="StatementBasis" type="OLI_LU_STMTBASIS"/>
+			<xsd:element name="StatusChangeDate" type="xsd:date"/>
+			<xsd:element name="AsOfDate" type="xsd:date"/>
+			<xsd:element name="SubmissionDate" type="xsd:date"/>
+			<xsd:element name="SubmissionTime" type="xsd:time"/>
+			<xsd:element name="Suffix" type="xsd:string"/>
+			<xsd:element name="SurrenderChargeAmt" type="xsd:decimal"/>
+			<xsd:element name="SuspenseAmt" type="xsd:decimal"/>
+			<xsd:element name="SvrDate" type="xsd:date"/>
+			<xsd:element name="SvrTime" type="xsd:time"/>
+			<xsd:element name="TargetPremAmt" type="xsd:decimal"/>
+			<xsd:element name="TaxableAmt" type="xsd:decimal"/>
+			<xsd:element name="TaxableIncomeAmt" type="xsd:decimal"/>
+			<xsd:element name="TaxJurisdiction" type="OLI_LU_STATE"/>
+			<xsd:element name="TaxNation" type="OLI_LU_NATION"/>
+			<xsd:element name="TaxOffice" type="xsd:string"/>
+			<xsd:element name="TermDate" type="xsd:date"/>
+			<xsd:element name="TermDivAmt" type="xsd:decimal"/>
+			<xsd:element name="TerminationDate" type="xsd:date"/>
+			<xsd:element name="Title" type="xsd:string"/>
+			<xsd:element name="TotalCWAAmt" type="xsd:decimal"/>
+			<xsd:element name="TotalRiskAmt" type="xsd:decimal"/>
+			<xsd:element name="TotCumPremAmt" type="xsd:decimal"/>
+			<xsd:element name="TrackingID" type="xsd:string"/>
+			<xsd:element name="TranContentCode" type="TRAN_CONTENT_CODES"/>
+			<xsd:element name="TransExeDate" type="xsd:date"/>
+			<xsd:element name="TransExeTime" type="xsd:time"/>
+			<xsd:element name="TransRefGUID" type="xsd:string"/>
+			<xsd:element name="RequestSystem" type="xsd:string"/>
+			<xsd:element name="TransSubType" type="TRANS_SUBTYPE_CODES"/>
+			<xsd:element name="TransType" type="OLI_LU_TRANS_TYPE_CODES"/>
+			<xsd:element name="TrustType" type="OLI_LU_TRUSTTYPE"/>
+			<xsd:element name="TrustTypeDesc" type="xsd:string"/>
+			<xsd:element name="UserDate" type="xsd:date"/>
+			<xsd:element name="UserLoginName" type="xsd:string"/>
+			<xsd:element name="UserSessionKey" type="xsd:string"/>
+			<xsd:element name="UserTime" type="xsd:time"/>
+			<xsd:element name="ReinsuranceInfoKey" type="PERSISTKEY"/>
+			<xsd:element name="ReinsuranceInfoSysKey" type="SYSKEY"/>
+			<xsd:element name="ReinsurersTreatyIdent" type="xsd:string"/>
+			<xsd:element name="ReinsuranceEffDate" type="xsd:date"/>
+			<xsd:element name="RetentionAmt" type="xsd:decimal"/>
+			<xsd:element name="CarrierCode" type="xsd:string"/>
+			<xsd:element name="CarrierName" type="xsd:string"/>
+			<xsd:element name="ParentCarrierCode" type="xsd:string"/>
+			<xsd:element name="ProductCode" type="xsd:string"/>
+			<xsd:element name="PrimaryReinsNetAmtAtRisk" type="xsd:decimal"/>
+			<xsd:element name="SecondaryReinsNetAmtAtRisk" type="xsd:decimal"/>
+			<xsd:element name="PrimaryReinsCeededAmt" type="xsd:decimal"/>
+			<xsd:element name="SecondaryReinsCeededAmt" type="xsd:decimal"/>
+			<xsd:element name="RiderBenefitGroupTypeCode" type="xsd:string"/>
+			<xsd:element name="RiderBenefitGroupTypeDesc" type="xsd:string"/>
+			<xsd:element name="CedentsTreatyIdent" type="xsd:string"/>
+			<xsd:element name="ReinsuredAmt" type="xsd:decimal"/>
+			<xsd:element name="ReinsuranceRiskBasis" type="xsd:string"/>
+			<xsd:element name="UltimateCededAmt" type="xsd:decimal"/>
+			<xsd:element name="NetAmtAtRisk" type="xsd:decimal"/>
+			<xsd:element name="ResponseStatusCode" type="xsd:integer"/>
+			<xsd:element name="ResponseStatusDesc" type="xsd:string"/>
+			<xsd:element name="ResponseID" type="xsd:integer"/>
+			<xsd:element name="ResponseIDType" type="xsd:string"/>
+			<xsd:element name="ExceptionCode" type="xsd:integer"/>
+			<xsd:element name="ExceptionDesc" type="xsd:string"/>
+			<xsd:element name="CorrelationGUID" type="xsd:string"/>
+			<xsd:element name="FinActivityDate" type="xsd:date"/>
+			<xsd:complexType name="V_Type">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="T" type="xsd:integer"/>
+						<xsd:attribute name="DT" type="xsd:date"/>
+						<xsd:attribute name="FN" type="FOOTNOTE_CODES"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:element name="ValuePerUnit" type="xsd:decimal"/>
+			<xsd:element name="VendorCode" type="xsd:string"/>
+			<xsd:complexType name="VendorName_Type">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="VendorCode" type="xsd:string"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:element name="WithholdingRequiredInd" type="OLI_LU_BOOLEAN"/>
+			<xsd:complexType name="Y_Type">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="ComplexContentDescriptorID" type="xsd:IDREF"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:element name="Zip" type="xsd:string"/>
+			<xsd:simpleType name="ACORD_TYPE_CODE">
+				<xsd:restriction base="xsd:nonNegativeInteger"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="BANDINGTYPE_TYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="BENEFIT_INQUIRY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="CONTENTSUBTYPE_TYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="CONTENTTYPE_TYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="CRITERIA_OPERATOR">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="CRITERIA_OPERATOR_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="CRITERIA_OPERATOR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="DATAREP_TYPES">
+				<xsd:restriction base="xsd:NMTOKEN"/>
+			</xsd:simpleType>
+			<xsd:complexType name="ENUMERATEDTYPECODEVALUE_TYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="ENUMERATEDTYPECODEVALUE_TYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="ENUMERATEDTYPECODEVALUE_TYPE_TC">
+				<xsd:restriction base="XTbML_DEFAULT_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="FOOTNOTE_CODES">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="ILL_VAR_PROJTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="INQUIRY_LEVEL_CODES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="KEYSUBTYPE_TYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="KEYTYPE_TYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="LAPSE_REASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_FREELOOKINVEST_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ACCTACTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ACCTDBCRTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ACCTDES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ACTIONTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ACTSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ACTSTATDESC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ACTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ACTTYPEDESC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_ADDRFORMATTC">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_ADDRFORMATTC_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_ADDRFORMATTC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_ADTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_ADTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_ADTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ADVINTCALCRULE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AGEBASIS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AGECALCMETH_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AGEDATEUSE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AGGREGATIONMETHOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AIRCRAFTJOB_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AIRCRAFTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ALLOCATION_RULE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ALLOCATIONOPTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ALLOWEDDATE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ALLOWEDDAY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ALLOWPCTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AMOUNTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AMTCALCMETHOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AMTCONTEXT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ANNDATERULE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ANNIDX_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ANNPAYOUT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ANNPREM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ANSWERCHOICE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ANSWERTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_APPLICABILITY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_APPORIGIN_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_APPPACKAGE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_APPSUBMITTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_APPTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_APPTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_APPTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ARRSUBTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ARRTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ASSEMBLYTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ASSETCLASS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ASSIGNED_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ATTACHLOCATION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ATTACHMENTCATEGORYTC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_ATTACHMENTTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_ATTACHMENTTYPE_TC" use="required"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_ATTACHMENTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ATTANOMALY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AUDTOT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AVAILABILITY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_AVIATIONTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BACKDATE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BALANCETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BALLOONTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_BANKACCTTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_BANKACCTTYPE_TC" use="required"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_BANKACCTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BANKRUPTCYCHAPTER_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BANKRUPTCYSTATUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BASICATTACHMENTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BENCHGTRIG_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BENCHGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BENEDESIGNATION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BENEFICIARYSHAREMETHOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BENEFITCODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BENEFITLIMIT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_BENEFITSCHEDTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_BENEFITSCHEDTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_BENEFITSCHEDTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BENEPAYMENTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BENEPERIOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BENESTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_BENESTRUCTTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_BENESTRUCTTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_BENESTRUCTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BENREDUCEBASEDON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BESTRATE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BILLAMTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BILLSUBTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BONUSREAS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BONUSTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_BOOLEAN">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_BOOLEAN_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_BOOLEAN_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_BUSPROCESS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CAMPAIGNTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CAPABILITYLEVEL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CAPABILTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CAPFLOORCONTRIB_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CAPGAIN_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CAPTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CARDIACINT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CARDIACLOC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CARDIACQUAL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CARDIACTIM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CARRIERFORM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CASESTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CASETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CERTLEVEL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CERTRATE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CHARGECATEGORY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CHILDAGE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CHILDPREM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_CHNGBASIS">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_CHNGBASIS_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_CHNGBASIS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_CHNGTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_CHNGTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_CHNGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CLAIMSTATREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CLISTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CLITYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CLMSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CODELIST_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CODESUPSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_COLINDEX_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_COMMEVENT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_COMMOPTION">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_COMMOPTION_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_COMMOPTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_COMMTRNTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_COMMTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_COMPCLASS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CONDCAUSE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CONDSTATUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CONTINGJOINT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CONTRIBREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_COUNTY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_COVCHGCTLTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_COVEFFDATERSTCT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_COVINDCODE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_COVINDCODE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_COVINDCODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_COVTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_COVTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_COVTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_COVUNITTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CRAFTCERT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CREDCARDTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CREDITADJ_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CRIMETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_CURRENCYTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DATACOLLECTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DATAREQ_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DATATYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DATEBASIS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DATECOLLECT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DAY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DCATYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DEBTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DEDUCTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DEGDIFFICULTY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DELIVERYLEVEL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DENIALMETHOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DENIALTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DESIGNATIONTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DISPOSITIONRESULTS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DISTCHAN_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DISTOPTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DISTRIBUTION_LEVEL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DISTRIBUTIONSUBCHANNEL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DIVAMTDISP_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DIVEARNRULE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DIVELOCTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DIVEPURPOSE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DIVETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DIVOYTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DIVRATETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_DIVTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_DIVTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_DIVTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DLSTATUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DOCCATEGORY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DOCCTRLTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DRIVERSLICENSETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DRUGSOURCE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DRUGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DRVISITREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DTHBENEOPTCHGALLOW_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_DTHBENEPAY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_DTHBENETYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_DTHBENETYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_DTHBENETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_EDUGRADSTAT_EGS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_EDULEVEL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ELECAUTH_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ELIMPERIOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_EMAILTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_EMAILTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_EMAILTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_EMPLOYMENTCLASS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_EMPLOYMENTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_EMPSTATTYPECODES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ENCODETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ENDDATEBASIS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ENDORSEMENT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ESTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ETHNIC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_EVENTTIMING_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_EVENTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_EXAMSTATUSTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_EXCHGREASON">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_EXCHGREASON_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_EXCHGREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_EXTCALL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_EYECOLOR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FEEQUAL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FEETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FEEWAIVERTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FINACTSTATUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FINACTSUBTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_FINACTTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_FINACTTYPE_TC" use="required"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_FINACTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FINBENETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FLATEXTRAPREMBASISCODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FLYINGPURPOSE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FORMINSTDESTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FORMINSTSTATUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FORMINSTUPDTMODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FREQ_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_FUNDRESTRICT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_GAAPCALCBASIS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_GDLNFAILINST_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_GENDER">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_GENDER_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_GENDER_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_GEOREGION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_GOVISSMED_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_GOVSOCINSPART_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_GOVTIDSTAT">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_GOVTIDSTAT_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_GOVTIDSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_GOVTIDTC">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_GOVTIDTC_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_GOVTIDTC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_GPENTRY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_GRPSUBTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_GRPTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_GTDPURCHOPT">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_GTDPURCHOPT_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_GTDPURCHOPT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_HAIRCOLOR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_HASHTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_HEALTHSERVICE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_HOLDINGFORM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_HOLDPURPOSE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_HOLDPURPOSE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_HOLDPURPOSE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_HOLDSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_HOLDTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_HOLDTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_HOLDTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_IDREFTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_IDVERIFICATION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ILLUSREPORTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ILLUSTYPES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_IMAGEFORM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_IMAGEFORMAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_IMMSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_IMPAIRED_TYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INCLUDEOPTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INCOPTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INCRDECR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INFOOBTAINTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INFOSRC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INFOSRVPROVIDER_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INHERITEDTIMING_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INPUTMODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INTCALCTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INTEGRATOR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INTENDUSE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INTENTCATEGORY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INTERESTUSE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INVDETSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INVESTOBJ_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INVESTPROD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INVESTPRODSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INVESTRATESUBTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INVMGR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_INVSTDIV_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_IRSPREMCALCTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_IRSTRIGGER_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_JOINTAGETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LABKITCODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LANGPROF_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_LANGUAGES">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_LANGUAGES_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_LANGUAGES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LEADTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LEVELIZEDOPT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LICENPROV_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LICENSECLASSTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LICENSESTATUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LICENSETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LIFEACTIVITYTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LIFESTYLEVIOLATIONS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LIFETEST_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LIKECONSTRAINTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_LINEBUS">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_LINEBUS_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_LINEBUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LIQUIDITYFEATURE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_LIVESTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_LIVESTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_LIVESTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_LOANTIMING">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_LOANTIMING_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_LIVINGSTATUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LNTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOANSUMMARY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOA_TYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOADINGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOANADJCODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOANDIREC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOANMETHOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOANREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOANRESTRICT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOANSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOANTIMING_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOANTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOASTATREAS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOASTATUSTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOCRESTR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOIROA_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOIROA_REFIDTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LOOKUP_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_LTRINTENT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MANAGEDCARECAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MANNERLOSS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MARKETTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_MARSTAT">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_MARSTAT_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_MARSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MATPAYTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MAXIMUMAMOUNT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MEASUNITS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MEASUREUNITS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MECISSUETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_MECTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_MECTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_MECTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MEDCERTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_MEDCOND">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_MEDCOND_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_MEDCOND_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MEDEQUIP_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MEDEXAM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MEDEXTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MEDUW_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MIBREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MILITARYORGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MILITARYRANK_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MILITARYSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MILPAYGR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MIMETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MINBALCALCTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MISCGUIDELINE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MONEY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MONEYTRSFR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MORTALITYTBL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_MSGSEVERITY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_NAMETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_NATION">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_NATION_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_NATION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_NATURECAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_NATURESUBCAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_NEED_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_NEEDAMTBASIS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_NEGCURRENCYFRMT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_NFOLIMITTYPES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_NFOMODEMETHODS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_NGCHECK">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_NGCHECK_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_NGCHECK_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_NONFORTPROV">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_NONFORTPROV_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_NONFORTPROV_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_NOTICETYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_NOTICETYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_NOTICETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_OBJECTTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_OBJECTTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_OBJECTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_OCCUPCLASS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_OCCUPRATING_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_OFFSETMETHOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_OPERATION">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_OPERATION_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_OPERATION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_OPTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_ORGFORM">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_ORGFORM_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_ORGFORM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_ORGFUNCT">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_ORGFUNCT_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_ORGFUNCT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ORIGSOURCE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_OWNERSHIPOFFUNDS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PARTFREQ_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PARTIALID_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PARTICROLE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_PARTY">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_PARTY_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_PARTY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PARTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PARTYSELECT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PASS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PAYDELMETHOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PAYMENTBASISREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_PAYMENTFORM">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_PAYMENTFORM_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_PAYMENTFORM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PAYMENTSTATUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_PAYMENTSTRUCTTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_PAYMENTSTRUCTTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_PAYMENTSTRUCTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_PAYMETHOD">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_PAYMETHOD_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_PAYMETHOD_TC">
+				<xsd:restriction base="xsd:string"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_PAYMODE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_PAYMODE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_PAYMODE_TC">
+				<xsd:restriction base="xsd:string"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PAYOFFCOND_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PAYRATECAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PAYTYPES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PERILTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PERIODMODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PERSIST_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_PHONETYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_PHONETYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_PHONETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PHYSICIANSPECIALTY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_POLDELMETHOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_POLICYCHARGE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_POLICYREPLPHYSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_POLICYVALUES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_POLISSUE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_POLISSUESUB_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_POLPROD">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_POLPROD_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_POLPROD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_POLSTAT">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_POLSTAT_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_POLSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_POSCURRENCYFRMT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_POSTINGMETHOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_PRECEDENCE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_PRECEDENCE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_PRECEDENCE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_PREFCOMM">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_PREFCOMM_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_PREFCOMM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PREMIUMRATETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PREMOFFSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PREMSCHED_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PREMSOURCE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PREMSUSPENSE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PREMWHELD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PRESCDATASTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PRESCDOSEFORM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PRESCDOSUNIT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PRIORITY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PROAGRESTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PROCEEDINGOUTCOME_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_PROCESSINGINSTRUCTION">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_PROCESSINGINSTRUCTION_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_PROCESSINGINSTRUCTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PROCESSTYPES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PROCTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PRODUCERIDSOURCE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PROFITOBJECTIVE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_PROSTAT">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_PROSTAT_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_PROSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PROSTATEVENT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PROSTATREAS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_PROTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_PROTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_PROTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PROVIDERCLASS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PROVIDERTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PUTCALL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_PUTPROVISION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_QUALIFIED_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_QUALLEVEL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_QUALOFFOR3WAY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_QUALPLAN">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_QUALPLAN_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_QUALPLAN_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_QUALPLANSUBTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_QUALPLANSUBTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_QUALPLANSUBTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_QUALVALUE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_QUESTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RACETRACKTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RANGERATETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RATCOMMRUL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RATEBASEDON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RATEMETH_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RATETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RATINGS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RATINGSRC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RATINGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REASFORLEAVING_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REASONSRCE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RECAPELIG_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RECONCILDTL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RECONSUMMTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REDEMPTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REGINFDISTAGSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REGINFDISTAGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REGINFDISTRIBUTOR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REGISTRATION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REGISTRATION_EXAMTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REGISTRATIONENTITY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REGISTRATIONTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REINRISKBASE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REINSISSUECAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REINSPREMTAXREIMCD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REINSPUR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REINSSOURCE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REINSTATEBASEDON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REINSTATEEFF_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REINSTATEPMNT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REINSTATEPREMCALC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REINSURE_SUBMITTYPES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REJECTIONTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_REL">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_REL_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_REL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RELATIVESIDE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_RELDESC">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_RELDESC_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_RELDESC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RENEWPROV_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_REPLACETYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_REPLACETYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_REPLACETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REPLYTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REQCAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REQCODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REQRESTRICTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REQSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REQSUBSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RESERVEFUNCTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RESPARTY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RESPONSETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RESTRICT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RESTRICTREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RESVALTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RESVMETH_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RETNLEV_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_REWARD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RIDERCAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RIDERSELECTRULE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RIDERSUBTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RIDERTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RISK_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RISKNOTIFYORG_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RISKNOTIFYSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RMDCALCMETH_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RORCALCMETHOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_ROUNDMETH_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RQSTPOLDTREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_RVWREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SAFETYEQUIP_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SEASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SECPURCHTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SERVICEPARAMETERS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SERVICEROLE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SERVICESTATUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SEVERITY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SHARECLASS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SHAREDATATYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SIGNATURETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SIGNRENDERTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SIGNREQTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SIGNREQUIRED_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SIGONFILE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_SITUSSTAT">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_SITUSSTAT_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_SITUSSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SMOKERSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SOLICITOR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SOLUTIONTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SOURCEOFFUNDS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_SPECIALHANDLING">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_SPECIALHANDLING_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_SPECIALHANDLING_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SPEEDDIAL_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SPONSORPLAN_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_STARTDATEBASIS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_STATE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_STATE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_STATE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_STATEVENTCODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_STATREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_STMTBASIS">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_STMTBASIS_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_STMTBASIS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_STMTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_STOPOPTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_STRUCTURETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SUBACCOUNTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SUBPAYCOMMAGE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SUBRESVCEASE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SUBSTANCETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SUBSTANDARD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SUBSTDRESV_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SUBSYSTEM_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SUPPSOLVETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SURFACETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SURRCHGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SVCPRT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_SYSTEMATIC_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TAMRASUBRATERULE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TARGETAGERULE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TAXABLESTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TAXCALCBIRTHTYPECODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TAXDISBURSETYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TAXLOCATION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TAXPLACE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TAXRULE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TAXSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TAXTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TERRAIN_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TESTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_THERCLASS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TIMINGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TOBACCOTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TOBPREMBASIS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TRACKINGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_TRANS_TYPE_CODES">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_TRANS_TYPE_CODES_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_TRANS_TYPE_CODES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TRAVELENV_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TRAVELPURPOSE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TRAVELRISK_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TRAVELTRANSPORTATION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TREATGUIDE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TREATMENTSTATUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TREATMENTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_TRNSFRAMTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_TRUSTTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_TRUSTTYPE_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_TRUSTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_UNDPRIV_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_UNDSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_UNWRITECLASS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_UNWRITESUBCLASS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_URLTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_USAGESTATUS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_UWCATEGORY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_UWREASONCODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_UWREVREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_VALCLASS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_VARIANT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_VARIANTATT">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_VEHICLE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_VERIFICATIONMETHOD_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_VERIFIERROLE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_VERIFYTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_VESTINGTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_VIOLATIONTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_VISACLASSTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_WAIVERREASON_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_WDORDER_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_WITHBKUPREAS_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_WITHCALCMTH_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_WORKERSCOMP_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_WORKLOCTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_WORKSTAT_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_LU_WTHDRWLRULE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLI_SITUS_REASONCODE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="OLU_LU_CORRGUIDSTATE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="Persist_Types">
+				<xsd:restriction base="xsd:NMTOKEN"/>
+			</xsd:simpleType>
+			<xsd:complexType name="PERSISTKEY">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="Persist" type="Persist_Types"/>
+						<xsd:attribute name="SystemCode" type="xsd:string"/>
+						<xsd:attribute name="VendorCode" type="xsd:string"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="REINS_SUBTRAN_CODES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="REINS_TRANMODEL_CODES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="RESULT_CODES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="RESULT_INFO_CODES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="SCALESUBTYPE_TYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="SCALETYPE_TYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="SYSKEY">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="Persist" type="Persist_Types"/>
+						<xsd:attribute name="SystemCode" type="xsd:string"/>
+						<xsd:attribute name="VendorCode" type="xsd:string"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="TC_ILLUSPRIMTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="TC_ILLUSSECTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="TC_ILLUSTERTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="TC_INTASSUMPTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="TC_MIB_PRIORITY_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="TC_MIB_SEARCHDEPTH_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="TC_MIB_SERVICE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="TC_MORTASSUMPTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="TC_TIMINGOPTION_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="TC_VECTOR_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="TC_VECTORSETTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="TRAN_CONTENT_CODES">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="TRAN_CONTENT_CODES_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="TRAN_CONTENT_CODES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="TRANS_MODE_CODES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="TRANS_SUBTYPE_CODES">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="TRANS_SUBTYPE_CODES_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="TRANS_SUBTYPE_CODES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:simpleType name="XTbML_DEFAULT_TYPE_CODE">
+				<xsd:union>
+					<xsd:simpleType>
+						<xsd:restriction base="xsd:integer">
+							<xsd:minInclusive value="-1"/>
+						</xsd:restriction>
+					</xsd:simpleType>
+					<xsd:simpleType>
+						<xsd:restriction base="ACORD_TYPE_CODE"/>
+					</xsd:simpleType>
+				</xsd:union>
+			</xsd:simpleType>
+            <xsd:element name="operationRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="in" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+        </xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="UserAuthResponse">
+		<wsdl:part element="sch:UserAuthResponse" name="UserAuthResponse">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="TXLifeResponse">
+		<wsdl:part element="sch:TXLifeResponse" name="TXLifeResponse">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="UserAuthRequest">
+		<wsdl:part element="sch:UserAuthRequest" name="UserAuthRequest">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="AdminTxnProcessRequest">
+		<wsdl:part element="sch:AdminTxnProcessRequest" name="AdminTxnProcessRequest">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="TXLifeRequest">
+		<wsdl:part element="sch:TXLifeRequest" name="TXLifeRequest">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="AdminTxnProcessResponse">
+		<wsdl:part element="sch:AdminTxnProcessResponse" name="AdminTxnProcessResponse">
+		</wsdl:part>
+	</wsdl:message>
+    <wsdl:message name="operationRequest">
+    <wsdl:part element="sch:operationRequest" name="parameters"/>
+  </wsdl:message>
+    <wsdl:portType name="AdminTxnProcess">
+		<wsdl:operation name="UserAuth">
+			<wsdl:input message="sch:UserAuthRequest" name="UserAuthRequest">
+			</wsdl:input>
+			<wsdl:output message="sch:UserAuthResponse" name="UserAuthResponse">
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="TXLife">
+			<wsdl:input message="sch:TXLifeRequest" name="TXLifeRequest">
+			</wsdl:input>
+			<wsdl:output message="sch:TXLifeResponse" name="TXLifeResponse">
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="AdminTxnProcess">
+			<wsdl:input message="sch:AdminTxnProcessRequest" name="AdminTxnProcessRequest">
+			</wsdl:input>
+			<wsdl:output message="sch:AdminTxnProcessResponse" name="AdminTxnProcessResponse">
+			</wsdl:output>
+		</wsdl:operation>
+        <wsdl:operation name="operation">
+      <wsdl:input message="sch:operationRequest" name="operationInput"/>
+    </wsdl:operation>
+    </wsdl:portType>
+	<wsdl:binding name="AdminTxnProcessSoap11" type="sch:AdminTxnProcess">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="UserAuth">
+			<soap:operation soapAction=""/>
+			<wsdl:input name="UserAuthRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="UserAuthResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="TXLife">
+			<soap:operation soapAction=""/>
+			<wsdl:input name="TXLifeRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="TXLifeResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="AdminTxnProcess">
+			<soap:operation soapAction=""/>
+			<wsdl:input name="AdminTxnProcessRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="AdminTxnProcessResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="AdminTxnProcessService">
+		<wsdl:port binding="sch:AdminTxnProcessSoap11" name="AdminTxnProcessSoap11">
+			<soap:address location="https://elqxml4gint.glic.com:443/ILSMWeb2/ilws/adminTxnProcess.wsdl"/>
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

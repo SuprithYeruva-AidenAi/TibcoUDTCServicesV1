@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:Q1="http://tns.tibco.com/bw/json/1501662620037" xmlns:Q2="http://www.example.com/namespaces/tns/1501662344881" xmlns:Q3="http://www.example.com/namespaces/tns/1501662294496" xmlns:tns="http://www.example.org/CallContractSearch" elementFormDefault="qualified" targetNamespace="http://www.example.org/CallContractSearch">
+
+	<import namespace="http://www.example.com/namespaces/tns/1501662294496" schemaLocation="PolicySearchRequest.xsd">
+	</import>
+	<import namespace="http://www.example.com/namespaces/tns/1501662344881" schemaLocation="PolicySearchResponse.xsd"/>
+	<element name="Input" type="tns:Input"/>
+
+	<element name="Output" type="tns:Output"/>
+
+	<complexType name="Input">
+		<sequence>
+			<element name="requestId" type="string"/>
+			<element name="contractRequest" type="tns:contractRequest" nillable="true"/>
+		</sequence>
+	</complexType>
+
+	<complexType name="Output">
+		<sequence>
+			<element name="ContractDetails" type="Q2:policyContractDetails">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="contractRequest">
+		<sequence>
+			<element name="requestHeader" type="tns:requestHeader" nillable="true"/>
+			<element name="searchFilters" type="Q3:contractSearchFilters" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="requestHeader">
+		<sequence>
+			<element maxOccurs="1" minOccurs="0" name="appName" type="string" nillable="true">
+			</element>
+			<element maxOccurs="1" minOccurs="0" name="requestId" type="string" nillable="true">
+			</element>
+			<element maxOccurs="1" minOccurs="0" name="userName" type="string" nillable="true">
+			</element>
+			<element maxOccurs="1" minOccurs="0" name="page" type="string" nillable="true">
+			</element>
+			<element maxOccurs="1" minOccurs="0" name="size" type="string" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="searchFilters">
+		<sequence>
+			<element maxOccurs="1" minOccurs="0" name="firstName" type="string">
+			</element>
+			<element maxOccurs="1" minOccurs="0" name="lastName" type="string">
+			</element>
+			<element maxOccurs="1" minOccurs="0" name="taxId" type="string">
+			</element>
+			<element maxOccurs="1" minOccurs="0" name="contractNumber" type="string">
+			</element>
+		</sequence>
+	</complexType>
+</schema>

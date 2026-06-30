@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://glic.com/ilservice/bulkDataTransfer" xmlns:sch="http://glic.com/ilservice/bulkDataTransfer" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://glic.com/ilservice/bulkDataTransfer">
+	<wsdl:types>
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://glic.com/ilservice/bulkDataTransfer" xmlns="http://glic.com/ilservice/bulkDataTransfer">
+			<xsd:element name="BulkDataTransferRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="TXLife" type="TXLife_Type"/>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="BulkDataTransferResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="TXLife" type="TXLife_Type"/>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="TXLife" type="TXLife_Type"/>
+			<xsd:complexType name="TXLife_Type">
+				<xsd:sequence>
+					<xsd:choice>
+						<xsd:sequence>
+							<xsd:element ref="UserAuthRequest"/>
+							<xsd:element maxOccurs="unbounded" ref="TXLifeRequest"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:element ref="UserAuthResponse"/>
+							<xsd:element maxOccurs="unbounded" ref="TXLifeResponse"/>
+							<xsd:element maxOccurs="unbounded" ref="ResponseStatus"/>
+						</xsd:sequence>
+					</xsd:choice>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="UserAuthRequest" type="UserAuthRequest_Type"/>
+			<xsd:complexType name="UserAuthRequest_Type">
+				<xsd:sequence>
+					<xsd:choice minOccurs="0">
+						<xsd:sequence>
+							<xsd:element minOccurs="0" name="UserLoginName" type="xsd:string"/>
+							<xsd:element minOccurs="0" name="UserPswd" type="xsd:string"/>
+						</xsd:sequence>
+						<xsd:element minOccurs="0" ref="UserSessionKey"/>
+					</xsd:choice>
+					<xsd:element minOccurs="0" name="UserDate" type="xsd:date"/>
+					<xsd:element minOccurs="0" name="UserTime" type="xsd:time"/>
+					<xsd:element minOccurs="0" name="AppName" type="xsd:string"/>
+					<xsd:element minOccurs="0" name="AppVer" type="xsd:string"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="UserAuthResponse" type="UserAuthResponse_Type"/>
+			<xsd:complexType name="UserAuthResponse_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" name="SvrDate" type="xsd:date"/>
+					<xsd:element minOccurs="0" name="SvrTime" type="xsd:time"/>
+					<xsd:element minOccurs="0" ref="UserSessionKey"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="ResponseStatus" type="ResponseStatus_Type"/>
+			<xsd:complexType name="ResponseStatus_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" name="ResponseStatusCode" type="xsd:integer"/>
+					<xsd:element minOccurs="0" name="ResponseStatusDesc" type="xsd:string"/>
+					<xsd:element minOccurs="0" name="ResponseID" type="xsd:integer"/>
+					<xsd:element minOccurs="0" name="ResponseIDType" type="xsd:string"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="ExceptionStatus"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="ExceptionStatus" type="ExceptionStatus_Type"/>
+			<xsd:complexType name="ExceptionStatus_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" name="ExceptionCode" type="xsd:integer"/>
+					<xsd:element minOccurs="0" name="ExceptionDesc" type="xsd:string"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="TXLifeRequest" type="TXLifeRequest_Type"/>
+			<xsd:complexType name="TXLifeRequest_Type">
+				<xsd:sequence>
+					<xsd:element name="TransRefGUID" type="xsd:string"/>
+					<xsd:element ref="TransType"/>
+					<xsd:element minOccurs="0" ref="CriteriaExpression"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+			</xsd:complexType>
+			<xsd:element name="CriteriaExpression" type="CriteriaExpression_Type"/>
+			<xsd:complexType name="CriteriaExpression_Type">
+				<xsd:sequence>
+					<xsd:element maxOccurs="unbounded" ref="Criteria"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="Criteria" type="Criteria_Type"/>
+			<xsd:complexType name="Criteria_Type">
+				<xsd:sequence>
+					<xsd:element name="ObjectType" type="OLI_LU_OBJECTTYPE"/>
+					<xsd:element name="PropertyName" type="xsd:string"/>
+					<xsd:element minOccurs="0" name="PropertyValue" type="PropertyValue_Type"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="TXLifeResponse" type="TXLifeResponse_Type"/>
+			<xsd:complexType name="TXLifeResponse_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" name="TransRefGUID" type="xsd:string"/>
+					<xsd:element minOccurs="0" ref="TransType"/>
+					<xsd:element minOccurs="0" name="TransExeDate" type="xsd:date"/>
+					<xsd:element minOccurs="0" name="TransExeTime" type="xsd:time"/>
+					<xsd:element minOccurs="0" name="CorrelationGUID" type="xsd:string"/>
+					<xsd:element minOccurs="0" ref="OLifE"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+			</xsd:complexType>
+			<xsd:element name="OLifE" type="OLifE_Type"/>
+			<xsd:complexType name="OLifE_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="SourceInfo"/>
+					<xsd:element minOccurs="0" ref="Holding"/>
+				</xsd:sequence>
+				<xsd:attribute name="Version" type="xsd:string"/>
+			</xsd:complexType>
+			<xsd:element name="SourceInfo" type="SourceInfo_Type"/>
+			<xsd:complexType name="SourceInfo_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" name="SourceInfoName" type="xsd:string"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="Holding" type="Holding_Type"/>
+			<xsd:complexType name="Holding_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" ref="Policy"/>
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:ID"/>
+			</xsd:complexType>
+			<xsd:element name="Policy" type="Policy_Type"/>
+			<xsd:complexType name="Policy_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" name="PolNumber" type="xsd:string"/>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="OLifEExtension"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="OLifEExtension" type="OLifEExtension_Type"/>
+			<xsd:complexType name="OLifEExtension_Type">
+				<xsd:sequence>
+					<xsd:element maxOccurs="unbounded" minOccurs="0" ref="Event"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="Event" type="Event_Type"/>
+			<xsd:complexType name="Event_Type">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" name="EventType" type="xsd:string"/>
+					<xsd:element minOccurs="0" name="EventSource" type="xsd:string"/>
+					<xsd:element minOccurs="0" name="EventDate" type="xsd:date"/>
+					<xsd:element minOccurs="0" name="EventCategory" type="xsd:string"/>
+					<xsd:element minOccurs="0" name="EventDesc" type="xsd:string"/>
+					<xsd:element minOccurs="0" name="EventStatus" type="xsd:string"/>
+					<xsd:element minOccurs="0" name="EventOwner" type="xsd:string"/>
+					<xsd:element minOccurs="0" name="EventStartDate" type="xsd:date"/>
+					<xsd:element minOccurs="0" name="EventGroup" type="xsd:string"/>
+					<xsd:element minOccurs="0" name="EventDueDate" type="xsd:date"/>
+					<xsd:element minOccurs="0" name="EventDocID" type="xsd:string"/>
+				</xsd:sequence>
+			</xsd:complexType>
+			<xsd:element name="UserSessionKey" type="xsd:string"/>
+			<xsd:element name="TransType" type="OLI_LU_TRANS_TYPE_CODES"/>
+			<xsd:simpleType name="ACORD_TYPE_CODE">
+				<xsd:restriction base="xsd:nonNegativeInteger"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_TRANS_TYPE_CODES">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_TRANS_TYPE_CODES_TC"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_TRANS_TYPE_CODES_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="OLI_LU_OBJECTTYPE">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="OLI_LU_OBJECTTYPE_TC" use="required"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+			<xsd:simpleType name="OLI_LU_OBJECTTYPE_TC">
+				<xsd:restriction base="ACORD_TYPE_CODE"/>
+			</xsd:simpleType>
+			<xsd:complexType name="PropertyValue_Type">
+				<xsd:simpleContent>
+					<xsd:extension base="xsd:string">
+						<xsd:attribute name="tc" type="ACORD_TYPE_CODE"/>
+					</xsd:extension>
+				</xsd:simpleContent>
+			</xsd:complexType>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="TXLifeResponse">
+		<wsdl:part element="sch:TXLifeResponse" name="TXLifeResponse">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="TXLifeRequest">
+		<wsdl:part element="sch:TXLifeRequest" name="TXLifeRequest">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="UserAuthRequest">
+		<wsdl:part element="sch:UserAuthRequest" name="UserAuthRequest">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="BulkDataTransferRequest">
+		<wsdl:part element="sch:BulkDataTransferRequest" name="BulkDataTransferRequest">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="UserAuthResponse">
+		<wsdl:part element="sch:UserAuthResponse" name="UserAuthResponse">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="BulkDataTransferResponse">
+		<wsdl:part element="sch:BulkDataTransferResponse" name="BulkDataTransferResponse">
+		</wsdl:part>
+	</wsdl:message>
+	<wsdl:portType name="bulkDataTransfer">
+		<wsdl:operation name="TXLife">
+			<wsdl:input message="sch:TXLifeRequest" name="TXLifeRequest">
+			</wsdl:input>
+			<wsdl:output message="sch:TXLifeResponse" name="TXLifeResponse">
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="UserAuth">
+			<wsdl:input message="sch:UserAuthRequest" name="UserAuthRequest">
+			</wsdl:input>
+			<wsdl:output message="sch:UserAuthResponse" name="UserAuthResponse">
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="BulkDataTransfer">
+			<wsdl:input message="sch:BulkDataTransferRequest" name="BulkDataTransferRequest">
+			</wsdl:input>
+			<wsdl:output message="sch:BulkDataTransferResponse" name="BulkDataTransferResponse">
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="bulkDataTransferSoap11" type="sch:bulkDataTransfer">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="TXLife">
+			<soap:operation soapAction=""/>
+			<wsdl:input name="TXLifeRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="TXLifeResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="UserAuth">
+			<soap:operation soapAction=""/>
+			<wsdl:input name="UserAuthRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="UserAuthResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="BulkDataTransfer">
+			<soap:operation soapAction=""/>
+			<wsdl:input name="BulkDataTransferRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="BulkDataTransferResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="bulkDataTransferService">
+		<wsdl:port binding="sch:bulkDataTransferSoap11" name="bulkDataTransferSoap11">
+			<soap:address location="https://eltxml4gint.glic.com:443/ILSMWeb/ilws/bulkDataTransfer.wsdl"/>
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

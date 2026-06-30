@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.example.org/GetContractbyContractNumberResponse"
+	xmlns:tns="http://www.example.org/GetContractbyContractNumberResponse"
+	elementFormDefault="qualified"
+	xmlns:Q1="http://www.example.org/PolicyDetailsSchema"
+	xmlns:pref="http://www.example.org/agentSchema" xmlns:pref1="http://www.example.org/PartySchema">
+
+	<import schemaLocation="../PolicyCommonSchemas/agentSchema.xsd"
+		namespace="http://www.example.org/agentSchema">
+	</import>
+	<import schemaLocation="../PolicyCommonSchemas/PartySchema.xsd" namespace="http://www.example.org/PartySchema"></import>
+	<element name="GetContractbyContractNumber"
+		type="tns:GetContractbyContractNumber" nillable="true">
+	</element>
+
+	<complexType name="GetContractbyContractNumber">
+		<sequence>
+			<element name="status" type="tns:status"></element>
+			<element name="policyDetails" type="tns:contractDetails"
+				maxOccurs="1" minOccurs="1" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="status">
+		<sequence>
+			<element name="statusCode" type="string"></element>
+			<element name="statusMessage" type="string" maxOccurs="1"
+				minOccurs="1" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+
+	<complexType name="contractDetails">
+		<sequence>
+			<element name="caseNumber" type="string" nillable="true"></element>
+			<element name="lineofBusiness" type="string"
+				nillable="true">
+			</element>
+			<element name="contractDate" type="date" nillable="true"></element>
+			<element name="policyNumber" type="string"
+				nillable="true">
+			</element>
+			<element name="policyStatus" type="string"
+				nillable="true">
+			</element>
+			<element name="gomControlNumber" type="string"
+				nillable="true">
+			</element>
+			<element name="listBillNumber" type="string"
+				nillable="true">
+			</element>
+			<element name="planType" type="string" nillable="true"></element>
+			<element name="productName" type="string" nillable="true"></element>
+			<element name="sourceSystem" type="string"
+				nillable="true">
+			</element>
+			<element name="teamCode" type="string" nillable="true"></element>
+			<element name="asOfDate" type="date" nillable="true"></element>
+			<element name="agents" type="pref:agentElementsType"
+				maxOccurs="unbounded" minOccurs="0" nillable="true">
+			</element>
+			<element name="parties" type="pref1:partyElementsType"
+				maxOccurs="unbounded" minOccurs="0" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+</schema>

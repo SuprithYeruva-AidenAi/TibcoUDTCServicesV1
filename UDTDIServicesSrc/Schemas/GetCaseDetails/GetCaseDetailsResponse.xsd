@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.example.org/NewXMLSchema1"
+	xmlns:tns="http://www.example.org/NewXMLSchema1"
+	elementFormDefault="qualified" xmlns:pref="http://www.example.org/TypeValue">
+
+	<import schemaLocation="../CommonSchemas/TypeValue.xsd" namespace="http://www.example.org/TypeValue"></import>
+	<element name="status" type="tns:statusType"></element>
+
+	<element name="diCaseDetails" type="tns:diCaseDetailsType"></element>
+
+	<complexType name="statusType">
+		<sequence>
+			<element name="statusCode" type="string"></element>
+			<element name="statusMessage" type="string"></element>
+		</sequence>
+	</complexType>
+
+	<complexType name="diCaseDetailsType">
+		<sequence>
+			<element name="caseNumber" type="string" nillable="true"></element>
+			<element name="caseName" type="string" nillable="true"></element>
+			<element name="institutionType" type="string"
+				nillable="true">
+			</element>
+			<element name="PACNumber" type="string" nillable="true"></element>
+			<element name="caseAddressLine1" type="string"
+				nillable="true">
+			</element>
+			<element name="caseAddressLine2" type="string"
+				nillable="true">
+			</element>
+			<element name="caseAddressLine3" type="string"
+				nillable="true">
+			</element>
+			<element name="caseAddressCity" type="string"
+				nillable="true">
+			</element>
+			<element name="caseAddressState" type="string"
+				nillable="true">
+			</element>
+			<element name="caseAddressZip" type="string"
+				nillable="true">
+			</element>
+			<element name="unappliedPaymentAmt"
+				type="pref:typeValuePair" nillable="true">
+			</element>
+			<element name="outstandingAmt" type="pref:typeValuePair"
+				nillable="true">
+			</element>
+			<element name="netPaymentAmt" type="pref:typeValuePair"
+				nillable="true">
+			</element>
+			<element name="casePaidToDate" type="date"
+				nillable="true">
+			</element>
+			<element name="productHierarchy1" type="string"
+				maxOccurs="1" minOccurs="0" nillable="true">
+			</element>
+			<element name="productHierarchy2" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+			<element name="casePolicies" type="tns:casePoliciesType"
+				maxOccurs="unbounded" minOccurs="0" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="casePoliciesType">
+		<sequence>
+			<element name="policyNumber" type="string"
+				nillable="true">
+			</element>
+			<element name="policyStatus" type="string"
+				nillable="true">
+			</element>
+			<element name="insuredName" type="string" nillable="true"></element>
+			<element name="installedPremiumAmt"
+				type="pref:typeValuePair" nillable="true">
+			</element>
+			<element name="netUncollectedAmt" type="pref:typeValuePair"
+				nillable="true">
+			</element>
+			<element name="paymentDueDate" type="date"
+				nillable="true">
+			</element>
+			<element name="partialPaymentAmt" type="pref:typeValuePair"
+				maxOccurs="1" minOccurs="0" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+	<element name="CaseDetails" type="tns:CaseDetails"></element>
+
+	<complexType name="CaseDetails">
+		<sequence>
+			<element name="status" type="tns:statusType"></element>
+			<element name="diCaseDetails" type="tns:diCaseDetailsType"
+				maxOccurs="1" minOccurs="0" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+</schema>

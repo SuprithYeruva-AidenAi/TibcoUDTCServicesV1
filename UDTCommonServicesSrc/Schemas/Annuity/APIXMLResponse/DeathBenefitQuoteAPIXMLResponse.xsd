@@ -1,0 +1,77 @@
+<schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns="http://www.w3.org/2001/XMLSchema">
+  <element name="JSON">
+    <complexType>
+      <sequence>
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="AnnuitantAttainedAge" type="integer" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="AEDBPremiumAfterReset" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="AEDBResetAmt" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="AEDBResetDate" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="AEDBWDAfterReset" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="AppState" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="EBRAdjustedPremium" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="EBREarnings" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="EBRIntFromDOD" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="EBRResetDate" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="EBRSpouseContVal" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="GMIBAdjPremium" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="GMIBAdjPremiumGrowth" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="GMIBAnnualFee" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="SevenYrPremAfterReset" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="SevenYrResetAmt" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="SevenYrResetDate" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="SevenYrWDAfterReset" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="StandardDeathBenefit" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="StepUpPremAfterReset" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="StepUpResetAmt" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="StepUpResetDate" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="StepUpStateApprovalDate" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="StepUpWdAfterReset" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="DBValue" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="EBRAmount" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="EBRDaysOfInterest" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="EBRPercent" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="EBRInterestRate" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="CurrentDeathBenefit" type="string" />
+      	<element maxOccurs="1" minOccurs="0" nillable="true"
+      		name="DateOfDeath" type="string" />
+      	<element name="LBRValue" type="string" maxOccurs="1"
+      		minOccurs="0" nillable="true">
+      	</element>
+      	<element name="AdjustedPremium" type="string" maxOccurs="1"
+      		minOccurs="0">
+      	</element>
+      	<element name="TotalPriorWithdrawals" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+      </sequence>
+    </complexType>
+  </element>
+</schema>

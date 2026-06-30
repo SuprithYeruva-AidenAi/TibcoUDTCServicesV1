@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:tns="http://www.example.com/namespaces/tns/1501662294496" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.example.com/namespaces/tns/1501662294496">
+  <xsd:element name="PolicyContractSearchRequest">
+    <xsd:complexType>
+      <xsd:sequence>
+      	<xsd:element maxOccurs="1" minOccurs="0" name="requestHeader"
+      		type="tns:requestHeader" />
+
+
+      	<xsd:element name="searchFilters"
+      		type="tns:contractSearchFilters">
+      	</xsd:element>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+
+  <xsd:complexType name="requestHeader">
+  	<xsd:sequence>
+  		<xsd:element name="appName" type="xsd:string" maxOccurs="1"
+  			minOccurs="0">
+  		</xsd:element>
+  		<xsd:element name="requestId" type="xsd:string" maxOccurs="1"
+  			minOccurs="0">
+  		</xsd:element>
+  		<xsd:element name="userName" type="xsd:string" maxOccurs="1" minOccurs="0"></xsd:element>
+  	</xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="contractSearchFilters">
+  	<xsd:sequence>
+
+  		<xsd:element name="policyNumber" type="xsd:string"
+  			maxOccurs="1" minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="ownersTaxId" type="xsd:string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="LOB" type="xsd:string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="policyOwnerFirstName" type="xsd:string"
+  			maxOccurs="1" minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="policyOwnerLastName" type="xsd:string"
+  			maxOccurs="1" minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="companyName" type="xsd:string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="caseNo" type="xsd:string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="BillingNo" type="xsd:string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="agentFirstName" type="xsd:string"
+  			maxOccurs="1" minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="agentLastName" type="xsd:string"
+  			maxOccurs="1" minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="agentCode" type="xsd:string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="teamCode" type="xsd:string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</xsd:element>
+  		<xsd:element name="agentTaxId" type="xsd:string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</xsd:element>
+
+  		<xsd:element name="excludeInactivePolicy"
+  			type="xsd:boolean" maxOccurs="1" minOccurs="0" default="false" nillable="true">
+  		</xsd:element>
+  	</xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

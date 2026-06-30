@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/LifeTranslation" xmlns:tns="http://www.example.org/LifeTranslation" elementFormDefault="qualified">
+
+    <element name="resultSet"
+    	type="tns:resultSetType">
+    </element>
+    
+    <complexType name="resultSetType">
+    	<sequence>
+    		<element name="record" type="tns:recordType" maxOccurs="unbounded" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="recordType">
+    	<sequence>
+    		<element name="FieldName1" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="Field_Value1" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="FieldName2" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="Field_Value2" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="Translation_Value" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="LOB" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="AdminSystem" type="string" maxOccurs="1" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+</schema>

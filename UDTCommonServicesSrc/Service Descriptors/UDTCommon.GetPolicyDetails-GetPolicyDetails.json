@@ -1,0 +1,1913 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "Summary about the new REST service.",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/admin/policy/{policyNumber}" : {
+      "get" : {
+        "summary" : "",
+        "description" : "Get an item",
+        "operationId" : "getItem",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "sourceSystem",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "requestID",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "appName",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "policyNumber",
+          "in" : "path",
+          "description" : "",
+          "type" : "string",
+          "required" : true
+        }, {
+          "name" : "userName",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a PolicyDetails to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/PolicyDetails"
+            },
+            "headers" : {
+              "Access-Control-Allow-Origin" : {
+                "type" : "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "fundValue" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "TotalFaceAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "policyFees" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "remainingFIO" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "rider" : {
+      "type" : "object",
+      "properties" : {
+        "waitingPeriod" : {
+          "type" : "string"
+        },
+        "benefitPeriod" : {
+          "type" : "string"
+        },
+        "Plan" : {
+          "type" : "string"
+        },
+        "PlanCode" : {
+          "type" : "string"
+        },
+        "riderName" : {
+          "type" : "string"
+        },
+        "terminationDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "riskClass" : {
+          "type" : "string"
+        },
+        "faceAmount" : {
+          "$ref" : "#/definitions/faceAmount"
+        },
+        "annualPremium" : {
+          "$ref" : "#/definitions/annualPremium"
+        }
+      }
+    },
+    "blicLoans" : {
+      "type" : "object",
+      "properties" : {
+        "loanAmount" : {
+          "$ref" : "#/definitions/loanAmount"
+        },
+        "loanIntAmount" : {
+          "$ref" : "#/definitions/loanIntAmount"
+        },
+        "maxLoanAvail" : {
+          "$ref" : "#/definitions/maxLoanAvail"
+        },
+        "loanIntRate" : {
+          "$ref" : "#/definitions/loanIntRate"
+        },
+        "loanApl" : {
+          "type" : "string"
+        },
+        "currentDividendAmount" : {
+          "$ref" : "#/definitions/currentDividendAmount"
+        }
+      }
+    },
+    "DeathBenefit" : {
+      "type" : "object",
+      "properties" : {
+        "deathBenefitOption" : {
+          "type" : "string"
+        }
+      }
+    },
+    "billing" : {
+      "type" : "object",
+      "properties" : {
+        "frequency" : {
+          "type" : "string"
+        },
+        "modalPremium" : {
+          "$ref" : "#/definitions/modalPremium"
+        },
+        "paidToDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "billType" : {
+          "type" : "string"
+        },
+        "netUncollected" : {
+          "$ref" : "#/definitions/netUncollected"
+        },
+        "institutionType" : {
+          "type" : "string"
+        },
+        "pacNumber" : {
+          "type" : "string"
+        },
+        "groupNumber" : {
+          "type" : "string"
+        },
+        "listBillNumber" : {
+          "type" : "string"
+        },
+        "billAnniversary" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "billedToDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "uncollectedAmt" : {
+          "$ref" : "#/definitions/uncollectedAmt"
+        },
+        "suspenseAmt" : {
+          "$ref" : "#/definitions/suspenseAmt"
+        },
+        "totalPremsPaid" : {
+          "$ref" : "#/definitions/totalPremsPaid"
+        }
+      }
+    },
+    "miTotal" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "miAbe" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "PolicyDetails" : {
+      "type" : "object",
+      "required" : [ "status" ],
+      "properties" : {
+        "lineofBusiness" : {
+          "type" : "string"
+        },
+        "status" : {
+          "$ref" : "#/definitions/status"
+        },
+        "policyDetails" : {
+          "$ref" : "#/definitions/policyDetails"
+        },
+        "diPolicyDetails" : {
+          "$ref" : "#/definitions/diPolicyDetails"
+        },
+        "annuityPolicyDetails" : {
+          "$ref" : "#/definitions/annuityPolicyDetails"
+        },
+        "ilPolicyDetails" : {
+          "$ref" : "#/definitions/ilPolicyDetails"
+        }
+      }
+    },
+    "diPolicyDetails" : {
+      "type" : "object",
+      "required" : [ "substandardRating", "groupListBillNum", "TotalFaceAmount", "issueState", "policyNumber", "groupCaseNum", "exclusions", "substandardPercent", "anniversaryDate", "policyDate", "caseNumber", "productHierarchy1", "vipFlag", "productHierarchy2" ],
+      "properties" : {
+        "policyNumber" : {
+          "type" : "string"
+        },
+        "anniversaryDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "policyDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "groupListBillNum" : {
+          "type" : "string"
+        },
+        "groupCaseNum" : {
+          "type" : "string"
+        },
+        "TotalFaceAmount" : {
+          "$ref" : "#/definitions/TotalFaceAmount"
+        },
+        "exclusions" : {
+          "type" : "string"
+        },
+        "substandardRating" : {
+          "type" : "string"
+        },
+        "substandardPercent" : {
+          "$ref" : "#/definitions/substandardPercent"
+        },
+        "productHierarchy1" : {
+          "type" : "string"
+        },
+        "productHierarchy2" : {
+          "type" : "string"
+        },
+        "vipFlag" : {
+          "type" : "string"
+        },
+        "issueState" : {
+          "type" : "string"
+        },
+        "caseNumber" : {
+          "type" : "string"
+        },
+        "totalMonthlyIndemnityBreakdown" : {
+          "$ref" : "#/definitions/totalMonthlyIndemnityBreakdown"
+        },
+        "totalPremiumInstallment" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/totalPremiumInstallment",
+            "uniqueItems" : false
+          }
+        },
+        "contract" : {
+          "$ref" : "#/definitions/contract"
+        },
+        "rider" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/rider",
+            "uniqueItems" : false
+          }
+        },
+        "billing" : {
+          "$ref" : "#/definitions/billing"
+        },
+        "blicLoans" : {
+          "$ref" : "#/definitions/blicLoans"
+        },
+        "GOM" : {
+          "$ref" : "#/definitions/GOM"
+        },
+        "blicValues" : {
+          "$ref" : "#/definitions/blicValues"
+        },
+        "discounts" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/discounts",
+            "uniqueItems" : false
+          }
+        },
+        "exclusionList" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/exclusionList",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "currentYearAddition" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "EPUAPAymentLimit" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "sevenYearEnhancedDBSubsequentWithdrawals" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "earningsBenefitAdjustedPremiums" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "unitValue" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "loanInterestRate" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "ExtraPremium" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "contract" : {
+      "type" : "object",
+      "properties" : {
+        "maturityDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "overageStatus" : {
+          "type" : "string"
+        },
+        "occupationClass" : {
+          "type" : "string"
+        },
+        "policyFees" : {
+          "$ref" : "#/definitions/policyFees"
+        },
+        "productDescription" : {
+          "type" : "string"
+        },
+        "availableFIO" : {
+          "$ref" : "#/definitions/availableFIO"
+        },
+        "originalFIO" : {
+          "$ref" : "#/definitions/originalFIO"
+        },
+        "remainingFIO" : {
+          "$ref" : "#/definitions/remainingFIO"
+        },
+        "bprFlag" : {
+          "type" : "string"
+        },
+        "gradeToLevelDate" : {
+          "type" : "string"
+        }
+      }
+    },
+    "stepUpSubsequentPayments" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "GMIBRiderGMIBAdjPremiumGrowth" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "uncollectedAmt" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "currentYearAdditions" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "penaltyFreeAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "loanIntAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "annuityPolicyDetails" : {
+      "type" : "object",
+      "properties" : {
+        "groupCaseNum" : {
+          "type" : "string"
+        },
+        "NIGOIndicator" : {
+          "type" : "string"
+        },
+        "deathBenefit" : {
+          "$ref" : "#/definitions/deathBenefit"
+        },
+        "contract" : {
+          "$ref" : "#/definitions/contract"
+        },
+        "rider" : {
+          "$ref" : "#/definitions/rider"
+        },
+        "investments" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/investments",
+            "uniqueItems" : false
+          }
+        },
+        "transactionHistory" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/transactionHistory",
+            "uniqueItems" : false
+          }
+        },
+        "futureAllocations" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/futureAllocations",
+            "uniqueItems" : false
+          }
+        },
+        "GOM" : {
+          "$ref" : "#/definitions/GOM"
+        },
+        "currentModel" : {
+          "type" : "string"
+        },
+        "productName" : {
+          "type" : "string"
+        },
+        "totalFundValue" : {
+          "$ref" : "#/definitions/totalFundValue"
+        },
+        "contractQuote" : {
+          "$ref" : "#/definitions/contractQuote"
+        }
+      }
+    },
+    "faceAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "GMIBRiderGMIBAdjPremium" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "totalPremiumsPaid" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "transactionHistory" : {
+      "type" : "object",
+      "properties" : {
+        "amount" : {
+          "$ref" : "#/definitions/amount"
+        },
+        "code" : {
+          "type" : "string"
+        },
+        "dateCreated" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "dateEffective" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "batchSequence" : {
+          "type" : "integer"
+        },
+        "statusCode" : {
+          "type" : "string"
+        }
+      }
+    },
+    "premAmt" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "contractQuote" : {
+      "type" : "object",
+      "properties" : {
+        "totalWithdrawals" : {
+          "$ref" : "#/definitions/totalWithdrawals"
+        },
+        "penaltyFreeAmount" : {
+          "$ref" : "#/definitions/penaltyFreeAmount"
+        }
+      }
+    },
+    "status" : {
+      "type" : "object",
+      "required" : [ "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    },
+    "totalFundValue" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "ExtraPremiums" : {
+      "type" : "object",
+      "properties" : {
+        "ExtraPremium" : {
+          "$ref" : "#/definitions/ExtraPremium"
+        },
+        "XtratermChangeDate" : {
+          "type" : "string",
+          "format" : "date"
+        }
+      }
+    },
+    "miAmb" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "investments" : {
+      "type" : "object",
+      "properties" : {
+        "fundValue" : {
+          "$ref" : "#/definitions/fundValue"
+        },
+        "noOfUnits" : {
+          "type" : "integer"
+        },
+        "fundPercentage" : {
+          "$ref" : "#/definitions/fundPercentage"
+        },
+        "fundName" : {
+          "type" : "string"
+        },
+        "type" : {
+          "type" : "string"
+        },
+        "unitValue" : {
+          "$ref" : "#/definitions/unitValue"
+        }
+      }
+    },
+    "earningsBenefitContinuationValue" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "modalPremium" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "phoneNumbers" : {
+      "type" : "object",
+      "properties" : {
+        "phoneNumber" : {
+          "type" : "string"
+        },
+        "phoneType" : {
+          "type" : "string"
+        }
+      }
+    },
+    "originalFIO" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "exclusionList" : {
+      "type" : "object",
+      "properties" : {
+        "exclusionDescription" : {
+          "type" : "string"
+        }
+      }
+    },
+    "dividendAccum" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "ilPolicyDetails" : {
+      "type" : "object",
+      "properties" : {
+        "anniversaryDate" : {
+          "type" : "string"
+        },
+        "policyDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "ownerCode" : {
+          "type" : "string"
+        },
+        "ASGNCode" : {
+          "type" : "string"
+        },
+        "totalPremiumsPaid" : {
+          "$ref" : "#/definitions/totalPremiumsPaid"
+        },
+        "MECIndicator" : {
+          "type" : "string"
+        },
+        "totalFaceAmount" : {
+          "$ref" : "#/definitions/totalFaceAmount"
+        },
+        "totalPremium" : {
+          "$ref" : "#/definitions/totalPremium"
+        },
+        "ListBill" : {
+          "type" : "string"
+        },
+        "IssueDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "issueState" : {
+          "type" : "string"
+        },
+        "servicingAgencyCode" : {
+          "type" : "string"
+        },
+        "policyFlipIndicator" : {
+          "type" : "string"
+        },
+        "DeathBenefit" : {
+          "$ref" : "#/definitions/DeathBenefit"
+        },
+        "policyValue" : {
+          "$ref" : "#/definitions/policyValue"
+        },
+        "billing" : {
+          "$ref" : "#/definitions/billing"
+        },
+        "funds" : {
+          "$ref" : "#/definitions/funds"
+        },
+        "GOM" : {
+          "$ref" : "#/definitions/GOM"
+        },
+        "loan" : {
+          "$ref" : "#/definitions/loan"
+        },
+        "rider" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/rider",
+            "uniqueItems" : false
+          }
+        },
+        "ExtraPremiums" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/ExtraPremiums",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "totalMonthlyIndemnityBreakdown" : {
+      "type" : "object",
+      "properties" : {
+        "miBase" : {
+          "$ref" : "#/definitions/miBase"
+        },
+        "miAbe" : {
+          "$ref" : "#/definitions/miAbe"
+        },
+        "miAmb" : {
+          "$ref" : "#/definitions/miAmb"
+        },
+        "miSis" : {
+          "$ref" : "#/definitions/miSis"
+        },
+        "miSubtotal" : {
+          "$ref" : "#/definitions/miSubtotal"
+        },
+        "miTotal" : {
+          "$ref" : "#/definitions/miTotal"
+        }
+      }
+    },
+    "policyDetails" : {
+      "type" : "object",
+      "required" : [ "contractDate", "specialHandlingIndicator", "policyNumber", "policyStatus", "asOfDate" ],
+      "properties" : {
+        "contractDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "policyNumber" : {
+          "type" : "string"
+        },
+        "policyStatus" : {
+          "type" : "string"
+        },
+        "agents" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/agents",
+            "uniqueItems" : false
+          }
+        },
+        "parties" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/parties",
+            "uniqueItems" : false
+          }
+        },
+        "specialHandlingIndicator" : {
+          "type" : "string"
+        },
+        "SpecialHandling" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/SpecialHandling",
+            "uniqueItems" : false
+          }
+        },
+        "asOfDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "issueDate" : {
+          "type" : "string",
+          "format" : "date"
+        }
+      }
+    },
+    "agentPercentageSplit" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "deathBenefit" : {
+      "type" : "object",
+      "properties" : {
+        "oneYearEnhancedDBResetDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "sevenYearEnhancedDBResetDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "oneYearEnhancedDBResetAmount" : {
+          "$ref" : "#/definitions/oneYearEnhancedDBResetAmount"
+        },
+        "oneYearEnhancedDBSubsequentPayments" : {
+          "$ref" : "#/definitions/oneYearEnhancedDBSubsequentPayments"
+        },
+        "oneYearEnhancedDBSubsequentWithdrawals" : {
+          "$ref" : "#/definitions/oneYearEnhancedDBSubsequentWithdrawals"
+        },
+        "sevenYearEnhancedDBResetAmount" : {
+          "$ref" : "#/definitions/sevenYearEnhancedDBResetAmount"
+        },
+        "sevenYearEnhancedDBSubsequentPayments" : {
+          "$ref" : "#/definitions/sevenYearEnhancedDBSubsequentPayments"
+        },
+        "sevenYearEnhancedDBSubsequentWithdrawals" : {
+          "$ref" : "#/definitions/sevenYearEnhancedDBSubsequentWithdrawals"
+        },
+        "decedentDateOfDeath" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "appState" : {
+          "type" : "string"
+        },
+        "anntAgeCurrent" : {
+          "type" : "integer"
+        },
+        "stepUpResetDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "stepUpApprovalDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "earningsBenefitResetDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "stepUpResetAmount" : {
+          "$ref" : "#/definitions/stepUpResetAmount"
+        },
+        "stepUpSubsequentPayments" : {
+          "$ref" : "#/definitions/stepUpSubsequentPayments"
+        },
+        "stepUpSubsequentWithdrawals" : {
+          "$ref" : "#/definitions/stepUpSubsequentWithdrawals"
+        },
+        "earningsBenefitEBRInterestFromDOD" : {
+          "$ref" : "#/definitions/earningsBenefitEBRInterestFromDOD"
+        },
+        "earningsBenefitAdjustedPremiums" : {
+          "$ref" : "#/definitions/earningsBenefitAdjustedPremiums"
+        },
+        "earningsBenefitEarnings" : {
+          "$ref" : "#/definitions/earningsBenefitEarnings"
+        },
+        "earningsBenefitContinuationValue" : {
+          "$ref" : "#/definitions/earningsBenefitContinuationValue"
+        },
+        "GMIBRiderGMIBAdjPremiumGrowth" : {
+          "$ref" : "#/definitions/GMIBRiderGMIBAdjPremiumGrowth"
+        },
+        "GMIBRiderGMIBAdjPremium" : {
+          "$ref" : "#/definitions/GMIBRiderGMIBAdjPremium"
+        },
+        "GMIBRiderGMIBProratedAnnualFee" : {
+          "$ref" : "#/definitions/GMIBRiderGMIBProratedAnnualFee"
+        },
+        "earningsBenefitDaysOfInterest" : {
+          "type" : "integer"
+        },
+        "earningsBenefitEBRPer" : {
+          "$ref" : "#/definitions/earningsBenefitEBRPer"
+        },
+        "earningsBenefitInterestRate" : {
+          "$ref" : "#/definitions/earningsBenefitInterestRate"
+        }
+      }
+    },
+    "loanInterestAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "GOM" : {
+      "type" : "object",
+      "properties" : {
+        "gomStatus" : {
+          "type" : "string"
+        },
+        "gomPayorName" : {
+          "type" : "string"
+        },
+        "gomBankName" : {
+          "type" : "string"
+        },
+        "gomRouting" : {
+          "type" : "string"
+        },
+        "gomDraftDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "gomDraftAmt" : {
+          "$ref" : "#/definitions/gomDraftAmt"
+        },
+        "gomControlNbr" : {
+          "type" : "string"
+        },
+        "gomAccountNumber" : {
+          "type" : "string"
+        },
+        "gomInstituteType" : {
+          "type" : "string"
+        },
+        "gomDraftNumber" : {
+          "type" : "string"
+        },
+        "gomDividendAccum" : {
+          "$ref" : "#/definitions/gomDividendAccum"
+        },
+        "gomCurrentYearAddition" : {
+          "$ref" : "#/definitions/gomCurrentYearAddition"
+        },
+        "gomEPUAPaymentLimit" : {
+          "$ref" : "#/definitions/gomEPUAPaymentLimit"
+        },
+        "gomDividendOption" : {
+          "type" : "string"
+        }
+      }
+    },
+    "totalPremium" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "miBase" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "oneYearEnhancedDBSubsequentPayments" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "currentDividendValue" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "loanAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "agents" : {
+      "type" : "object",
+      "properties" : {
+        "agentType" : {
+          "type" : "string"
+        },
+        "enterprisePartyId" : {
+          "type" : "string"
+        },
+        "firstName" : {
+          "type" : "string"
+        },
+        "lastName" : {
+          "type" : "string"
+        },
+        "organizationName" : {
+          "type" : "string"
+        },
+        "taxId" : {
+          "type" : "string"
+        },
+        "role" : {
+          "type" : "string"
+        },
+        "isAgentTransferAuthorized" : {
+          "type" : "boolean"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "agentCode" : {
+          "type" : "string"
+        },
+        "agentPercentageSplit" : {
+          "$ref" : "#/definitions/agentPercentageSplit"
+        },
+        "vipIndicator" : {
+          "type" : "string"
+        },
+        "agencyCode" : {
+          "type" : "string"
+        },
+        "teamCode" : {
+          "type" : "string"
+        },
+        "writingCodeActive" : {
+          "type" : "string"
+        },
+        "writingCodeTerminationDate" : {
+          "type" : "string",
+          "format" : "date"
+        }
+      }
+    },
+    "suspenseAmt" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "totalPremsPaid" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "addresses" : {
+      "type" : "object",
+      "properties" : {
+        "addressLine1" : {
+          "type" : "string"
+        },
+        "addressLine2" : {
+          "type" : "string"
+        },
+        "addressLine3" : {
+          "type" : "string"
+        },
+        "addressLine4" : {
+          "type" : "string"
+        },
+        "addressLine5" : {
+          "type" : "string"
+        },
+        "addressType" : {
+          "type" : "string"
+        },
+        "city" : {
+          "type" : "string"
+        },
+        "country" : {
+          "type" : "string"
+        },
+        "postalCode" : {
+          "type" : "string"
+        },
+        "state" : {
+          "type" : "string"
+        },
+        "addressBlob" : {
+          "type" : "string"
+        },
+        "flipIndicator" : {
+          "type" : "string"
+        },
+        "clientLocationNumberDI" : {
+          "type" : "string"
+        }
+      }
+    },
+    "annualPremium" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "gomCurrentYearAddition" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "blicValues" : {
+      "type" : "object",
+      "properties" : {
+        "dividendAccum" : {
+          "$ref" : "#/definitions/dividendAccum"
+        },
+        "currentYearAddition" : {
+          "$ref" : "#/definitions/currentYearAddition"
+        },
+        "EPUAPAymentLimit" : {
+          "$ref" : "#/definitions/EPUAPAymentLimit"
+        },
+        "dividendOption" : {
+          "type" : "string"
+        },
+        "currentDividendValue" : {
+          "$ref" : "#/definitions/currentDividendValue"
+        },
+        "netCashSurrenderValue" : {
+          "$ref" : "#/definitions/netCashSurrenderValue"
+        }
+      }
+    },
+    "miSis" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "futureAllocations" : {
+      "type" : "object",
+      "properties" : {
+        "fundPercentage" : {
+          "$ref" : "#/definitions/fundPercentage"
+        },
+        "fundName" : {
+          "type" : "string"
+        }
+      }
+    },
+    "emailAddresses" : {
+      "type" : "object",
+      "properties" : {
+        "emailAddress" : {
+          "type" : "string"
+        },
+        "emailType" : {
+          "type" : "string"
+        }
+      }
+    },
+    "SpecialHandling" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "notes" : {
+          "type" : "string"
+        }
+      }
+    },
+    "discounts" : {
+      "type" : "object",
+      "properties" : {
+        "description" : {
+          "type" : "string"
+        },
+        "discountStatus" : {
+          "type" : "string"
+        }
+      }
+    },
+    "earningsBenefitInterestRate" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "currentLoanAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "percentage" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "funds" : {
+      "type" : "object",
+      "properties" : {
+        "fund" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/fund",
+            "uniqueItems" : false
+          }
+        },
+        "totalFundValue" : {
+          "$ref" : "#/definitions/totalFundValue"
+        }
+      }
+    },
+    "modalCatchUpAmt" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "gomDraftAmt" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "policySurrenderValue" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "miSubtotal" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "stepUpSubsequentWithdrawals" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "earningsBenefitEBRPer" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "maxLoanAvail" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "totalFaceAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "availableFIO" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "loanIntRate" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "earningsBenefitEarnings" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "parties" : {
+      "type" : "object",
+      "properties" : {
+        "addresses" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/addresses",
+            "uniqueItems" : false
+          }
+        },
+        "birthDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "emailAddresses" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/emailAddresses",
+            "uniqueItems" : false
+          }
+        },
+        "enterprisePartyId" : {
+          "type" : "integer"
+        },
+        "firstName" : {
+          "type" : "string"
+        },
+        "lastName" : {
+          "type" : "string"
+        },
+        "organizationName" : {
+          "type" : "string"
+        },
+        "partyType" : {
+          "type" : "string"
+        },
+        "phoneNumbers" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/phoneNumbers",
+            "uniqueItems" : false
+          }
+        },
+        "taxId" : {
+          "type" : "string"
+        },
+        "role" : {
+          "type" : "string"
+        },
+        "associationSubType" : {
+          "type" : "string"
+        },
+        "effectiveStartDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "age" : {
+          "type" : "integer"
+        },
+        "issueAge" : {
+          "type" : "integer"
+        },
+        "percentage" : {
+          "$ref" : "#/definitions/percentage"
+        },
+        "gender" : {
+          "type" : "string"
+        },
+        "clientReferenceNumberDI" : {
+          "type" : "string"
+        },
+        "currentAge" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "oneYearEnhancedDBSubsequentWithdrawals" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "loan" : {
+      "type" : "object",
+      "properties" : {
+        "loanInterestAmount" : {
+          "$ref" : "#/definitions/loanInterestAmount"
+        },
+        "loanInterestPaidToDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "loanInterestRate" : {
+          "$ref" : "#/definitions/loanInterestRate"
+        },
+        "APL" : {
+          "type" : "string"
+        },
+        "willPremiumDueAPL" : {
+          "type" : "string"
+        },
+        "maxLoanAvail" : {
+          "$ref" : "#/definitions/maxLoanAvail"
+        },
+        "currentLoanAmount" : {
+          "$ref" : "#/definitions/currentLoanAmount"
+        },
+        "variableLoanOptionIndicator" : {
+          "type" : "string"
+        },
+        "variableLoanAvailabilityDate" : {
+          "type" : "string",
+          "format" : "date"
+        }
+      }
+    },
+    "GMIBRiderGMIBProratedAnnualFee" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "netUncollected" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "policyValue" : {
+      "type" : "object",
+      "properties" : {
+        "policySurrenderValue" : {
+          "$ref" : "#/definitions/policySurrenderValue"
+        },
+        "dividendOption" : {
+          "type" : "string"
+        },
+        "currentDividendAmount" : {
+          "$ref" : "#/definitions/currentDividendAmount"
+        },
+        "currentYearAdditions" : {
+          "$ref" : "#/definitions/currentYearAdditions"
+        },
+        "netCashSurrenderValue" : {
+          "$ref" : "#/definitions/netCashSurrenderValue"
+        }
+      }
+    },
+    "totalWithdrawals" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "oneYearEnhancedDBResetAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "amount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "netCashSurrenderValue" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "totalPremiumInstallment" : {
+      "type" : "object",
+      "properties" : {
+        "frequency" : {
+          "type" : "string"
+        },
+        "premAmt" : {
+          "$ref" : "#/definitions/premAmt"
+        },
+        "modalCatchUpAmt" : {
+          "$ref" : "#/definitions/modalCatchUpAmt"
+        }
+      }
+    },
+    "currentDividendAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "sevenYearEnhancedDBResetAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "sevenYearEnhancedDBSubsequentPayments" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "substandardPercent" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "earningsBenefitEBRInterestFromDOD" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "fundPercentage" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "fund" : {
+      "type" : "object",
+      "properties" : {
+        "fundName" : {
+          "type" : "string"
+        },
+        "fundPercentage" : {
+          "$ref" : "#/definitions/fundPercentage"
+        },
+        "noOfUnits" : {
+          "type" : "string"
+        },
+        "unitValue" : {
+          "$ref" : "#/definitions/unitValue"
+        },
+        "fundValue" : {
+          "$ref" : "#/definitions/fundValue"
+        }
+      }
+    },
+    "gomDividendAccum" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "gomEPUAPaymentLimit" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "stepUpResetAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    }
+  }
+}

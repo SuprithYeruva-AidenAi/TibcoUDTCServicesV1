@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xs:schema xmlns:source="bw.rest" xmlns:tns="http://xmlns.example.com/GetAnnuityPolicyDetailsByDate/parameters" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://xmlns.example.com/GetAnnuityPolicyDetailsByDate/parameters">
+  <xs:element name="udt-api-v1-common-contract-dateGetParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="policyNumber" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="asofDate" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="0" name="requestID" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="0" name="appName" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="0" name="userName" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="udt-api-v1-common-contract-datePutParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="policyNumber" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="asofDate" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="udt-api-v1-common-contract-datePostParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="policyNumber" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="asofDate" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="udt-api-v1-common-contract-dateDeleteParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="policyNumber" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="asofDate" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="udt-api-v1-common-contract-datePatchParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="policyNumber" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="asofDate" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

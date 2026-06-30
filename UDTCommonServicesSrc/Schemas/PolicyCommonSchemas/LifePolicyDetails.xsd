@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:Q1="http://www.example.org/TypeValue" xmlns:tns="http://www.example.org/LifePolicyDetails" elementFormDefault="qualified" targetNamespace="http://www.example.org/LifePolicyDetails">
+
+    <import namespace="http://www.example.org/TypeValue" schemaLocation="../Common/TypeValue.xsd"/>
+    <element name="LifePolicyDetails" type="tns:LifePolicyDetails"/>
+    <complexType name="LifePolicyDetails">
+    	<sequence>
+    		<element maxOccurs="1" minOccurs="0" name="anniversaryDate"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="policyDate"
+    			nillable="true" type="date">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="ownerCode"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="ASGNCode"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0"
+    			name="totalPremiumsPaid" nillable="true"
+    			type="Q1:typeValuePair">
+    		</element>
+
+
+
+
+
+
+    		<element maxOccurs="1" minOccurs="0" name="MECIndicator"
+    			nillable="true" type="string">
+    		</element>
+
+    		<element maxOccurs="1" minOccurs="0" name="totalFaceAmount"
+    			nillable="true" type="Q1:typeValuePair">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="totalPremium"
+    			nillable="true" type="Q1:typeValuePair">
+    		</element>
+
+    		<element maxOccurs="1" minOccurs="0" name="ListBill"
+    			nillable="true" type="string">
+    		</element>
+
+    		<element maxOccurs="1" minOccurs="0" name="IssueDate"
+    			nillable="true" type="date">
+    		</element>
+    		<element name="issueState" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="servicingAgencyCode" type="string"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyFlipIndicator" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="DeathBenefit" type="tns:DeathBenefitType"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="policyValue"
+    			nillable="true" type="tns:dividendType">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="billing"
+    			nillable="true" type="tns:billingType" />
+    		<element maxOccurs="1" minOccurs="0" name="funds"
+    			nillable="true" type="tns:FundsType">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="GOM"
+    			nillable="true" type="tns:GOM">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="loan"
+    			nillable="true" type="tns:loan" />
+    		<element maxOccurs="unbounded" minOccurs="0" name="rider"
+    			nillable="true" type="tns:Rider" />
+    		<element name="ExtraPremiums" type="tns:ExtraPremiumsType"
+    			maxOccurs="unbounded" minOccurs="0" nillable="true">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="GOM">
+    	<sequence>
+    		<element maxOccurs="1" minOccurs="0" name="GOMPayorName"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0"
+    			name="GOMLoanPaymentAmount" nillable="true"
+    			type="Q1:typeValuePair">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="loanRepay"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="GOMControlNumber"
+    			nillable="true" type="string">
+    		</element>
+
+
+    		<element maxOccurs="1" minOccurs="0" name="bank"
+    			nillable="true" type="tns:bankType">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="draft"
+    			nillable="true" type="tns:draftType" />
+    		<element name="loanRepayPHD" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="loan">
+    	<sequence>
+    		<element maxOccurs="1" minOccurs="0" name="loanInterestAmount" nillable="true" type="Q1:typeValuePair"/>
+    		<element maxOccurs="1" minOccurs="0" name="loanInterestPaidToDate" nillable="true" type="date"/>
+    		<element maxOccurs="1" minOccurs="0" name="loanInterestRate" nillable="true" type="Q1:typeValuePair"/>
+    		<element maxOccurs="1" minOccurs="0" name="APL" nillable="true" type="string"/>
+    		<element maxOccurs="1" minOccurs="0" name="willPremiumDueAPL" nillable="true" type="string"/>
+    		<element maxOccurs="1" minOccurs="0" name="maxLoanAvail" nillable="true" type="Q1:typeValuePair"/>
+    		<element maxOccurs="1" minOccurs="0" name="currentLoanAmount" nillable="true" type="Q1:typeValuePair"/>
+
+    		<element maxOccurs="1" minOccurs="0" name="variableLoanOptionIndicator" nillable="true" type="string"/>
+    		<element maxOccurs="1" minOccurs="0" name="variableLoanAvailabilityDate" nillable="true" type="date"/>
+    	</sequence>
+    </complexType>
+
+    <complexType name="Rider">
+    	<sequence>
+    		<element maxOccurs="1" minOccurs="0" name="plan"
+    			nillable="true" type="string">
+    		</element>
+    		<element name="baseBenefitIndicator" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element maxOccurs="1" minOccurs="0" name="planCode"
+    			nillable="true" type="string">
+    		</element>
+
+    		<element maxOccurs="1" minOccurs="0" name="faceAmount"
+    			nillable="true" type="Q1:typeValuePair">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="annualPremium"
+    			nillable="true" type="Q1:typeValuePair" />
+    		<element maxOccurs="1" minOccurs="0" name="rating"
+    			nillable="true" type="string" />
+    		<element maxOccurs="1" minOccurs="0" name="termChangeDate"
+    			nillable="true" type="date" />
+    	</sequence>
+    </complexType>
+    <complexType name="dividendType">
+    	<sequence>
+    		<element maxOccurs="1" minOccurs="0"
+    			name="policySurrenderValue" nillable="true"
+    			type="Q1:typeValuePair">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="dividendOption"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0"
+    			name="currentDividendAmount" nillable="true"
+    			type="Q1:typeValuePair">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0"
+    			name="currentYearAdditions" nillable="true"
+    			type="Q1:typeValuePair" />
+    		<element name="netCashSurrenderValue"
+    			type="Q1:typeValuePair" maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    	</sequence>
+    </complexType>
+    
+    <complexType name="billingType">
+    	<sequence>
+    		<element maxOccurs="1" minOccurs="0" name="frequency"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="modalPremium"
+    			nillable="true" type="Q1:typeValuePair">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="paidToDate"
+    			nillable="true" type="date">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="billType"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0"
+    			name="loanRepaymentAmount" nillable="true"
+    			type="Q1:typeValuePair">
+    		</element>
+
+    		<element maxOccurs="1" minOccurs="0" name="EPUAPaymentLimit"
+    			nillable="true" type="Q1:typeValuePair">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0"
+    			name="maxEPUAPriortoMEC" nillable="true"
+    			type="Q1:typeValuePair">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0"
+    			name="optionQDeficiencyPremium" nillable="true"
+    			type="Q1:typeValuePair">
+    		</element>
+    		<element maxOccurs="unbounded" minOccurs="0" name="suspenseAmounts"
+    			nillable="true" type="tns:suspenseAmountsType" />
+    		<element maxOccurs="1" minOccurs="0" name="billLeadTime"
+    			nillable="true" type="integer">
+    		</element>
+
+
+    		<element name="effectiveDate" type="date" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="billedToDate" type="date" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="loanRePaymentBilledAmount"
+    			type="Q1:typeValuePair" maxOccurs="1" minOccurs="0"
+    			nillable="true">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="bankType">
+    	<sequence>
+
+
+
+    		<element maxOccurs="1" minOccurs="0" name="bankName"
+    			nillable="true" type="string" />
+    		<element maxOccurs="1" minOccurs="0" name="routingNumber"
+    			nillable="true" type="string" />
+    		<element name="accountNumber" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="draftType">
+    	<sequence>
+
+    		<element maxOccurs="1" minOccurs="0" name="DraftAmount" type="Q1:typeValuePair" nillable="true"/>
+    		<element maxOccurs="1" minOccurs="0" name="draftDate" nillable="true" type="string">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="FundType">
+    	<sequence>
+    		<element maxOccurs="1" minOccurs="0" name="fundName"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="fundPercentage"
+    			nillable="true" type="Q1:typeValuePair">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="noOfUnits"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="unitValue"
+    			nillable="true" type="Q1:typeValuePair">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="fundValue"
+    			nillable="true" type="Q1:typeValuePair">
+    		</element>
+
+    	</sequence>
+    </complexType>
+
+    <complexType name="DeathBenefitType">
+    	<sequence>
+    		<element name="deathBenefitOption" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="suspenseAmountsType">
+    	<sequence>
+    		<element name="suspenseAmount" type="Q1:typeValuePair"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="suspenseDate" type="date" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="FundsType">
+    	<sequence>
+    		<element name="fund" type="tns:FundType"
+    			maxOccurs="unbounded" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="totalFundValue" type="Q1:typeValuePair"
+    			maxOccurs="1" minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="ExtraPremiumsType">
+    	<sequence>
+    		<element name="ExtraPremium" type="Q1:typeValuePair"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="XtratermChangeDate" type="date" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+</schema>

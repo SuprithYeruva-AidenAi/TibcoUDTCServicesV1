@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/WorkItemSPOutput" xmlns:tns="http://www.example.org/WorkItemSPOutput" elementFormDefault="qualified" xmlns:Q1="http://www.example.org/WorkItemRequest">
+
+    <import namespace="http://www.example.org/WorkItemRequest" schemaLocation="WorkItemRequest.xsd"></import>
+    <element name="WorkItemSPResponse"
+    	type="tns:WorkItemSPResponseType">
+    </element>
+    
+
+    <complexType name="WorkItemSPResponseType">
+    	<sequence>
+    		<element name="WorkItem_Name" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="WorkItem_Type" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="WorkItem_Action" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="GPAC_WorkItem_Code" type="string"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="Email_Group" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="Email_Subject" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <element name="WorkItemActions" type="tns:WorkItemActionsType"></element>
+    
+    <complexType name="WorkItemActionsType">
+    	<sequence>
+    		<element name="WorkItemAction"
+    			type="tns:WorkItemSPResponseType" maxOccurs="unbounded"
+    			minOccurs="0">
+    		</element>
+    		<element name="APIRequest" type="Q1:WorkItemRequestType"
+    			maxOccurs="1" minOccurs="0">
+    		</element>
+    		<element name="RequestID" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="SuccessCode" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="SuccessMessage" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="ValidationFailureCode" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="ValidationFailureMessage" type="string" maxOccurs="1" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+</schema>

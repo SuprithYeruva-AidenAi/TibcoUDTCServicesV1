@@ -1,0 +1,289 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "GetRelatedPolicies",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/party/{partyId}/policy/{contractNumber}" : {
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "get-getRelatedPolicies",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "sourceSystem",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "requestID",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "appName",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "contractNumber",
+          "in" : "path",
+          "description" : "",
+          "type" : "string",
+          "required" : true
+        }, {
+          "name" : "partyId",
+          "in" : "path",
+          "description" : "",
+          "type" : "string",
+          "required" : true
+        }, {
+          "name" : "userName",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a GetRelatedPoliciesResponse to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/GetRelatedPoliciesResponse"
+            },
+            "headers" : {
+              "Access-Control-Allow-Origin" : {
+                "description" : "",
+                "type" : "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "GetRelatedPoliciesResponse" : {
+      "type" : "object",
+      "required" : [ "status" ],
+      "properties" : {
+        "status" : {
+          "$ref" : "#/definitions/status"
+        },
+        "relatedPolicies" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/relatedPolicies",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "addresses" : {
+      "type" : "object",
+      "properties" : {
+        "addressLine1" : {
+          "type" : "string"
+        },
+        "addressLine2" : {
+          "type" : "string"
+        },
+        "addressLine3" : {
+          "type" : "string"
+        },
+        "addressLine4" : {
+          "type" : "string"
+        },
+        "addressLine5" : {
+          "type" : "string"
+        },
+        "addressType" : {
+          "type" : "string"
+        },
+        "city" : {
+          "type" : "string"
+        },
+        "country" : {
+          "type" : "string"
+        },
+        "postalCode" : {
+          "type" : "string"
+        },
+        "state" : {
+          "type" : "string"
+        },
+        "addressBlob" : {
+          "type" : "string"
+        },
+        "flipIndicator" : {
+          "type" : "string"
+        },
+        "clientLocationNumberDI" : {
+          "type" : "string"
+        }
+      }
+    },
+    "emailAddresses" : {
+      "type" : "object",
+      "properties" : {
+        "emailAddress" : {
+          "type" : "string"
+        },
+        "emailType" : {
+          "type" : "string"
+        }
+      }
+    },
+    "parties" : {
+      "type" : "object",
+      "properties" : {
+        "firstName" : {
+          "type" : "string"
+        },
+        "lastName" : {
+          "type" : "string"
+        },
+        "Name" : {
+          "type" : "string"
+        },
+        "role" : {
+          "type" : "string"
+        },
+        "taxId" : {
+          "type" : "string"
+        },
+        "clientReferenceNumberDI" : {
+          "type" : "string"
+        },
+        "addresses" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/addresses",
+            "uniqueItems" : false
+          }
+        },
+        "phoneNumbers" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/phoneNumbers",
+            "uniqueItems" : false
+          }
+        },
+        "emailAddresses" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/emailAddresses",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "specialHandlingNotes" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "notes" : {
+          "type" : "string"
+        }
+      }
+    },
+    "relatedPolicies" : {
+      "type" : "object",
+      "required" : [ "contractStatus", "specialHandlingIndicator", "sourceSystem", "lineOfBusines", "productName" ],
+      "properties" : {
+        "contractNumber" : {
+          "type" : "string"
+        },
+        "contractStatus" : {
+          "type" : "string"
+        },
+        "specialHandlingIndicator" : {
+          "type" : "string"
+        },
+        "specialHandlingNotes" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/specialHandlingNotes",
+            "uniqueItems" : false
+          }
+        },
+        "lineOfBusines" : {
+          "type" : "string"
+        },
+        "productName" : {
+          "type" : "string"
+        },
+        "agentName" : {
+          "type" : "string"
+        },
+        "sourceSystem" : {
+          "type" : "string"
+        },
+        "agents" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/agents",
+            "uniqueItems" : false
+          }
+        },
+        "parties" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/parties",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "phoneNumbers" : {
+      "type" : "object",
+      "properties" : {
+        "phoneNumber" : {
+          "type" : "string"
+        },
+        "phoneType" : {
+          "type" : "string"
+        }
+      }
+    },
+    "status" : {
+      "type" : "object",
+      "required" : [ "statusMessage", "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    },
+    "agents" : {
+      "type" : "object",
+      "properties" : {
+        "firstName" : {
+          "type" : "string"
+        },
+        "lastName" : {
+          "type" : "string"
+        },
+        "organizationName" : {
+          "type" : "string"
+        },
+        "name" : {
+          "type" : "string"
+        }
+      }
+    }
+  }
+}

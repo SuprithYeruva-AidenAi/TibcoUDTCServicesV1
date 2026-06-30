@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:http="http://xsd.tns.tibco.com/bw/models/sharedresource/httpclient" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmi:id="_ANajQYjJEeeScswYDHpZeA" name="UDTCommon.HttpClientResourceMSL" type="http:HttpClientConfiguration">
+  <jndi:configuration xsi:type="http:HttpClientConfiguration" xmi:id="_ANbxYIjJEeeScswYDHpZeA" httpClientVersion="commons" retryCount="3" useDefaultSSL="true">
+    <substitutionBindings xmi:id="_J097gE4KEeiSctixyM7vqA" template="useSingleThreadConnectionManager" propName="/APISettings/HTTPClient/DisableConnectionPooling"/>
+    <substitutionBindings xmi:id="_LC5uQE4KEeiSctixyM7vqA" template="maxTotalConnections" propName="/APISettings/HTTPClient/MaximumTotalConnections"/>
+    <substitutionBindings xmi:id="_LhnDgE4KEeiSctixyM7vqA" template="maxTotalConnectionsPerHost" propName="/APISettings/HTTPClient/MaximumTotalConnectionsPerHost"/>
+    <substitutionBindings xmi:id="_MSefwE4KEeiSctixyM7vqA" template="idleConnectionTimeout" propName="/APISettings/HTTPClient/IdleConnectionTimeout"/>
+    <tcpDetails xmi:id="_ANbxYYjJEeeScswYDHpZeA">
+      <substitutionBindings xmi:id="_NdLyUJ-VEeewEuzlyTxIog" template="host" propName="/MSL/Host"/>
+      <substitutionBindings xmi:id="_Ot7BcJ-VEeewEuzlyTxIog" template="port" propName="/MSL/Port"/>
+      <substitutionBindings xmi:id="_ct4iQE4KEeiSctixyM7vqA" template="soTimeout" propName="/APISettings/HTTPClient/SocketTimeout"/>
+      <substitutionBindings xmi:id="_dNJ4ME4KEeiSctixyM7vqA" template="connectionTimeout" propName="/APISettings/HTTPClient/ConnectionTimeout"/>
+    </tcpDetails>
+  </jndi:configuration>
+</jndi:namedResource>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.example.org/UpdateAddrSchemas"
+	xmlns:tns="http://www.example.org/UpdateAddrSchemas"
+	elementFormDefault="qualified"
+	xmlns:pref="http://www.example.com/namespaces/tns/1501586344100" xmlns:pref1="http://www.example.com/namespaces/tns/1501586344101">
+
+	<import schemaLocation="updateSourceSystemAddress.xsd" namespace="http://www.example.com/namespaces/tns/1501586344101"></import>
+	<element name="UpdateSourceSystemAddressInput"
+		type="tns:UpdateSourceSystemAddressInputType">
+	</element>
+
+	<complexType name="UpdateSourceSystemAddressInputType">
+		<sequence>
+			<element name="requestId" type="string"></element>
+			<element name="requestHeader"
+				type="pref1:requestHeaderType">
+			</element>
+			<element name="updateAddressDetails"
+				type="pref1:updateAddressDetailsType" maxOccurs="unbounded" minOccurs="0">
+			</element>
+		</sequence>
+	</complexType>
+</schema>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jdbc="http://xsd.tns.tibco.com/amf/models/sharedresource/jdbc" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmlns:subject="http://xsd.tns.tibco.com/trinity/models/identity/subject" xmi:id="_tJ160W0gEeeiZpKu5Gz_5A" name="UDTShared.SharedLogJDBCConnectionResource" type="jdbc:JdbcDataSource">
+  <jndi:reference xmi:id="_tJ3I8G0gEeeiZpKu5Gz_5A" key="subjectJndiName" type="subject:SubjectConfiguration" value=""/>
+  <jndi:configuration xsi:type="jdbc:JdbcDataSource" xmi:id="_tJ3I8W0gEeeiZpKu5Gz_5A">
+    <substitutionBindings xmi:id="_wGZLgG0gEeeiZpKu5Gz_5A" template="username" propName="/JDBC/UserName"/>
+    <substitutionBindings xmi:id="_xFvIoG0gEeeiZpKu5Gz_5A" template="password" propName="/JDBC/Password"/>
+    <substitutionBindings xmi:id="_B9RtgG0hEeeiZpKu5Gz_5A" template="maxConnections" propName="/JDBC/MaxConnections"/>
+    <connectionConfig xsi:type="jdbc:NonXaConnection" xmi:id="_tJ3I8m0gEeeiZpKu5Gz_5A">
+      <substitutionBindings xmi:id="_0I4wkG0gEeeiZpKu5Gz_5A" template="dbURL" propName="/JDBC/ConnectionString"/>
+      <substitutionBindings xmi:id="_3EHyoG0gEeeiZpKu5Gz_5A" template="jdbcDriver" propName="/JDBC/JDBCDriver"/>
+      <substitutionBindings xmi:id="_AO7VUG0hEeeiZpKu5Gz_5A" template="loginTimeout" propName="/JDBC/ConnectionTimeOut"/>
+    </connectionConfig>
+    <connectionProperties xmi:id="_JjhsQMRMEeeiFtETEM4b4A" key="jarFile" value="sqljdbc4"/>
+  </jndi:configuration>
+</jndi:namedResource>

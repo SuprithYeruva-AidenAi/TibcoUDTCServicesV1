@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/GetRole" xmlns:tns="http://www.example.org/GetRole" elementFormDefault="qualified">
+
+    <element name="getRoleInput" type="tns:getRoleInput"></element>
+    
+    <element name="getRoleOutput" type="tns:getRoleOutput"></element>
+    
+    <element name="getRolesInput" type="tns:getRolesInput"></element>
+    
+    <element name="getRolesOutput" type="tns:getRolesOutput"></element>
+
+    <complexType name="getRoleInput">
+    	<sequence>
+    		<element name="requestId" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="contractNumber" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="role" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="LOB" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="adminSystem" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="sourceSystem" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="isMDM" type="boolean" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="getRoleOutput">
+    	<sequence>
+    		<element name="displayRole" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="role" type="string" maxOccurs="1" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="getRolesInput">
+    	<sequence>
+    		<element name="getRolesInput" type="tns:getRoleInput" maxOccurs="unbounded" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="getRolesOutput">
+    	<sequence>
+    		<element name="getRolesOutput" type="tns:getRoleOutput" maxOccurs="unbounded" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+</schema>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.example.org/LogsHistoryResponse"
+	xmlns:tns="http://www.example.org/LogsHistoryResponse"
+	elementFormDefault="qualified" xmlns:pref="http://www.example.org/TypeValue">
+
+	<import schemaLocation="../Common/TypeValue.xsd" namespace="http://www.example.org/TypeValue"></import>
+	<element name="logsHistoryResponse"
+		type="tns:logsHistoryResponseType">
+	</element>
+
+	<complexType name="logsHistoryResponseType">
+		<sequence>
+			<element name="status" type="tns:statusType"
+				nillable="true">
+			</element>
+			<element name="incident" type="tns:incidentType"
+				nillable="true" maxOccurs="unbounded" minOccurs="0">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="statusType">
+		<sequence>
+			<element name="statusCode" type="string" nillable="true"></element>
+			<element name="statusMessage" type="string" nillable="true"
+				maxOccurs="1" minOccurs="0">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="incidentType">
+		<sequence>
+			<element name="incidentNumber" type="string"
+				nillable="true" maxOccurs="1" minOccurs="0">
+			</element>
+			<element name="creationDate" type="string"
+				nillable="true" maxOccurs="1" minOccurs="0">
+			</element>
+			<element name="completionDate" type="string"
+				nillable="true" maxOccurs="1" minOccurs="0">
+			</element>
+			<element name="incidentStatus" type="string"
+				nillable="true" maxOccurs="1" minOccurs="0">
+			</element>
+			<element name="callReason" type="string" nillable="true"
+				maxOccurs="unbounded" minOccurs="0">
+			</element>
+			<element name="note" type="string" nillable="true"
+				maxOccurs="unbounded" minOccurs="0">
+			</element>
+			<element name="disposition" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="contactMethod" type="string"
+				nillable="true" maxOccurs="1" minOccurs="0">
+			</element>
+			<element name="surveyIndicator" type="string"
+				nillable="true" maxOccurs="1" minOccurs="0">
+			</element>
+			<element name="csrName" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="policyDetails" type="tns:policyDetailsType"
+				nillable="true" maxOccurs="1" minOccurs="0">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="policyDetailsType">
+		<sequence>
+			<element name="number" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="policyStatus" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="policyValue" type="pref:typeValuePair" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="teamCode" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="lineofBusiness" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="SpecialHandlingIndicator" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="parties" type="tns:partiesType" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="ServicingAgent" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="servicingAgency" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="agentCategory" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+		</sequence>
+	</complexType>
+
+	<complexType name="partiesType">
+		<sequence>
+			<element name="firstName" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="lastName" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="Name" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="Role" type="string" nillable="true" maxOccurs="1" minOccurs="0"></element>
+			<element name="phoneNumber" type="string" maxOccurs="unbounded"
+				minOccurs="0" nillable="true">
+			</element>
+			<element name="emailAddress" type="string" nillable="true" maxOccurs="unbounded" minOccurs="0"></element>
+		</sequence>
+	</complexType>
+</schema>

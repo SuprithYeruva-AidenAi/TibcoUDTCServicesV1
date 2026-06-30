@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://tns.tibco.com/bw/json/1503463195010" elementFormDefault="qualified" targetNamespace="http://tns.tibco.com/bw/json/1503463195010">
+  <complexType name="BeneficiariesJsonElementType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Percentage" type="double"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="RelationshipToOwner" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Age" type="integer"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="BirthDate" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="EmailAddressCorporate" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="EmailAddressGuardian" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="EmailAddressPersonal" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Id" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="IsOver59AndAHalf" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Name" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="SexCodeIndicator" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="SexCodeType" type="integer"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Suffix" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="TaxID" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="TimeCreated" type="integer"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="FormattedTaxID" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="DateCreated" type="string"/>
+      <element maxOccurs="unbounded" minOccurs="0" nillable="true" name="Address">
+        <complexType>
+          <sequence>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="AddressType" type="integer"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="City" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="CountryCode" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="IsForeignAddress" type="boolean"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="IsMilitaryAddress" type="boolean"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="State" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="StreetAddress1" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="StreetAddress2" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="StreetAddress3" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="StreetAddress4" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="StreetAddress5" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="ZipCode" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="FirstName" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="LastName" type="string"/>
+          </sequence>
+        </complexType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="CombinedPhoneNumber" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="AssociationSubType" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Gender" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="EffectiveDate" type="string"/>
+    </sequence>
+  </complexType>
+  <element name="BeneficiariesJsonElement" type="tns:BeneficiariesJsonElementType"/>
+  <complexType name="BeneficiariesJsonElementArrayType">
+    <sequence>
+      <element maxOccurs="unbounded" minOccurs="0" ref="tns:BeneficiariesJsonElement"/>
+    </sequence>
+  </complexType>
+  <element name="BeneficiariesJsonElementArray" type="tns:BeneficiariesJsonElementArrayType"/>
+</schema>

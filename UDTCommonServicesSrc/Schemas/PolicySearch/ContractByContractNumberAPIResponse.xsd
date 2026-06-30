@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://tns.tibco.com/bw/json/1503057304948" elementFormDefault="qualified" targetNamespace="http://tns.tibco.com/bw/json/1503057304948">
+  <complexType name="JSONContractElementType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="contract_number" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="contract_status" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="contract_date" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="gom_control_number" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="list_bill_number" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="plan_type" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="product_name" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="source_system" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="case_number" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="line_of_business" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="team_code" type="string" nillable="true"/>
+      <element maxOccurs="unbounded" minOccurs="0" name="related_parties" nillable="true">
+        <complexType>
+          <sequence>
+          	<element maxOccurs="1" minOccurs="0" name="party"
+          		nillable="true">
+          		<complexType>
+          			<sequence>
+          				<element maxOccurs="1" minOccurs="0"
+          					name="enterprise_party_id" type="integer"
+          					nillable="true" />
+          				<element maxOccurs="1" minOccurs="0"
+          					name="unified_party_id" type="integer"
+          					nillable="true" />
+          				<element maxOccurs="1" minOccurs="0"
+          					name="party_type" type="string" nillable="true" />
+          				<element maxOccurs="1" minOccurs="0"
+          					name="prefix" type="string" nillable="true" />
+          				<element maxOccurs="1" minOccurs="0"
+          					name="first_name" type="string" nillable="true" />
+          				<element maxOccurs="1" minOccurs="0"
+          					name="middle_name" type="string" nillable="true" />
+          				<element maxOccurs="1" minOccurs="0"
+          					name="last_name" type="string" nillable="true" />
+          				<element maxOccurs="1" minOccurs="0"
+          					name="suffix" type="string" nillable="true" />
+          				<element maxOccurs="1" minOccurs="0"
+          					name="organization_name" type="string" nillable="true" />
+          				<element maxOccurs="1" minOccurs="0"
+          					name="tax_id" type="string" nillable="true" />
+          				<element maxOccurs="1" minOccurs="0"
+          					name="date_of_birth" type="string" nillable="true" />
+          			</sequence>
+          		</complexType>
+          	</element>
+          	<element maxOccurs="1" minOccurs="0" name="role"
+          		type="string" nillable="true" />
+          	<element name="contract_addresses"
+          		type="tns:contract_addressesType" maxOccurs="unbounded"
+          		minOccurs="0" nillable="true">
+          	</element>
+          	<element name="contract_email_addresses"
+          		type="tns:contract_email_addressesType"
+          		maxOccurs="unbounded" minOccurs="0" nillable="true">
+          	</element>
+          	<element name="contract_phone_numbers"
+          		type="tns:contract_phone_numbersType" maxOccurs="unbounded"
+          		minOccurs="0" nillable="true">
+          	</element>
+          </sequence>
+        </complexType>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="related_agents" nillable="true">
+        <complexType>
+          <sequence>
+            <element maxOccurs="1" minOccurs="0" name="role" type="string" nillable="true"/>
+            <element maxOccurs="1" minOccurs="0" name="agent">
+              <complexType>
+                <sequence>
+                	<element maxOccurs="1" minOccurs="0"
+                		name="agent_contract_id" type="integer"
+                		nillable="true" />
+                	<element maxOccurs="1" minOccurs="0"
+                		name="enterprise_party_id" type="string"
+                		nillable="true" />
+                	<element maxOccurs="1" minOccurs="0"
+                		name="prefix" type="string" nillable="true" />
+                	<element maxOccurs="1" minOccurs="0"
+                		name="first_name" type="string" nillable="true" />
+                	<element maxOccurs="1" minOccurs="0"
+                		name="middle_name" type="string" nillable="true" />
+                	<element maxOccurs="1" minOccurs="0"
+                		name="last_name" type="string" nillable="true" />
+                	<element maxOccurs="1" minOccurs="0"
+                		name="suffix" type="string" nillable="true" />
+                	<element maxOccurs="1" minOccurs="0"
+                		name="organization_name" type="string"
+                		nillable="true" />
+                	<element maxOccurs="1" minOccurs="0"
+                		name="agent_type" type="string" nillable="true" />
+                	<element maxOccurs="1" minOccurs="0" name="tax_id"
+                		type="string" nillable="true" />
+                	<element maxOccurs="1" minOccurs="0"
+                		name="producer_code" type="string" nillable="true" />
+                	<element maxOccurs="1" minOccurs="0"
+                		name="producer_id" type="string" nillable="true" />
+                	<element maxOccurs="1" minOccurs="0"
+                		name="agent_writing_code" type="string"
+                		nillable="true" />
+                	<element name="writing_code_active" type="boolean"
+                		maxOccurs="1" minOccurs="0" nillable="true">
+                	</element>
+                	<element name="writing_code_termination_date" type="date" maxOccurs="1" minOccurs="0" nillable="true"></element>
+                </sequence>
+              </complexType>
+            </element>
+          </sequence>
+        </complexType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" name="_links">
+        <complexType>
+          <sequence>
+            <element maxOccurs="1" minOccurs="0" name="self">
+              <complexType>
+                <sequence>
+                  <element maxOccurs="1" minOccurs="0" name="href" type="string" nillable="true"/>
+                </sequence>
+              </complexType>
+            </element>
+          </sequence>
+        </complexType>
+      </element>
+    </sequence>
+  </complexType>
+  <element name="JSONContractElement" type="tns:JSONContractElementType" nillable="true"/>
+
+  <complexType name="contract_addressesType">
+  	<sequence>
+  		<element name="address_line1" type="string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</element>
+  		<element name="address_line2" type="string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</element>
+  		<element name="address_line3" type="string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</element>
+  		<element name="address_type" type="string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</element>
+  		<element name="address_type_code" type="string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</element>
+  		<element name="city" type="string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</element>
+  		<element name="country" type="string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</element>
+  		<element name="postal_code" type="string" maxOccurs="1"
+  			minOccurs="0" nillable="true">
+  		</element>
+  		<element name="state" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+  	</sequence>
+  </complexType>
+  
+    <complexType name="contract_email_addressesType">
+    	<sequence>
+    		<element name="email_address" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="email_type" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+    
+    <complexType name="contract_phone_numbersType">
+    	<sequence>
+    		<element name="area_code" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="country_code" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="phone_number" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="phone_type" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+</schema>

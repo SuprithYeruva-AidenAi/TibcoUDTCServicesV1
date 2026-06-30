@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sca:composite xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:XMLSchema="http://www.w3.org/2001/XMLSchema" xmlns:compositeext="http://schemas.tibco.com/amx/3.0/compositeext" xmlns:property="http://ns.tibco.com/bw/property" xmlns:sca="http://www.osoa.org/xmlns/sca/1.0" xmlns:scaext="http://xsd.tns.tibco.com/amf/models/sca/extensions" xmlns:tp="http://xsd.tns.tibco.com/bw/models/sharedresource/threadpool" xmi:id="_ixDUUG0bEeeiZpKu5Gz_5A" targetNamespace="http://tns.tibco.com/bw/composite/UDTSharedModule" name="UDTSharedModule" compositeext:version="1.0.0" compositeext:formatVersion="2">
+  <sca:property xmi:id="_i-LKUG0bEeeiZpKu5Gz_5A" name="BW.DEPLOYMENTUNIT.TYPE" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_i-WJcG0bEeeiZpKu5Gz_5A" name="BW.APPNODE.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_i-X-oG0bEeeiZpKu5Gz_5A" name="BW.DEPLOYMENTUNIT.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_i-c3IG0bEeeiZpKu5Gz_5A" name="BW.HOST.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_i-fTYG0bEeeiZpKu5Gz_5A" name="BW.DOMAIN.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_i-iWsG0bEeeiZpKu5Gz_5A" name="BW.DEPLOYMENTUNIT.VERSION" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_i-ky8G0bEeeiZpKu5Gz_5A" name="BW.APPSPACE.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_i-moIG0bEeeiZpKu5Gz_5A" name="BW.MODULE.VERSION" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_i-odUG0bEeeiZpKu5Gz_5A" name="BW.MODULE.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_vWQBQJ8GEeu496epft_TMg" name="Property" type="property:password" scaext:simpleValue="" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_G0g7gG0cEeeiZpKu5Gz_5A" name="/JDBC/UserName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_LNNaEG0cEeeiZpKu5Gz_5A" name="/JDBC/Password" type="property:password" scaext:simpleValue="#!bGVnqekKd/pI/3XoF5mf9Q==" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_MGJNMG0cEeeiZpKu5Gz_5A" name="/JDBC/ConnectionString" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_MIHjIG0cEeeiZpKu5Gz_5A" name="/JDBC/TimeOut" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_UXnUIG0cEeeiZpKu5Gz_5A" name="/JDBC/MaxRows" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_UZ5zIG0cEeeiZpKu5Gz_5A" name="/JDBC/MaxConnections" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_1BZpwG0cEeeiZpKu5Gz_5A" name="/JDBC/JDBCDriver" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_6v_ncG0gEeeiZpKu5Gz_5A" name="/JDBC/ConnectionTimeOut" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_bKfyAMLjEeeoXcwtqYV0xw" name="/JDBC/DatabaseName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_bNQLEMLjEeeoXcwtqYV0xw" name="/JDBC/Schema" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_1fI8wH6CEee9ZPa0TAkFxw" name="/MDM/Authentication/UserName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_7ejhgH6CEee9ZPa0TAkFxw" name="/MDM/Authentication/Password" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_JAeOYH6DEee9ZPa0TAkFxw" name="/MDM/Authentication/GrantType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_JM_ncH6DEee9ZPa0TAkFxw" name="/MDM/Authentication/Scopes" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_LmkagJ0aEeemuvBgjW35AQ" name="/MDM/Authentication/Host" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_NOeMcJ0aEeemuvBgjW35AQ" name="/MDM/Authentication/Port" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_QnhPAKLEEeeQo8bhIYXUMw" name="/MDM/Authentication/Authorization" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_aOk_gMLnEeeoXcwtqYV0xw" name="/MDM/Authentication/GenerateTokenResourcePath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_igYD0J0aEeemuvBgjW35AQ" name="/MDM/KeyStore/KeyStoreURL" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_mlUf8J0aEeemuvBgjW35AQ" name="/MDM/KeyStore/KeyStorePassword" type="property:password" scaext:simpleValue="#!FkRtidSSb3000AWu9XSZgQ==" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_aCUjwAWkEei7u6Yqd9ztgw" name="/Email/SmtpHost" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_vH-H0AWkEei7u6Yqd9ztgw" name="/Email/SmtpPort" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_HP04oAWlEei7u6Yqd9ztgw" name="/Email/SmtpTimeOut" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_HZFiUAWlEei7u6Yqd9ztgw" name="/Email/NotifyMailFrom" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_0ExW8AZ-Eei_a9x-PMVNVQ" name="/Email/NotifyMailTo" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_oW8vgCK6EeiiPJwmO6DGuA" name="/Log/LogType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+</sca:composite>

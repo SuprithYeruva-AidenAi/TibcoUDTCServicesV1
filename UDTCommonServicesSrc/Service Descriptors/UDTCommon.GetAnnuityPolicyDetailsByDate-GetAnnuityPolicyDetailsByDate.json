@@ -1,0 +1,488 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "GetAnnuityPolicyDetailsByDate",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/annuity/contract/{policyNumber}/date/{asofDate}" : {
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "annuityDetailsByDate",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "asofDate",
+          "in" : "path",
+          "description" : "",
+          "type" : "string",
+          "required" : true
+        }, {
+          "name" : "requestID",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "appName",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "policyNumber",
+          "in" : "path",
+          "description" : "",
+          "type" : "string",
+          "required" : true
+        }, {
+          "name" : "userName",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a annuityDetailsByDateResponse to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/annuityDetailsByDateResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "annuityPolicyDetailsType" : {
+      "type" : "object",
+      "properties" : {
+        "groupCaseNum" : {
+          "type" : "string"
+        },
+        "NIGOIndicator" : {
+          "type" : "string"
+        },
+        "deathBenefit" : {
+          "$ref" : "#/definitions/deathBenefitDataType"
+        },
+        "contract" : {
+          "$ref" : "#/definitions/contractType"
+        },
+        "rider" : {
+          "$ref" : "#/definitions/gmwbRiderType"
+        },
+        "investments" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/investments",
+            "uniqueItems" : false
+          }
+        },
+        "transactionHistory" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/transactionHistory",
+            "uniqueItems" : false
+          }
+        },
+        "contractQuote" : {
+          "$ref" : "#/definitions/contractQuoteType"
+        },
+        "productName" : {
+          "type" : "string"
+        },
+        "currentModel" : {
+          "type" : "string"
+        },
+        "totalFundValue" : {
+          "$ref" : "#/definitions/typeValuePair"
+        }
+      }
+    },
+    "contractQuoteType" : {
+      "type" : "object",
+      "properties" : {
+        "totalWithdrawals" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "penaltyFreeAmount" : {
+          "$ref" : "#/definitions/typeValuePair"
+        }
+      }
+    },
+    "deathBenefitDataType" : {
+      "type" : "object",
+      "properties" : {
+        "oneYearEnhancedDBResetDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "sevenYearEnhancedDBResetDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "oneYearEnhancedDBResetAmount" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "oneYearEnhancedDBSubsequentPayments" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "oneYearEnhancedDBSubsequentWithdrawals" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "sevenYearEnhancedDBResetAmount" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "sevenYearEnhancedDBSubsequentPayments" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "sevenYearEnhancedDBSubsequentWithdrawals" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "decedentDateOfDeath" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "appState" : {
+          "type" : "string"
+        },
+        "anntAgeCurrent" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "stepUpResetDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "stepUpApprovalDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "earningsBenefitResetDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "stepUpResetAmount" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "stepUpSubsequentPayments" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "stepUpSubsequentWithdrawals" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "earningsBenefitEBRInterestFromDOD" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "earningsBenefitAdjustedPremiums" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "earningsBenefitEarnings" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "earningsBenefitContinuationValue" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "GMIBRiderGMIBAdjPremiumGrowth" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "GMIBRiderGMIBAdjPremium" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "GMIBRiderGMIBProratedAnnualFee" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "earningsBenefitDaysOfInterest" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "earningsBenefitEBRPer" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "earningsBenefitInterestRate" : {
+          "$ref" : "#/definitions/typeValuePair"
+        }
+      }
+    },
+    "statusType" : {
+      "type" : "object",
+      "required" : [ "statusMessage", "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    },
+    "annuityDetailsByDateResponse" : {
+      "type" : "object",
+      "properties" : {
+        "status" : {
+          "$ref" : "#/definitions/statusType"
+        },
+        "annuityPolicyDetails" : {
+          "$ref" : "#/definitions/annuityPolicyDetailsType"
+        }
+      }
+    },
+    "contractType" : {
+      "type" : "object",
+      "properties" : {
+        "standardDB" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "earningBenefitOption" : {
+          "type" : "string"
+        },
+        "DIARider" : {
+          "type" : "string"
+        },
+        "GMIBBenefitOption" : {
+          "type" : "string"
+        },
+        "GMWBExtraFeature" : {
+          "type" : "string"
+        },
+        "deathBenefitOption" : {
+          "type" : "string"
+        },
+        "GMWBOpt" : {
+          "type" : "string"
+        },
+        "LBROption" : {
+          "type" : "string"
+        },
+        "accumulationValue" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "deathBenefitAmountAsOfQuoteDate" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "deathBenefit" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "commutedValue" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "totalDeathBenefit" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "adjustedPremiums" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "fundValueAsOfDate" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "annuitantAgeIssue" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "cftgendors" : {
+          "type" : "string"
+        },
+        "isFixedProduct" : {
+          "type" : "boolean"
+        },
+        "GMWBQuote" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "externalPolicy" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/externalPolicy",
+            "uniqueItems" : false
+          }
+        },
+        "netCashSurrenderValue" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "totalWithdrawals" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "EBRPhase" : {
+          "type" : "string"
+        },
+        "DIARiderTransferEligibilityDate" : {
+          "type" : "string",
+          "format" : "date"
+        }
+      }
+    },
+    "gmwbRiderType" : {
+      "type" : "object",
+      "properties" : {
+        "guaranteedLifetimeWithdrawalAmount" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "riderFeeComponent" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "GWARemainingInCurrentYear" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "LWARemainingInCurrentYear" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "twoHundPctCumulGuarDate" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "twoFiftyThreeHundCumulGuarDate" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "nextStepUpDateScheduled" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "GMWBType" : {
+          "type" : "string"
+        },
+        "GMWBVersion" : {
+          "type" : "string"
+        },
+        "activeModelName" : {
+          "type" : "string"
+        },
+        "GWBMinimumGuaranteedPercentage" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "GLWBOptionalDeathBenefit" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "actualGWBValue" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "guaranteedWithdrawalBalanceGWA" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "guaranteedWithdrawalBalanceLWA" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "lastStepUpDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "lastStepUpDateEligible" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "nextBonusOpportunity" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "nextBonusOpportunityPct" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "optionalDBFeeComponent" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "optionalDBAmount" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "optionalDBFeePercentage" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "riderFeePercentage" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "lifetimeWithdrawalPercentage" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "GWBProratedFee" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "LBRValueAsOf" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "stepUpApplicationState" : {
+          "type" : "string"
+        },
+        "GLWBOptionalDeathBenefitText" : {
+          "type" : "string"
+        }
+      }
+    },
+    "transactionHistory" : {
+      "type" : "object",
+      "properties" : {
+        "amount" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "code" : {
+          "type" : "string"
+        },
+        "dateCreated" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "dateEffective" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "batchSequence" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "statusCode" : {
+          "type" : "string"
+        }
+      }
+    },
+    "typeValuePair" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "externalPolicy" : {
+      "type" : "object",
+      "properties" : {
+        "externalPolicyCode" : {
+          "type" : "string"
+        },
+        "externalPolicyValue" : {
+          "type" : "string"
+        }
+      }
+    },
+    "investments" : {
+      "type" : "object",
+      "properties" : {
+        "fundValue" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "noOfUnits" : {
+          "type" : "integer"
+        },
+        "fundPercentage" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "fundName" : {
+          "type" : "string"
+        },
+        "type" : {
+          "type" : "string"
+        },
+        "unitValue" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "totalFundValue" : {
+          "$ref" : "#/definitions/typeValuePair"
+        }
+      }
+    }
+  }
+}

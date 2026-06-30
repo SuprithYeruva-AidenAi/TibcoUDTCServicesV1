@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/GetAnnuityPolicyDataByDateRequest" xmlns:tns="http://www.example.org/GetAnnuityPolicyDataByDateRequest" elementFormDefault="qualified">
+
+    <element name="annuityPolicyDataByDateRequest"
+    	type="tns:annuityPolicyDataByDateRequestType">
+    </element>
+    
+    <complexType name="annuityPolicyDataByDateRequestType">
+    	<sequence>
+    		<element name="policyNumber" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="asofDate" type="date" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="startDate" type="date" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="transactionDescription" type="string"
+    			maxOccurs="1" minOccurs="0">
+    		</element>
+    		<element name="requestID" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="appName" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="userName" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+</schema>

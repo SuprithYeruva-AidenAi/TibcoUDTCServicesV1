@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:Q1="http://www.example.org/PolicyDetailsSchema" xmlns:Q2="http://www.example.org/DIPolicyDetails" xmlns:Q3="http://www.example.org/annuityPolicyDetailsSchema" xmlns:Q4="http://www.example.org/LifePolicyDetails" xmlns:pref="http://www.example.org/relatedPolicies" xmlns:tns="http://www.example.org/PolicyDetails" elementFormDefault="qualified" targetNamespace="http://www.example.org/PolicyDetails">
+
+	<import namespace="http://www.example.org/LifePolicyDetails" schemaLocation="../PolicyCommonSchemas/LifePolicyDetails.xsd">
+	</import>
+	<import namespace="http://www.example.org/annuityPolicyDetailsSchema" schemaLocation="../PolicyCommonSchemas/annuityPolicyDetailsSchema.xsd">
+	</import>
+	<import namespace="http://www.example.org/DIPolicyDetails" schemaLocation="../PolicyCommonSchemas/DIPolicyDetails.xsd">
+	</import>
+	<import namespace="http://www.example.org/PolicyDetailsSchema" schemaLocation="../PolicyCommonSchemas/PolicyDetailsSchema.xsd">
+	</import>
+	<import namespace="http://www.example.org/relatedPolicies" schemaLocation="../PolicyCommonSchemas/relatedPolicies.xsd"/>
+	<element name="PolicyDetails" type="tns:PolicyDetails"/>
+
+	<complexType name="PolicyDetails">
+		<sequence>
+			<element maxOccurs="1" minOccurs="0" name="lineofBusiness" type="string" nillable="true">
+			</element>
+			<element name="status" type="tns:status"/>
+			<element maxOccurs="1" minOccurs="0" name="policyDetails" type="Q1:policyDetailsType" nillable="true">
+			</element>
+
+			<element maxOccurs="1" minOccurs="0" name="diPolicyDetails" type="Q2:diPolicyDetailsType" nillable="true">
+			</element>
+			<element maxOccurs="1" minOccurs="0" name="annuityPolicyDetails" type="Q3:annuityPolicyDetailsType" nillable="true">
+			</element>
+			<element maxOccurs="1" minOccurs="0" name="ilPolicyDetails" type="Q4:LifePolicyDetails" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+	<complexType name="status">
+		<sequence>
+			<element name="statusCode" type="string"/>
+			<element maxOccurs="1" minOccurs="0" name="statusMessage" type="string">
+			</element>
+		</sequence>
+	</complexType>
+
+
+</schema>

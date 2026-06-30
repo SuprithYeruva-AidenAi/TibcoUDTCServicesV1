@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://tns.tibco.com/bw/json/1508487138621" elementFormDefault="qualified" targetNamespace="http://tns.tibco.com/bw/json/1508487138621">
+  <complexType name="UpdateAddrAnnuityRequestElementType">
+    <sequence>
+      <element maxOccurs="1" minOccurs="0" name="HomeAddressChanged" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="MailingAddressChanged" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="HasForeignForHome" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="HasMailingForHome" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="HasHomeAddressDisplayed" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="HasMailingAddressDisplayed" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="SSNTIN" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="UpdateHomeAddress" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="UpdateMailingAddress" type="string"/>
+      <element maxOccurs="1" minOccurs="0" name="NewAddress">
+        <complexType>
+          <sequence>
+          	<element maxOccurs="1" minOccurs="0" name="AddressType"
+          		type="string" />
+          	<element maxOccurs="1" minOccurs="0" name="City"
+          		type="string" />
+          	<element maxOccurs="1" minOccurs="0" name="CountryCode"
+          		type="string" />
+          	<element maxOccurs="1" minOccurs="0"
+          		name="IsForeignAddress" type="boolean" />
+          	<element maxOccurs="1" minOccurs="0"
+          		name="IsMilitaryAddress" type="boolean" />
+          	<element maxOccurs="1" minOccurs="0" name="State"
+          		type="string" />
+          	<element maxOccurs="1" minOccurs="0" name="StreetAddress1"
+          		type="string" />
+          	<element maxOccurs="1" minOccurs="0" name="StreetAddress2"
+          		type="string" />
+          	<element maxOccurs="1" minOccurs="0" name="StreetAddress3"
+          		type="string" />
+          	<element maxOccurs="1" minOccurs="0" name="StreetAddress4"
+          		type="string" />
+          	<element maxOccurs="1" minOccurs="0" name="StreetAddress5"
+          		type="string" />
+          	<element maxOccurs="1" minOccurs="0" name="ZipCode"
+          		type="string" />
+          </sequence>
+        </complexType>
+      </element>
+    </sequence>
+  </complexType>
+  <element name="UpdateAddrAnnuityRequestElement" type="tns:UpdateAddrAnnuityRequestElementType"/>
+</schema>

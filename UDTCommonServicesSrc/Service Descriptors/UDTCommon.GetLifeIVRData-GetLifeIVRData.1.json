@@ -1,0 +1,140 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "Summary about the new REST service.",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/life/policy/{policynumber}" : {
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "get-udt-api-v1-life-policy",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "appname",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "policynumber",
+          "in" : "path",
+          "description" : "",
+          "type" : "string",
+          "required" : true
+        }, {
+          "name" : "requestid",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "username",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a LifeIVRDataResponse to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/LifeIVRDataResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "totalCashValue" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "currentLoanAmount" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "LifeIVRDataResponse" : {
+      "type" : "object",
+      "required" : [ "status" ],
+      "properties" : {
+        "status" : {
+          "$ref" : "#/definitions/status"
+        },
+        "policyDetails" : {
+          "$ref" : "#/definitions/policyDetails"
+        }
+      }
+    },
+    "policyDetails" : {
+      "type" : "object",
+      "required" : [ "policySurrenderValue", "contractStatus", "billingMode", "freezeCode", "currentLoanAmount", "specialHandlingIndicator", "paidToDate", "contractNumber", "modelFrequency" ],
+      "properties" : {
+        "contractNumber" : {
+          "type" : "string"
+        },
+        "contractStatus" : {
+          "type" : "string"
+        },
+        "modelFrequency" : {
+          "type" : "string"
+        },
+        "paidToDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "policySurrenderValue" : {
+          "type" : "string"
+        },
+        "currentLoanAmount" : {
+          "$ref" : "#/definitions/currentLoanAmount"
+        },
+        "specialHandlingIndicator" : {
+          "type" : "string"
+        },
+        "billingMode" : {
+          "type" : "string"
+        },
+        "freezeCode" : {
+          "type" : "string"
+        },
+        "totalCashValue" : {
+          "$ref" : "#/definitions/totalCashValue"
+        }
+      }
+    },
+    "status" : {
+      "type" : "object",
+      "required" : [ "statusMessage", "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    }
+  }
+}

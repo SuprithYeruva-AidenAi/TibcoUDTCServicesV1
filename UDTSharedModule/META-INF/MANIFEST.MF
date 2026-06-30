@@ -1,0 +1,41 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: UnifiedDesktopSharedModule Module
+Bundle-SymbolicName: UDTSharedModule
+Bundle-Version: 1.0.0.qualifier
+Bundle-ClassPath: .
+Bundle-Vendor: TIBCO Software Inc.
+Export-Package: udtsharedmodule
+TIBCO-BW-JobSharedVariables: META-INF/module.jsv
+TIBCO-BW-SharedModule: META-INF/module.bwm
+TIBCO-BW-Version: 6.3.5 HF2 V28 2017-04-10
+Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Provide-Capability: com.tibco.bw.module; name="UDTSharedModule"; version:Version="1.0.0",
+ com.tibco.bw.schemas; ns="http://tns.tibco.com/bw/json/1502263721459",
+ com.tibco.bw.schemas; ns="http://www.example.com/namespaces/tns/1500028958039",
+ com.tibco.bw.schemas; ns="http://www.example.org/GetPolicyStatus",
+ com.tibco.bw.schemas; ns="http://www.example.org/GetRole",
+ com.tibco.bw.schemas; ns="http://www.example.org/GetToken",
+ com.tibco.bw.schemas; ns="http://www.example.org/JSONDateConversion",
+ com.tibco.bw.schemas; ns="http://www.example.org/LogAndNotify",
+ com.tibco.bw.schemas; ns="http://www.example.org/LogHeader",
+ com.tibco.bw.schemas; ns="http://www.example.org/RequestHeader",
+ com.tibco.bw.processes; name="AuthenticationProcesses",
+ com.tibco.bw.processes; name="CommonProcesses",
+ com.tibco.bw.processes; name="LoggingProcesses",
+ com.tibco.bw.resources; name="UDTShared",
+ com.tibco.bw.resources; name="udtsharedmodule"
+TIBCO-BW-ConfigProfile: META-INF/default.substvar
+TIBCO-BW-ModuleSharedVariables: META-INF/module.msv
+Require-Capability: com.tibco.bw.model; filter:="(name=bwext)",
+ com.tibco.bw.palette; filter:="(name=bw.generalactivities)",
+ com.tibco.bw.palette; filter:="(name=bw.jdbc)",
+ com.tibco.bw.palette; filter:="(name=bw.mail)",
+ com.tibco.bw.palette; filter:="(name=bw.restjson)",
+ com.tibco.bw.palette; filter:="(name=bw.java)",
+ com.tibco.bw.sharedresource.model; filter:="(name=bw.httpclient)",
+ com.tibco.bw.sharedresource.model; filter:="(name=bw.jdbc)",
+ com.tibco.bw.sharedresource.model; filter:="(name=bw.cred)",
+ com.tibco.bw.sharedresource.model; filter:="(name=bw.smtp)",
+ com.tibco.bw.sharedresource.model; filter:="(name=bw.sslclient)",
+ com.tibco.bw.sharedresource.model; filter:="(name=bw.userid)"

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.example.org/LogHeader" elementFormDefault="qualified" targetNamespace="http://www.example.org/LogHeader">
+
+
+
+
+    <element name="LogHeader" type="tns:LogHeader"/>
+    
+    <complexType name="LogHeader">
+    	<sequence>
+    		<element name="RequestHeader" type="tns:RequestHeader"/>
+    	</sequence>
+    </complexType>
+
+    <complexType name="RequestHeader">
+    	<sequence>
+    		<element name="RequestID" type="string" />
+    		<element name="SourceRequestID" type="string" />
+    		<element name="RequestType" type="string" />
+    		<element name="RequestName" type="string"></element>
+    		<element name="RequestRcvdDatTime" type="dateTime" />
+    		<element name="RequestApplication" type="string" />
+    		<element name="RequestUser" type="string" />
+    		<element name="LOB" type="string" />
+    		<element name="RequestMessage" type="string" />
+    		<element name="ResponseMessage" type="string" />
+    		<element name="RequestStatus" type="string" />
+    		<element name="ErrorCode" type="string" />
+    		<element name="LastUpdateDateTime" type="dateTime" />
+    		<element name="LastUpdateUser" type="string" />
+    	</sequence>
+    </complexType>
+    
+    <complexType name="RequestDetailsHeader">
+    	<sequence>
+    		<element name="RequestDetailID" type="string"/>
+    		<element name="RequestID" type="string"/>
+    		<element name="TargetSystemName" type="string" maxOccurs="1" minOccurs="0"/>
+    		<element name="RequestDetailName" type="string"/>
+    		<element name="RequestDetailsLogLevel" type="string"/>
+    		<element name="Message" type="string"/>
+    		<element name="Exception" type="string" maxOccurs="1" minOccurs="0"/>
+    		<element name="StackTrace" type="string" maxOccurs="1" minOccurs="0"/>
+    		<element name="MachineName" type="string"/>
+    	</sequence>
+    </complexType>
+
+    <element name="RequestHeader" type="tns:RequestHeader"></element>
+
+    <element name="RequestDetailsHeader"
+    	type="tns:RequestDetailsHeader">
+    </element>
+
+</schema>

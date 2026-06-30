@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmlns:sp="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/securityprovider" xmlns:subject="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/identity/subject" xmi:id="_mv8eMcO_EeeuaMMup2YgMA" name="UDTCommon.DIIdentity" type="subject:SubjectConfiguration">
+  <jndi:configuration xsi:type="sp:IdentitySecurityProvider" xmi:id="_mv8eMsO_EeeuaMMup2YgMA">
+    <configuration xsi:type="subject:SubjectConfiguration" xmi:id="_mv8eM8O_EeeuaMMup2YgMA">
+      <substitutionBindings xmi:id="_c0FCAMRvEeeqw7nnzpRipA" template="username" propName="/DIWS/UserName"/>
+      <substitutionBindings xmi:id="_ebQbMMRvEeeqw7nnzpRipA" template="userpassword" propName="/DIWS/Password"/>
+    </configuration>
+  </jndi:configuration>
+</jndi:namedResource>

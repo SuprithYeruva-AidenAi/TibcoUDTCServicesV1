@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:tns="http://www.example.com/namespaces/tns/1500463127158" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.example.com/namespaces/tns/1500463127158">
+  <xsd:element name="FaultMessage">
+    <xsd:complexType>
+      <xsd:sequence>
+      	<xsd:element maxOccurs="1" minOccurs="0" name="Msg"
+      		type="xsd:string" />
+      	<xsd:element maxOccurs="1" minOccurs="0" name="Activity"
+      		type="xsd:string" />
+      	<xsd:element name="Exception" type="xsd:string" maxOccurs="1" minOccurs="0"></xsd:element>
+      	<xsd:element name="StackTrace" type="xsd:string" maxOccurs="1"
+      		minOccurs="0">
+      	</xsd:element>
+      	<xsd:element name="MsgCode" type="xsd:string" maxOccurs="1"
+      		minOccurs="0">
+      	</xsd:element>
+      	<xsd:element name="ErrorCode" type="xsd:string" maxOccurs="1"
+      		minOccurs="0">
+      	</xsd:element>
+      	<xsd:element name="CorelationId" type="xsd:string"
+      		maxOccurs="1" minOccurs="0">
+      	</xsd:element>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+
+  <xsd:element name="ServiceFaultMessage" type="tns:ServiceFaultType"></xsd:element>
+
+  <xsd:complexType name="ServiceFaultType">
+  	<xsd:sequence>
+  		<xsd:element name="msg" type="xsd:string"></xsd:element>
+  		<xsd:element name="activityName" type="xsd:string"></xsd:element>
+  		<xsd:element name="exception" type="xsd:string"></xsd:element>
+  		<xsd:element name="stackTrace" type="xsd:string"></xsd:element>
+  		<xsd:element name="msgCode" type="xsd:string"></xsd:element>
+  	</xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

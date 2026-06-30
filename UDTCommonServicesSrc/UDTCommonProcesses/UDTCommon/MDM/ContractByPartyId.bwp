@@ -1,0 +1,2196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpws:process exitOnStandardFault="no"
+    name="UDTCommon.MDM.ContractByPartyId" suppressJoinFailure="yes"
+    targetNamespace="http://xmlns.example.com/20171109015135"
+    xmlns:bpws="http://docs.oasis-open.org/wsbpel/2.0/process/executable"
+    xmlns:info="http://www.tibco.com/bw/process/info"
+    xmlns:ns="http://xmlns.example.com/20171109015135PLT"
+    xmlns:ns0="http://www.tibco.com/pe/EngineTypes"
+    xmlns:ns1="http://www.example.org/LogHeader"
+    xmlns:ns2="http://www.example.com/namespaces/tns/1502283726739"
+    xmlns:ns3="http://www.example.com/namespaces/tns/1502344123497"
+    xmlns:ns4="http://tns.tibco.com/bw/json/1504608933079"
+    xmlns:ns5="http://www.example.org/LogAndNotify"
+    xmlns:ns6="http://www.example.com/namespaces/tns/1500463127158"
+    xmlns:sca="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+    xmlns:sca-bpel="http://docs.oasis-open.org/ns/opencsa/sca-bpel/200801"
+    xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"
+    xmlns:tibprop="http://ns.tibco.com/bw/property"
+    xmlns:tns="http://xmlns.example.com/ContractByPartyId/parameters" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <tibex:VariableDescriptor type="MemorySaving">
+        <task name="flow1">
+            <endingVariables>
+                <variable>LogRecvdExtMessage</variable>
+                <variable>AllowOrigin</variable>
+            </endingVariables>
+        </task>
+        <task name="LogRecvdExtMessage">
+            <endingVariables>
+                <variable>LogRecvdExtMessage-input</variable>
+            </endingVariables>
+        </task>
+        <task name="LogDetails">
+            <endingVariables>
+                <variable>LogDetails-input</variable>
+            </endingVariables>
+        </task>
+        <task name="InvokeMDM">
+            <endingVariables>
+                <variable>InvokeMDM-input</variable>
+                <variable>get</variable>
+            </endingVariables>
+        </task>
+        <task name="UpdaterequestandDetails">
+            <endingVariables>
+                <variable>UpdaterequestandDetails-input</variable>
+                <variable>LogDetails</variable>
+            </endingVariables>
+        </task>
+        <task name="ReplyOnSucces">
+            <endingVariables>
+                <variable>ReplyOnSucces-input</variable>
+                <variable>InvokeMDM</variable>
+                <variable>SuccessCode</variable>
+                <variable>SuccessMessage</variable>
+            </endingVariables>
+        </task>
+        <task name="LogonInvalidInput">
+            <endingVariables>
+                <variable>LogonInvalidInput-input</variable>
+            </endingVariables>
+        </task>
+        <task name="Mapper">
+            <endingVariables>
+                <variable>Mapper-input</variable>
+                <variable>InvalidInputCode</variable>
+                <variable>InvalidInputMessage</variable>
+            </endingVariables>
+        </task>
+        <task name="ReplyOnValidationFailure">
+            <endingVariables>
+                <variable>ReplyOnValidationFailure-input</variable>
+                <variable>Mapper</variable>
+            </endingVariables>
+        </task>
+        <task name="LogFaultAndNotify">
+            <endingVariables>
+                <variable>LogFaultAndNotify-input</variable>
+            </endingVariables>
+        </task>
+        <task name="ReplyOnFault">
+            <endingVariables>
+                <variable>ReplyOnFault-input</variable>
+                <variable>NoResultsFoundCode</variable>
+                <variable>NoResultsFoundMessage</variable>
+            </endingVariables>
+        </task>
+        <task name="LogExceptionAndNotify">
+            <endingVariables>
+                <variable>LogExceptionAndNotify-input</variable>
+                <variable>FaultDetails</variable>
+            </endingVariables>
+        </task>
+        <task name="ReplyOnException">
+            <endingVariables>
+                <variable>ReplyOnException-input</variable>
+            </endingVariables>
+        </task>
+    </tibex:VariableDescriptor>
+    <tibex:Types>
+        <xs:schema attributeFormDefault="unqualified"
+            elementFormDefault="qualified"
+            targetNamespace="http://www.tibco.com/pe/EngineTypes"
+            xmlns:tns="http://www.tibco.com/pe/EngineTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="ErrorReport">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Class" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="OptionalErrorReport">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Class" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="FaultDetail">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ActivityName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Class" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="ProcessContext">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="JobId" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ApplicationName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="EngineName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessInstanceId" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="CustomJobId" type="xs:string"/>
+                    <!--xs:element name="RestartedFromCheckpoint" form="unqualified" block="extension restriction substitution" type="xs:boolean"/-->
+                    <!--xs:element minOccurs="0" maxOccurs="unbounded" name="TrackingInfo" form="unqualified" block="extension restriction substitution" type="xs:string"/-->
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="anydata">
+                <xs:sequence>
+                    <xs:any namespace="##any" processContents="lax"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="OptionalErrorReport" type="tns:OptionalErrorReport"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="ErrorReport" type="tns:ErrorReport"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="FaultDetail" type="tns:FaultDetail"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="ProcessContext" type="tns:ProcessContext"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="CorrelationValue" type="xs:string"/>
+        </xs:schema>
+        <schema attributeFormDefault="unqualified"
+            elementFormDefault="unqualified"
+            targetNamespace="http://schemas.tibco.com/bw/pe/plugin/5.0/exceptions"
+            version="" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.tibco.com/bw/pe/plugin/5.0/exceptions">
+            <complexType name="ActivityExceptionType">
+                <sequence>
+                    <element name="msg" type="string"/>
+                    <element minOccurs="0" name="msgCode" type="string"/>
+                </sequence>
+            </complexType>
+            <element name="ActivityException" type="tns:ActivityExceptionType"/>
+            <complexType name="ActivityTimedOutExceptionType">
+                <complexContent>
+                    <extension base="tns:ActivityExceptionType"/>
+                </complexContent>
+            </complexType>
+            <element name="ActivityTimedOutException" type="tns:ActivityTimedOutExceptionType"/>
+            <complexType name="DuplicateKeyExceptionType">
+                <complexContent>
+                    <extension base="tns:ActivityExceptionType">
+                        <sequence>
+                            <element name="duplicateKey" type="string"/>
+                            <element minOccurs="0" name="previousJobID" type="string"/>
+                        </sequence>
+                    </extension>
+                </complexContent>
+            </complexType>
+            <element name="DuplicateKeyException" type="tns:DuplicateKeyExceptionType"/>
+        </schema>
+        <wsdl:definitions
+            targetNamespace="http://xmlns.example.com/20171109015135PLT"
+            xmlns:extns="http://tns.tibco.com/bw/json/1504608933079"
+            xmlns:extns1="http://tns.tibco.com/bw/REST"
+            xmlns:extns2="http://xmlns.example.com/ContractByPartyId/parameters"
+            xmlns:extns3="http://xmlns.example.com/ContractByPartyId/headerParameters"
+            xmlns:plnk="http://docs.oasis-open.org/wsbpel/2.0/plnktype"
+            xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"
+            xmlns:tns="http://xmlns.example.com/20171109015135PLT"
+            xmlns:vprop="http://docs.oasis-open.org/wsbpel/2.0/varprop"
+            xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <plnk:partnerLinkType name="partnerLinkType">
+                <plnk:role name="use" portType="tns:contractbypartyid"/>
+            </plnk:partnerLinkType>
+            <wsdl:import namespace="http://tns.tibco.com/bw/json/1504608933079"/>
+            <wsdl:import namespace="http://tns.tibco.com/bw/REST"/>
+            <wsdl:import namespace="http://xmlns.example.com/ContractByPartyId/parameters"/>
+            <wsdl:import namespace="http://xmlns.example.com/ContractByPartyId/headerParameters"/>
+            <wsdl:message name="getRequest">
+                <wsdl:part element="extns1:httpHeaders"
+                    name="httpHeaders" tibex:source="bw.rest"/>
+                <wsdl:part
+                    element="extns2:contractbypartyidGetParameters"
+                    name="parameters" tibex:source="bw.rest"/>
+            </wsdl:message>
+            <wsdl:message name="getResponse">
+                <wsdl:part element="extns:ResponseGetPartyByIdElement"
+                    name="ContractByPartyIdResponse" tibex:hasMultipleNamespaces="false"/>
+                <wsdl:part
+                    element="extns3:contractbypartyidGetResponseHeader"
+                    name="httpResponseHeaders" tibex:source="bw.rest"/>
+            </wsdl:message>
+            <wsdl:message name="get4XXFaultMessage">
+                <wsdl:part element="extns1:client4XXError" name="clientError"/>
+                <wsdl:part
+                    element="extns3:contractbypartyidGetResponseHeader"
+                    name="httpFaultHeaders" tibex:source="bw.rest"/>
+            </wsdl:message>
+            <wsdl:message name="get5XXFaultMessage">
+                <wsdl:part element="extns1:server5XXError" name="serverError"/>
+                <wsdl:part
+                    element="extns3:contractbypartyidGetResponseHeader"
+                    name="httpFaultHeaders" tibex:source="bw.rest"/>
+            </wsdl:message>
+            <wsdl:portType name="contractbypartyid"
+                tibex:bw.rest.apipath="/udt/api/v1/contract/party/{id}?{requestId}&amp;{appName}&amp;{userName}"
+                tibex:bw.rest.basepath="ContractByPartyId"
+                tibex:bw.rest.resource="Service Descriptors/UDTCommon.MDM.ContractByPartyId-ContractByPartyId.json"
+                tibex:bw.rest.resource.source="generated" tibex:source="bw.rest.service">
+                <wsdl:documentation>Summary about the new REST service.</wsdl:documentation>
+                <wsdl:operation name="get">
+                    <wsdl:input message="tns:getRequest" name="getInput"/>
+                    <wsdl:output message="tns:getResponse" name="getOutput"/>
+                    <wsdl:fault message="tns:get4XXFaultMessage" name="clientFault"/>
+                    <wsdl:fault message="tns:get5XXFaultMessage" name="serverFault"/>
+                </wsdl:operation>
+            </wsdl:portType>
+        </wsdl:definitions>
+    </tibex:Types>
+    <tibex:ProcessInfo callable="false" createdBy="jjayave"
+        createdOn="Thu Nov 09 01:51:35 EST 2017" description=""
+        extraErrorVars="false" modifiers="public"
+        productVersion="6.3.5 V17 2017-02-02" scalable="true"
+        singleton="true" stateless="true" type="IT"/>
+    <tibex:ProcessInterface context="" input="" output=""/>
+    <tibex:ProcessTemplateConfigurations/>
+    <notation:Diagram measurementUnit="Pixel" type="BWProcess"
+        xmlns:bwnotation="http://tns.tibco.com/bw/runtime/BWNotation"
+        xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.2/notation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <children type="2001">
+            <children type="5001"/>
+            <children type="3001">
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+                <element href="//0/@process"/>
+            </children>
+            <children type="3002">
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+            </children>
+            <children type="3003">
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+            </children>
+            <children type="3004">
+                <children type="4018">
+                    <children type="3018">
+                        <children type="4020">
+                            <children type="3020">
+                                <children type="4005">
+                                    <children type="3007">
+                                    <children type="4010">
+                                    <children type="5002"/>
+                                    <children type="3010">
+                                    <children type="4013">
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint
+                                    height="34"
+                                    width="34" x="9"
+                                    xsi:type="notation:Bounds" y="55"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+                                    <children type="3011">
+                                    <children type="4011">
+                                    <children type="3012">
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.0"/>
+
+                                    <layoutConstraint
+                                    xsi:type="notation:Bounds" y="40"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0"/>
+                                    </children>
+                                    <children type="3013">
+                                    <children type="4018">
+                                    <children type="3018">
+
+                                    <children type="4020">
+
+                                    <children type="3020">
+
+                                    <children type="4005">
+
+                                    <children type="3007">
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.2"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.2"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.2"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.2"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.2"/>
+
+                                    <layoutConstraint
+                                    x="-319"
+                                    xsi:type="notation:Bounds" y="29"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.3"/>
+
+                                    <layoutConstraint
+                                    x="-229"
+                                    xsi:type="notation:Bounds" y="29"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.4"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.4"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.4"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.4"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.4"/>
+
+                                    <layoutConstraint
+                                    x="-229"
+                                    xsi:type="notation:Bounds" y="100"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.5"/>
+
+                                    <layoutConstraint
+                                    x="-229"
+                                    xsi:type="notation:Bounds" y="182"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.6"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.6"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.6"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.6"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.6"/>
+
+                                    <layoutConstraint
+                                    x="-229"
+                                    xsi:type="notation:Bounds" y="257"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.7"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.7"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.7"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.7"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.7"/>
+
+                                    <layoutConstraint
+                                    x="-229"
+                                    xsi:type="notation:Bounds" y="342"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.8"/>
+
+                                    <layoutConstraint
+                                    x="-58"
+                                    xsi:type="notation:Bounds" y="342"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.9"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.9"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.9"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.9"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.9"/>
+
+                                    <layoutConstraint
+                                    x="-10"
+                                    xsi:type="notation:Bounds" y="29"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.10"/>
+
+                                    <layoutConstraint
+                                    x="-116"
+                                    xsi:type="notation:Bounds" y="29"/>
+                                    </children>
+
+                                    <children type="4002">
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <children type="4017">
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.11"/>
+
+                                    <layoutConstraint
+                                    x="113"
+                                    xsi:type="notation:Bounds" y="29"/>
+                                    </children>
+
+                                    <styles xsi:type="notation:DrawerStyle"/>
+
+                                    <styles xsi:type="notation:SortingStyle"/>
+
+                                    <styles xsi:type="notation:FilteringStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity"/>
+
+                                    <layoutConstraint
+                                    height="456"
+                                    width="559" xsi:type="notation:Bounds"/>
+                                    </children>
+
+                                    <styles xsi:type="notation:SortingStyle"/>
+
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity"/>
+
+                                    <layoutConstraint
+                                    height="268"
+                                    width="384"
+                                    x="15" xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity"/>
+                                    </children>
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity"/>
+
+                                    <layoutConstraint
+                                    height="292"
+                                    width="424" xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0"/>
+                                    </children>
+                                    <children type="3016">
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@activities.1"/>
+
+                                    <layoutConstraint
+                                    xsi:type="notation:Bounds" y="40"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0"/>
+                                    </children>
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0/@messages.0"/>
+                                    <layoutConstraint
+                                    height="311"
+                                    width="486"
+                                    x="2" xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint
+                                    height="529" width="683" xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles xsi:type="notation:DrawerStyle"/>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@activity"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@activity"/>
+                                    <layoutConstraint height="539"
+                                    width="693" xsi:type="notation:Bounds"/>
+                                </children>
+                                <styles xsi:type="notation:SortingStyle"/>
+                                <styles xsi:type="notation:FilteringStyle"/>
+                            </children>
+                            <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                            <styles xsi:type="bwnotation:BackgroundStyle"/>
+                            <styles xsi:type="bwnotation:ResizingStyle"/>
+                            <element href="//0/@process/@activity"/>
+                            <layoutConstraint height="527" width="696" xsi:type="notation:Bounds"/>
+                        </children>
+                        <children type="4022">
+                            <children type="3022">
+                                <children type="4028">
+                                    <children type="3029">
+                                    <children type="4032">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catch.0"/>
+                                    <layoutConstraint
+                                    height="34" width="34"
+                                    xsi:type="notation:Bounds" y="68"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+                                    <children type="3030">
+                                    <children type="4005">
+                                    <children type="3007">
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catch.0/@activity/@activity/@activities.0"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catch.0/@activity/@activity/@activities.0"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catch.0/@activity/@activity/@activities.0"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catch.0/@activity/@activity/@activities.0"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catch.0/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint
+                                    x="32"
+                                    xsi:type="notation:Bounds" y="42"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catch.0/@activity/@activity/@activities.1"/>
+                                    <layoutConstraint
+                                    x="254"
+                                    xsi:type="notation:Bounds" y="26"/>
+                                    </children>
+                                    <styles xsi:type="notation:DrawerStyle"/>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catch.0/@activity/@activity"/>
+                                    <layoutConstraint
+                                    height="170" width="595" xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catch.0"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                </children>
+                                <children type="4029">
+                                    <children type="3031">
+                                    <children type="4033">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll"/>
+                                    <layoutConstraint
+                                    height="34" width="34"
+                                    xsi:type="notation:Bounds" y="68"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+                                    <children type="3032">
+                                    <children type="4005">
+                                    <children type="3007">
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll/@activity/@activity/@activities.0"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll/@activity/@activity/@activities.0"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll/@activity/@activity/@activities.0"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll/@activity/@activity/@activities.0"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint
+                                    x="24"
+                                    xsi:type="notation:Bounds" y="19"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll/@activity/@activity/@activities.1"/>
+                                    <layoutConstraint
+                                    x="249"
+                                    xsi:type="notation:Bounds" y="12"/>
+                                    </children>
+                                    <styles xsi:type="notation:DrawerStyle"/>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll/@activity/@activity"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                </children>
+                                <styles xsi:type="notation:SortingStyle"/>
+                                <styles xsi:type="notation:FilteringStyle"/>
+                            </children>
+                            <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                            <styles xsi:type="bwnotation:BackgroundStyle"/>
+                            <styles xsi:type="bwnotation:ResizingStyle"/>
+                            <element href="//0/@process/@activity/@faultHandlers"/>
+                            <layoutConstraint height="380" width="656"
+                                x="22" xsi:type="notation:Bounds" y="562"/>
+                        </children>
+                        <styles xsi:type="notation:SortingStyle"/>
+                        <styles xsi:type="notation:FilteringStyle"/>
+                        <element href="//0/@process/@activity"/>
+                    </children>
+                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                    <element href="//0/@process/@activity"/>
+                    <layoutConstraint height="943" width="696" x="1"
+                        xsi:type="notation:Bounds" y="1"/>
+                </children>
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+                <element href="//0/@process"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+            <element href="//0/@process"/>
+            <layoutConstraint height="995" width="1038" xsi:type="notation:Bounds"/>
+        </children>
+        <styles xsi:type="notation:DiagramStyle"/>
+        <element href="//0"/>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.0/@children.0"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@links/@children.0"/>
+            <bendpoints points="[12, -2, -83, 12]$[71, -11, -24, 3]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.1" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@links/@children.1"/>
+            <bendpoints points="[25, 0, -52, 0]$[53, 0, -24, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.1"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@links/@children.2"/>
+            <bendpoints points="[1, 25, -9, -144]$[9, 145, -1, -24]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@links/@children.3"/>
+            <bendpoints points="[25, 6, -77, -18]$[78, 18, -24, -6]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.4"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.5" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@links/@children.4"/>
+            <bendpoints points="[20, -24, -46, 56]$[46, -55, -20, 25]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.4" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@links/@children.5"/>
+            <bendpoints points="[25, 11, -84, -39]$[85, 39, -24, -11]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.5"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.6" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@links/@children.6"/>
+            <bendpoints points="[25, -18, -120, 91]$[121, -91, -24, 18]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.1"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.8" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@links/@children.7"/>
+            <bendpoints points="[25, 13, -147, -76]$[148, 76, -24, -13]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.8"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.7" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@links/@children.8"/>
+            <bendpoints points="[17, -24, -38, 56]$[38, -55, -17, 25]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.7"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2/@children.0/@children.1/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.9" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@activities.0/@messages.0/@activity/@activity/@links/@children.9"/>
+            <bendpoints points="[25, 10, -116, -50]$[117, 50, -24, -10]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.1/@children.0/@children.1/@children.1/@children.0/@children.0/@children.0"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.1/@children.0/@children.1/@children.1/@children.0/@children.0/@children.1" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@faultHandlers/@catchAll/@activity/@activity/@links/@children.0"/>
+            <bendpoints points="[25, -7, -200, 0]$[201, 0, -24, 7]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.4/@children.0/@children.0/@children.1/@children.0/@children.0/@children.1/@children.0/@children.0/@children.0"
+            target="//@children.0/@children.4/@children.0/@children.0/@children.1/@children.0/@children.0/@children.1/@children.0/@children.0/@children.1" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@faultHandlers/@catch.0/@activity/@activity/@links/@children.0"/>
+            <bendpoints points="[25, -2, -197, 14]$[198, -14, -24, 2]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+    </notation:Diagram>
+    <tibex:NamespaceRegistry enabled="true">
+        <tibex:namespaceItem
+            namespace="http://xmlns.example.com/20171109015135PLT" prefix="tns1"/>
+        <tibex:namespaceItem
+            namespace="http://tns.tibco.com/bw/json/1504608933079" prefix="tns"/>
+        <tibex:namespaceItem
+            namespace="http://xmlns.example.com/ContractByPartyId/headerParameters" prefix="tns2"/>
+        <tibex:namespaceItem
+            namespace="http://www.example.org/relatedPolicies" prefix="tns3"/>
+        <tibex:namespaceItem
+            namespace="http://www.w3.org/2001/XMLSchema-instance" prefix="xsi"/>
+        <tibex:namespaceItem
+            namespace="http://www.example.com/namespaces/tns/1500463127158" prefix="tns4"/>
+    </tibex:NamespaceRegistry>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://tns.tibco.com/bw/json/1504608933079"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://tns.tibco.com/bw/REST"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://xmlns.example.com/ContractByPartyId/parameters"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://www.example.org/LogHeader"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://www.example.com/namespaces/tns/1502283726739"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://www.example.com/namespaces/tns/1502344123497"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://www.example.org/LogAndNotify"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://www.example.com/namespaces/tns/1500463127158"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://xmlns.example.com/ContractByPartyId/headerParameters"/>
+    <bpws:partnerLinks>
+        <bpws:partnerLink myRole="use" name="contractbypartyid"
+            partnerLinkType="ns:partnerLinkType" sca-bpel:ignore="false" sca-bpel:service="contractbypartyid"/>
+    </bpws:partnerLinks>
+    <bpws:variables>
+        <bpws:variable element="ns0:ProcessContext"
+            name="_processContext" sca-bpel:internal="true"/>
+        <bpws:variable messageType="ns:getRequest" name="get" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:RequestHeader"
+            name="LogRecvdExtMessage-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:RequestHeader"
+            name="LogRecvdExtMessage" sca-bpel:internal="true"/>
+        <bpws:variable element="ns2:StepDetails" name="StepName"/>
+        <bpws:variable element="ns1:RequestDetailsHeader"
+            name="LogDetails-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns1:RequestDetailsHeader"
+            name="LogDetails" sca-bpel:internal="true"/>
+        <bpws:variable element="ns3:InputParameters"
+            name="InvokeMDM-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns4:ResponseGetPartyByIdElement"
+            name="InvokeMDM" sca-bpel:internal="true"/>
+        <bpws:variable element="ns5:LogNotifyHeader"
+            name="UpdaterequestandDetails-input" sca-bpel:internal="true"/>
+        <bpws:variable messageType="ns:getResponse"
+            name="ReplyOnSucces-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns5:LogNotifyHeader"
+            name="LogonInvalidInput-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns4:ResponseGetPartyByIdElement"
+            name="Mapper-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns4:ResponseGetPartyByIdElement"
+            name="Mapper" sca-bpel:internal="true"/>
+        <bpws:variable messageType="ns:getResponse"
+            name="ReplyOnValidationFailure-input" sca-bpel:internal="true"/>
+        <bpws:variable name="FaultName" sca-bpel:internal="true" type="xsd:string"/>
+        <bpws:variable element="ns0:FaultDetail" name="FaultDetails" sca-bpel:internal="true"/>
+        <bpws:variable element="ns5:LogNotifyHeader"
+            name="LogFaultAndNotify-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns5:LogNotifyHeader"
+            name="LogExceptionAndNotify-input" sca-bpel:internal="true"/>
+        <bpws:variable messageType="ns:getResponse"
+            name="ReplyOnFault-input" sca-bpel:internal="true"/>
+        <bpws:variable messageType="ns:getResponse"
+            name="ReplyOnException-input" sca-bpel:internal="true"/>
+        <bpws:variable name="SuccessCode" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/ResponseDictionary/Success/Code" type="xsd:string"/>
+        <bpws:variable name="SuccessMessage" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/ResponseDictionary/Success/Message" type="xsd:string"/>
+        <bpws:variable name="ValidationFailureCode"
+            sca-bpel:hotUpdate="false" sca-bpel:privateProperty="true"
+            sca-bpel:property="yes"
+            tibex:propertySource="/ResponseDictionary/ValidationFailure/Code" type="xsd:string"/>
+        <bpws:variable name="ValidationFailureMessage"
+            sca-bpel:hotUpdate="false" sca-bpel:privateProperty="true"
+            sca-bpel:property="yes"
+            tibex:propertySource="/ResponseDictionary/ValidationFailure/Message" type="xsd:string"/>
+        <bpws:variable name="InvalidPolicyNumberCode"
+            sca-bpel:hotUpdate="false" sca-bpel:privateProperty="true"
+            sca-bpel:property="yes"
+            tibex:propertySource="/ResponseDictionary/InvalidPolicyNumber/Code" type="xsd:string"/>
+        <bpws:variable name="InvalidPolicyNumberMessage"
+            sca-bpel:hotUpdate="false" sca-bpel:privateProperty="true"
+            sca-bpel:property="yes"
+            tibex:propertySource="/ResponseDictionary/InvalidPolicyNumber/Message" type="xsd:string"/>
+        <bpws:variable name="InvalidInputCode"
+            sca-bpel:hotUpdate="false" sca-bpel:privateProperty="true"
+            sca-bpel:property="yes"
+            tibex:propertySource="/ResponseDictionary/InvalidInput/Code" type="xsd:string"/>
+        <bpws:variable name="InvalidInputMessage"
+            sca-bpel:hotUpdate="false" sca-bpel:privateProperty="true"
+            sca-bpel:property="yes"
+            tibex:propertySource="/ResponseDictionary/InvalidInput/Message" type="xsd:string"/>
+        <bpws:variable name="NoResultsFoundCode"
+            sca-bpel:hotUpdate="false" sca-bpel:privateProperty="true"
+            sca-bpel:property="yes"
+            tibex:propertySource="/ResponseDictionary/NoResultsFound/Code" type="xsd:string"/>
+        <bpws:variable name="NoResultsFoundMessage"
+            sca-bpel:hotUpdate="false" sca-bpel:privateProperty="true"
+            sca-bpel:property="yes"
+            tibex:propertySource="/ResponseDictionary/NoResultsFound/Message" type="xsd:string"/>
+        <bpws:variable name="AllowOrigin" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/BUIConversion/AllowOrigin" type="xsd:string"/>
+    </bpws:variables>
+    <bpws:extensions>
+        <bpws:extension mustUnderstand="no" namespace="http://www.eclipse.org/gmf/runtime/1.0.2/notation"/>
+        <bpws:extension mustUnderstand="no" namespace="http://www.tibco.com/bw/process/info"/>
+        <bpws:extension mustUnderstand="no" namespace="http://docs.oasis-open.org/ns/opencsa/sca-bpel/200801"/>
+        <bpws:extension mustUnderstand="no" namespace="http://docs.oasis-open.org/ns/opencsa/sca/200912"/>
+        <bpws:extension mustUnderstand="no" namespace="http://ns.tibco.com/bw/property"/>
+        <bpws:extension mustUnderstand="no" namespace="http://www.tibco.com/bpel/2007/extensions"/>
+    </bpws:extensions>
+    <bpws:scope name="scope">
+        <bpws:faultHandlers>
+            <bpws:catch faultElement="ns6:FaultMessage"
+                faultName="ns6:FaultMessage"
+                faultVariable="FaultMessage" tibex:xpdlId="19e6cc31-1cb6-4a6a-9190-6d72764c52ce">
+                <bpws:scope name="scope2">
+                    <bpws:flow name="flow2">
+                        <bpws:links>
+                            <bpws:link name="LogFaultAndNotifyToReply" tibex:linkType="SUCCESS"/>
+                        </bpws:links>
+                        <bpws:extensionActivity>
+                            <tibex:extActivity
+                                inputVariable="LogFaultAndNotify-input"
+                                name="LogFaultAndNotify"
+                                tibex:xpdlId="ddfa195d-f8f6-41d0-8bad-91cfef27d07c"
+                                type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                <bpws:sources>
+                                    <bpws:source linkName="LogFaultAndNotifyToReply"/>
+                                </bpws:sources>
+                                <tibex:inputBindings>
+                                    <tibex:inputBinding coercion=""
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns5=&quot;http://www.example.org/LogHeader&quot; xmlns:tns8=&quot;http://www.example.org/LogAndNotify&quot; xmlns:tns4=&quot;http://www.example.com/namespaces/tns/1500463127158&quot; xmlns:tns7=&quot;http://www.example.com/namespaces/tns/1502283726739&quot; xmlns:tib=&quot;http://www.tibco.com/bw/xslt/custom-functions&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;LogRecvdExtMessage&quot;/>&#xa;    &lt;xsl:param name=&quot;FaultMessage&quot;/>&#xa;    &lt;xsl:param name=&quot;StepName&quot;/>&#xa;    &lt;xsl:template name=&quot;LogFaultAndNotify-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns8:LogNotifyHeader>&#xa;            &lt;tns8:RequestID>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestID&quot;/>&#xa;            &lt;/tns8:RequestID>&#xa;            &lt;tns8:SourceRequestID>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:SourceRequestID&quot;/>&#xa;            &lt;/tns8:SourceRequestID>&#xa;            &lt;tns8:RequestType>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestType&quot;/>&#xa;            &lt;/tns8:RequestType>&#xa;            &lt;tns8:RequestName>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestName&quot;/>&#xa;            &lt;/tns8:RequestName>&#xa;            &lt;tns8:RequestRcvdDatTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns8:RequestRcvdDatTime>&#xa;            &lt;tns8:RequestApplication>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestApplication&quot;/>&#xa;            &lt;/tns8:RequestApplication>&#xa;            &lt;tns8:RequestUser>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestUser&quot;/>&#xa;            &lt;/tns8:RequestUser>&#xa;            &lt;tns8:LOB>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:LOB&quot;/>&#xa;            &lt;/tns8:LOB>&#xa;            &lt;tns8:RequestMessage>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestMessage&quot;/>&#xa;            &lt;/tns8:RequestMessage>&#xa;            &lt;tns8:ResponseMessage>&#xa;                &lt;xsl:value-of select=&quot;tib:render-xml($FaultMessage)&quot;/>&#xa;            &lt;/tns8:ResponseMessage>&#xa;            &lt;xsl:choose>&#xa;                &lt;xsl:when test=&quot;$FaultMessage/tns4:ErrorCode = '404'&quot;>&#xa;                    &lt;tns8:RequestStatus>&#xa;                        &lt;xsl:value-of select=&quot;'S'&quot;/>&#xa;                    &lt;/tns8:RequestStatus>&#xa;                &lt;/xsl:when>&#xa;                &lt;xsl:otherwise>&#xa;                    &lt;tns8:RequestStatus>&#xa;                        &lt;xsl:value-of select=&quot;'E'&quot;/>&#xa;                    &lt;/tns8:RequestStatus>&#xa;                &lt;/xsl:otherwise>&#xa;            &lt;/xsl:choose>&#xa;            &lt;tns8:ErrorCode>&#xa;                &lt;xsl:value-of select=&quot;$FaultMessage/tns4:ErrorCode&quot;/>&#xa;            &lt;/tns8:ErrorCode>&#xa;            &lt;tns8:LastUpdateDateTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns8:LastUpdateDateTime>&#xa;            &lt;tns8:LastUpdateUser>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:LastUpdateUser&quot;/>&#xa;            &lt;/tns8:LastUpdateUser>&#xa;            &lt;tns8:TargetSystemName>&#xa;                &lt;xsl:value-of select=&quot;'MDM'&quot;/>&#xa;            &lt;/tns8:TargetSystemName>&#xa;            &lt;tns8:RequestDetailName>&#xa;                &lt;xsl:value-of select=&quot;$StepName/tns7:StepName&quot;/>&#xa;            &lt;/tns8:RequestDetailName>&#xa;            &lt;tns8:RequestDetailsLogLevel>&#xa;                &lt;xsl:value-of select=&quot;'Failed'&quot;/>&#xa;            &lt;/tns8:RequestDetailsLogLevel>&#xa;            &lt;tns8:Message>&#xa;                &lt;xsl:value-of select=&quot;concat('Error in Activity at ', $FaultMessage/tns4:Activity,' : MDM CorelationId : ', substring-before(substring-after($FaultMessage/tns4:CorelationId,'&amp;lt;CustomerHubCorrelationId>'),'&amp;lt;/CustomerHubCorrelationId>'))&quot;/>&#xa;            &lt;/tns8:Message>&#xa;            &lt;tns8:Exception>&#xa;                &lt;xsl:value-of select=&quot;$FaultMessage/tns4:Exception&quot;/>&#xa;            &lt;/tns8:Exception>&#xa;            &lt;tns8:StackTrace>&#xa;                &lt;xsl:value-of select=&quot;$FaultMessage/tns4:StackTrace&quot;/>&#xa;            &lt;/tns8:StackTrace>&#xa;            &lt;tns8:MachineName>&#xa;                &lt;xsl:value-of select=&quot;bw:getHostName()&quot;/>&#xa;            &lt;/tns8:MachineName>&#xa;        &lt;/tns8:LogNotifyHeader>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                </tibex:inputBindings>
+                                <tibex:CallProcess
+                                    moduleRef="UDTSharedModule"
+                                    subProcessName="LoggingProcesses.LogAndNotify" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                            </tibex:extActivity>
+                        </bpws:extensionActivity>
+                        <bpws:reply name="ReplyOnFault" operation="get"
+                            partnerLink="contractbypartyid"
+                            portType="ns:contractbypartyid"
+                            tibex:xpdlId="5c70ff76-d864-4d56-acf2-33732c61c0a5" variable="ReplyOnFault-input">
+                            <tibex:inputBinding expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tns1="http://xmlns.example.com/20171109015135PLT" xmlns:tns="http://tns.tibco.com/bw/json/1504608933079" xmlns:tns4="http://www.example.com/namespaces/tns/1500463127158" xmlns:tns2="http://xmlns.example.com/ContractByPartyId/headerParameters" version="2.0"&gt;&lt;xsl:param name="ValidationFailureCode"/&gt;&lt;xsl:param name="ValidationFailureMessage"/&gt;&lt;xsl:param name="FaultMessage"/&gt;&lt;xsl:param name="NoResultsFoundCode"/&gt;&lt;xsl:param name="NoResultsFoundMessage"/&gt;&lt;xsl:param name="AllowOrigin"/&gt;&lt;xsl:template name="ReplyOnFault-input" match="/"&gt;&lt;tns1:getResponse&gt;&lt;ContractByPartyIdResponse&gt;&lt;tns:ResponseGetPartyByIdElement&gt;&lt;xsl:choose&gt;&lt;xsl:when test="$FaultMessage/tns4:ErrorCode = '404'"&gt;&lt;tns:status&gt;&lt;tns:statusCode&gt;&lt;xsl:value-of select="$NoResultsFoundCode"/&gt;&lt;/tns:statusCode&gt;&lt;tns:statusMessage&gt;&lt;xsl:value-of select="$NoResultsFoundMessage"/&gt;&lt;/tns:statusMessage&gt;&lt;/tns:status&gt;&lt;/xsl:when&gt;&lt;xsl:otherwise&gt;&lt;tns:status&gt;&lt;tns:statusCode&gt;&lt;xsl:value-of select="$ValidationFailureCode"/&gt;&lt;/tns:statusCode&gt;&lt;tns:statusMessage&gt;&lt;xsl:value-of select="$ValidationFailureMessage"/&gt;&lt;/tns:statusMessage&gt;&lt;/tns:status&gt;&lt;/xsl:otherwise&gt;&lt;/xsl:choose&gt;&lt;/tns:ResponseGetPartyByIdElement&gt;&lt;/ContractByPartyIdResponse&gt;&lt;httpResponseHeaders&gt;&lt;tns2:contractbypartyidGetResponseHeader&gt;&lt;DynamicHeaders&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Cache-control&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;no-store, no-cache, must-revalidate&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Strict-Transport-Security&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;max-age=31536000; includeSubDomains&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;X-XSS-Protection&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;1; mode=block&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Content-Security-Policy&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;default-src 'self' frame-ancestors 'self'&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;X-Content-Type-Options&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;nosniff&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Pragma&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;no-cache&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;X-Frame-Options&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;DENY&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;/DynamicHeaders&gt;&lt;Access-Control-Allow-Origin&gt;&lt;xsl:value-of select="$AllowOrigin"/&gt;&lt;/Access-Control-Allow-Origin&gt;&lt;/tns2:contractbypartyidGetResponseHeader&gt;&lt;/httpResponseHeaders&gt;&lt;/tns1:getResponse&gt;&lt;/xsl:template&gt;&lt;/xsl:stylesheet&gt;</tibex:inputBinding>
+                            <tibex:inputBindings>
+                                <tibex:partBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;http://xmlns.example.com/20171109015135PLT&quot; xmlns:tns=&quot;http://tns.tibco.com/bw/json/1504608933079&quot; xmlns:tns4=&quot;http://www.example.com/namespaces/tns/1500463127158&quot; xmlns:tns2=&quot;http://xmlns.example.com/ContractByPartyId/headerParameters&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;ValidationFailureCode&quot;/>&#xa;    &lt;xsl:param name=&quot;ValidationFailureMessage&quot;/>&#xa;    &lt;xsl:param name=&quot;FaultMessage&quot;/>&#xa;    &lt;xsl:param name=&quot;NoResultsFoundCode&quot;/>&#xa;    &lt;xsl:param name=&quot;NoResultsFoundMessage&quot;/>&#xa;    &lt;xsl:template name=&quot;ReplyOnFault-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns:ResponseGetPartyByIdElement>&#xa;            &lt;xsl:choose>&#xa;                &lt;xsl:when test=&quot;$FaultMessage/tns4:ErrorCode = '404'&quot;>&#xa;                    &lt;tns:status>&#xa;                        &lt;tns:statusCode>&#xa;                            &lt;xsl:value-of select=&quot;$NoResultsFoundCode&quot;/>&#xa;                        &lt;/tns:statusCode>&#xa;                        &lt;tns:statusMessage>&#xa;                            &lt;xsl:value-of select=&quot;$NoResultsFoundMessage&quot;/>&#xa;                        &lt;/tns:statusMessage>&#xa;                    &lt;/tns:status>&#xa;                &lt;/xsl:when>&#xa;                &lt;xsl:otherwise>&#xa;                    &lt;tns:status>&#xa;                        &lt;tns:statusCode>&#xa;                            &lt;xsl:value-of select=&quot;$ValidationFailureCode&quot;/>&#xa;                        &lt;/tns:statusCode>&#xa;                        &lt;tns:statusMessage>&#xa;                            &lt;xsl:value-of select=&quot;$ValidationFailureMessage&quot;/>&#xa;                        &lt;/tns:statusMessage>&#xa;                    &lt;/tns:status>&#xa;                &lt;/xsl:otherwise>&#xa;            &lt;/xsl:choose>&#xa;        &lt;/tns:ResponseGetPartyByIdElement>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                <tibex:partBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;http://xmlns.example.com/20171109015135PLT&quot; xmlns:tns=&quot;http://tns.tibco.com/bw/json/1504608933079&quot; xmlns:tns4=&quot;http://www.example.com/namespaces/tns/1500463127158&quot; xmlns:tns2=&quot;http://xmlns.example.com/ContractByPartyId/headerParameters&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;AllowOrigin&quot;/>&#xa;    &lt;xsl:template name=&quot;ReplyOnFault-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns2:contractbypartyidGetResponseHeader>&#xa;            &lt;DynamicHeaders>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Cache-control&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;no-store, no-cache, must-revalidate&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Strict-Transport-Security&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;max-age=31536000; includeSubDomains&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;X-XSS-Protection&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;1; mode=block&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Content-Security-Policy&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;default-src 'self' frame-ancestors 'self'&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;X-Content-Type-Options&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;nosniff&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Pragma&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;no-cache&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;X-Frame-Options&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;DENY&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;            &lt;/DynamicHeaders>&#xa;            &lt;Access-Control-Allow-Origin>&#xa;                &lt;xsl:value-of select=&quot;$AllowOrigin&quot;/>&#xa;            &lt;/Access-Control-Allow-Origin>&#xa;        &lt;/tns2:contractbypartyidGetResponseHeader>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                            </tibex:inputBindings>
+                            <bpws:targets>
+                                <bpws:target linkName="LogFaultAndNotifyToReply"/>
+                            </bpws:targets>
+                        </bpws:reply>
+                    </bpws:flow>
+                </bpws:scope>
+            </bpws:catch>
+            <bpws:catchAll tibex:faultDetailsVar="FaultDetails"
+                tibex:faultNameVar="FaultName" tibex:xpdlId="e6128879-f965-44e5-9002-1b0d7a4e1f1e">
+                <bpws:scope name="scope3">
+                    <bpws:flow name="flow3">
+                        <bpws:links>
+                            <bpws:link
+                                name="LogExceptionAndNotifyToReply1" tibex:linkType="SUCCESS"/>
+                        </bpws:links>
+                        <bpws:extensionActivity>
+                            <tibex:extActivity
+                                inputVariable="LogExceptionAndNotify-input"
+                                name="LogExceptionAndNotify"
+                                tibex:xpdlId="ce6e307e-3c6d-4c32-bd4d-dec842ccbf44"
+                                type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                <bpws:sources>
+                                    <bpws:source linkName="LogExceptionAndNotifyToReply1"/>
+                                </bpws:sources>
+                                <tibex:inputBindings>
+                                    <tibex:inputBinding coercion=""
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns5=&quot;http://www.example.org/LogHeader&quot; xmlns:tns7=&quot;http://www.example.org/LogAndNotify&quot; xmlns:tns6=&quot;http://www.example.com/namespaces/tns/1502283726739&quot; xmlns:tib=&quot;http://www.tibco.com/bw/xslt/custom-functions&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;LogRecvdExtMessage&quot;/>&#xa;    &lt;xsl:param name=&quot;FaultDetails&quot;/>&#xa;    &lt;xsl:param name=&quot;StepName&quot;/>&#xa;    &lt;xsl:template name=&quot;LogExceptionAndNotify-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns7:LogNotifyHeader>&#xa;            &lt;tns7:RequestID>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestID&quot;/>&#xa;            &lt;/tns7:RequestID>&#xa;            &lt;tns7:SourceRequestID>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:SourceRequestID&quot;/>&#xa;            &lt;/tns7:SourceRequestID>&#xa;            &lt;tns7:RequestType>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestType&quot;/>&#xa;            &lt;/tns7:RequestType>&#xa;            &lt;tns7:RequestName>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestName&quot;/>&#xa;            &lt;/tns7:RequestName>&#xa;            &lt;tns7:RequestRcvdDatTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns7:RequestRcvdDatTime>&#xa;            &lt;tns7:RequestApplication>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestApplication&quot;/>&#xa;            &lt;/tns7:RequestApplication>&#xa;            &lt;tns7:RequestUser>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestUser&quot;/>&#xa;            &lt;/tns7:RequestUser>&#xa;            &lt;tns7:LOB>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:LOB&quot;/>&#xa;            &lt;/tns7:LOB>&#xa;            &lt;tns7:RequestMessage>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestMessage&quot;/>&#xa;            &lt;/tns7:RequestMessage>&#xa;            &lt;tns7:ResponseMessage>&#xa;                &lt;xsl:value-of select=&quot;tib:render-xml($FaultDetails)&quot;/>&#xa;            &lt;/tns7:ResponseMessage>&#xa;            &lt;tns7:RequestStatus>&#xa;                &lt;xsl:value-of select=&quot;'E'&quot;/>&#xa;            &lt;/tns7:RequestStatus>&#xa;            &lt;tns7:ErrorCode>&#xa;                &lt;xsl:value-of select=&quot;$FaultDetails/MsgCode&quot;/>&#xa;            &lt;/tns7:ErrorCode>&#xa;            &lt;tns7:LastUpdateDateTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns7:LastUpdateDateTime>&#xa;            &lt;tns7:LastUpdateUser>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:LastUpdateUser&quot;/>&#xa;            &lt;/tns7:LastUpdateUser>&#xa;            &lt;tns7:TargetSystemName>&#xa;                &lt;xsl:value-of select=&quot;'MDM'&quot;/>&#xa;            &lt;/tns7:TargetSystemName>&#xa;            &lt;tns7:RequestDetailName>&#xa;                &lt;xsl:value-of select=&quot;$StepName/tns6:StepName&quot;/>&#xa;            &lt;/tns7:RequestDetailName>&#xa;            &lt;tns7:RequestDetailsLogLevel>&#xa;                &lt;xsl:value-of select=&quot;'Failed'&quot;/>&#xa;            &lt;/tns7:RequestDetailsLogLevel>&#xa;            &lt;tns7:Message>&#xa;                &lt;xsl:value-of select=&quot;concat('Error in Activity at ', $FaultDetails/ActivityName)&quot;/>&#xa;            &lt;/tns7:Message>&#xa;            &lt;tns7:Exception>&#xa;                &lt;xsl:value-of select=&quot;$FaultDetails/StackTrace&quot;/>&#xa;            &lt;/tns7:Exception>&#xa;            &lt;tns7:StackTrace>&#xa;                &lt;xsl:value-of select=&quot;$FaultDetails/StackTrace&quot;/>&#xa;            &lt;/tns7:StackTrace>&#xa;            &lt;tns7:MachineName>&#xa;                &lt;xsl:value-of select=&quot;bw:getHostName()&quot;/>&#xa;            &lt;/tns7:MachineName>&#xa;        &lt;/tns7:LogNotifyHeader>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                </tibex:inputBindings>
+                                <tibex:CallProcess
+                                    moduleRef="UDTSharedModule"
+                                    subProcessName="LoggingProcesses.LogAndNotify" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                            </tibex:extActivity>
+                        </bpws:extensionActivity>
+                        <bpws:reply name="ReplyOnException"
+                            operation="get"
+                            partnerLink="contractbypartyid"
+                            portType="ns:contractbypartyid"
+                            tibex:xpdlId="1bc667a3-4b2f-4c69-aada-b1631f1114c1" variable="ReplyOnException-input">
+                            <tibex:inputBinding expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tns1="http://xmlns.example.com/20171109015135PLT" xmlns:tns="http://tns.tibco.com/bw/json/1504608933079" xmlns:tns2="http://xmlns.example.com/ContractByPartyId/headerParameters" version="2.0"&gt;&lt;xsl:param name="ValidationFailureCode"/&gt;&lt;xsl:param name="ValidationFailureMessage"/&gt;&lt;xsl:param name="AllowOrigin"/&gt;&lt;xsl:template name="ReplyOnException-input" match="/"&gt;&lt;tns1:getResponse&gt;&lt;ContractByPartyIdResponse&gt;&lt;tns:ResponseGetPartyByIdElement&gt;&lt;tns:status&gt;&lt;tns:statusCode&gt;&lt;xsl:value-of select="$ValidationFailureCode"/&gt;&lt;/tns:statusCode&gt;&lt;tns:statusMessage&gt;&lt;xsl:value-of select="$ValidationFailureMessage"/&gt;&lt;/tns:statusMessage&gt;&lt;/tns:status&gt;&lt;/tns:ResponseGetPartyByIdElement&gt;&lt;/ContractByPartyIdResponse&gt;&lt;httpResponseHeaders&gt;&lt;tns2:contractbypartyidGetResponseHeader&gt;&lt;DynamicHeaders&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Cache-control&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;no-store, no-cache, must-revalidate&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Strict-Transport-Security&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;max-age=31536000; includeSubDomains&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;X-XSS-Protection&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;1; mode=block&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Content-Security-Policy&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;default-src 'self' frame-ancestors 'self'&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;X-Content-Type-Options&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;nosniff&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Pragma&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;no-cache&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;X-Frame-Options&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;DENY&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;/DynamicHeaders&gt;&lt;Access-Control-Allow-Origin&gt;&lt;xsl:value-of select="$AllowOrigin"/&gt;&lt;/Access-Control-Allow-Origin&gt;&lt;/tns2:contractbypartyidGetResponseHeader&gt;&lt;/httpResponseHeaders&gt;&lt;/tns1:getResponse&gt;&lt;/xsl:template&gt;&lt;/xsl:stylesheet&gt;</tibex:inputBinding>
+                            <tibex:inputBindings>
+                                <tibex:partBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;http://xmlns.example.com/20171109015135PLT&quot; xmlns:tns=&quot;http://tns.tibco.com/bw/json/1504608933079&quot; xmlns:tns2=&quot;http://xmlns.example.com/ContractByPartyId/headerParameters&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;ValidationFailureCode&quot;/>&#xa;    &lt;xsl:param name=&quot;ValidationFailureMessage&quot;/>&#xa;    &lt;xsl:template name=&quot;ReplyOnException-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns:ResponseGetPartyByIdElement>&#xa;            &lt;tns:status>&#xa;                &lt;tns:statusCode>&#xa;                    &lt;xsl:value-of select=&quot;$ValidationFailureCode&quot;/>&#xa;                &lt;/tns:statusCode>&#xa;                &lt;tns:statusMessage>&#xa;                    &lt;xsl:value-of select=&quot;$ValidationFailureMessage&quot;/>&#xa;                &lt;/tns:statusMessage>&#xa;            &lt;/tns:status>&#xa;        &lt;/tns:ResponseGetPartyByIdElement>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                <tibex:partBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;http://xmlns.example.com/20171109015135PLT&quot; xmlns:tns=&quot;http://tns.tibco.com/bw/json/1504608933079&quot; xmlns:tns2=&quot;http://xmlns.example.com/ContractByPartyId/headerParameters&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;AllowOrigin&quot;/>&#xa;    &lt;xsl:template name=&quot;ReplyOnException-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns2:contractbypartyidGetResponseHeader>&#xa;            &lt;DynamicHeaders>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Cache-control&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;no-store, no-cache, must-revalidate&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Strict-Transport-Security&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;max-age=31536000; includeSubDomains&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;X-XSS-Protection&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;1; mode=block&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Content-Security-Policy&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;default-src 'self' frame-ancestors 'self'&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;X-Content-Type-Options&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;nosniff&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Pragma&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;no-cache&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;X-Frame-Options&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;DENY&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;            &lt;/DynamicHeaders>&#xa;            &lt;Access-Control-Allow-Origin>&#xa;                &lt;xsl:value-of select=&quot;$AllowOrigin&quot;/>&#xa;            &lt;/Access-Control-Allow-Origin>&#xa;        &lt;/tns2:contractbypartyidGetResponseHeader>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                            </tibex:inputBindings>
+                            <bpws:targets>
+                                <bpws:target linkName="LogExceptionAndNotifyToReply1"/>
+                            </bpws:targets>
+                        </bpws:reply>
+                    </bpws:flow>
+                </bpws:scope>
+            </bpws:catchAll>
+        </bpws:faultHandlers>
+        <bpws:flow name="flow">
+            <bpws:links/>
+            <bpws:pick createInstance="yes" name="pick" tibex:xpdlId="e9605c08-eec8-424c-8470-e12256d953ec">
+                <bpws:onMessage operation="get"
+                    partnerLink="contractbypartyid"
+                    portType="ns:contractbypartyid"
+                    tibex:xpdlId="615739d5-0934-4469-a88a-a526550261ce" variable="get">
+                    <bpws:scope name="scope1">
+                        <bpws:flow name="flow1">
+                            <bpws:links>
+                                <bpws:link
+                                    name="OnMessageStartToLogRecvdExtMessage" tibex:linkType="SUCCESS"/>
+                                <bpws:link
+                                    name="LogRecvdExtMessageToAssign" tibex:linkType="SUCCESS"/>
+                                <bpws:link name="AssignToLogDetails" tibex:linkType="SUCCESSWITHCONDITION"/>
+                                <bpws:link name="LogDetailsToAssign1" tibex:linkType="SUCCESS"/>
+                                <bpws:link name="__Link" tibex:linkType="SUCCESS"/>
+                                <bpws:link name="Assign1ToInvokeMDM" tibex:linkType="SUCCESS"/>
+                                <bpws:link
+                                    name="UpdaterequestandDetailsToReply" tibex:linkType="SUCCESS"/>
+                                <bpws:link name="AssignToMapper" tibex:linkType="SUCCESSWITHNOCONDITION"/>
+                                <bpws:link
+                                    name="MapperToLogonInvalidInput" tibex:linkType="SUCCESS"/>
+                                <bpws:link
+                                    name="LogonInvalidInputToReply1" tibex:linkType="SUCCESS"/>
+                            </bpws:links>
+                            <bpws:empty name="OnMessageStart"
+                                tibex:constructor="onMessageStart" tibex:xpdlId="bc5a1e36-e7d5-442c-a7ab-5497862042e1">
+                                <bpws:sources>
+                                    <bpws:source linkName="OnMessageStartToLogRecvdExtMessage"/>
+                                </bpws:sources>
+                            </bpws:empty>
+                            <bpws:empty name="OnMessageEnd"
+                                tibex:constructor="onMessageEnd" tibex:xpdlId="e7e6da01-74ae-4ed4-9afe-a97b3571b8ff"/>
+                            <bpws:extensionActivity>
+                                <tibex:extActivity
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns6=&quot;http://www.example.org/LogHeader&quot; xmlns:tns5=&quot;http://xmlns.example.com/ContractByPartyId/parameters&quot; xmlns:tib=&quot;http://www.tibco.com/bw/xslt/custom-functions&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;get&quot;/>&#xa;    &lt;xsl:template name=&quot;LogRecvdExtMessage-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns6:RequestHeader>&#xa;            &lt;tns6:RequestID>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns6:RequestID>&#xa;            &lt;tns6:SourceRequestID>&#xa;                &lt;xsl:value-of select=&quot;$get/parameters/tns5:contractbypartyidGetParameters/tns5:requestId&quot;/>&#xa;            &lt;/tns6:SourceRequestID>&#xa;            &lt;tns6:RequestType>&#xa;                &lt;xsl:value-of select=&quot;'R'&quot;/>&#xa;            &lt;/tns6:RequestType>&#xa;            &lt;tns6:RequestName>&#xa;                &lt;xsl:value-of select=&quot;'GetMDMContractByPartyId'&quot;/>&#xa;            &lt;/tns6:RequestName>&#xa;            &lt;tns6:RequestRcvdDatTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns6:RequestRcvdDatTime>&#xa;            &lt;tns6:RequestApplication>&#xa;                &lt;xsl:value-of select=&quot;$get/parameters/tns5:contractbypartyidGetParameters/tns5:appName&quot;/>&#xa;            &lt;/tns6:RequestApplication>&#xa;            &lt;tns6:RequestUser>&#xa;                &lt;xsl:value-of select=&quot;$get/parameters/tns5:contractbypartyidGetParameters/tns5:userName&quot;/>&#xa;            &lt;/tns6:RequestUser>&#xa;            &lt;tns6:LOB>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns6:LOB>&#xa;            &lt;tns6:RequestMessage>&#xa;                &lt;xsl:value-of select=&quot;tib:render-xml($get/parameters/tns5:contractbypartyidGetParameters)&quot;/>&#xa;            &lt;/tns6:RequestMessage>&#xa;            &lt;tns6:ResponseMessage>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns6:ResponseMessage>&#xa;            &lt;tns6:RequestStatus>&#xa;                &lt;xsl:value-of select=&quot;'R'&quot;/>&#xa;            &lt;/tns6:RequestStatus>&#xa;            &lt;tns6:ErrorCode>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns6:ErrorCode>&#xa;            &lt;tns6:LastUpdateDateTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns6:LastUpdateDateTime>&#xa;            &lt;tns6:LastUpdateUser>&#xa;                &lt;xsl:value-of select=&quot;$get/parameters/tns5:contractbypartyidGetParameters/tns5:userName&quot;/>&#xa;            &lt;/tns6:LastUpdateUser>&#xa;        &lt;/tns6:RequestHeader>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>"
+                                    expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"
+                                    inputVariable="LogRecvdExtMessage-input"
+                                    name="LogRecvdExtMessage"
+                                    outputVariable="LogRecvdExtMessage"
+                                    tibex:xpdlId="fc6329e8-999d-41b2-8c7a-f3cbffb9c1ac"
+                                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                    <bpws:targets>
+                                    <bpws:target linkName="OnMessageStartToLogRecvdExtMessage"/>
+                                    </bpws:targets>
+                                    <bpws:sources>
+                                    <bpws:source linkName="LogRecvdExtMessageToAssign"/>
+                                    </bpws:sources>
+                                    <tibex:inputBindings>
+                                    <tibex:inputBinding coercion=""
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns6=&quot;http://www.example.org/LogHeader&quot; xmlns:tns5=&quot;http://xmlns.example.com/ContractByPartyId/parameters&quot; xmlns:tib=&quot;http://www.tibco.com/bw/xslt/custom-functions&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;get.parameters&quot;/>&#xa;    &lt;xsl:template name=&quot;LogRecvdExtMessage-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns6:RequestHeader>&#xa;            &lt;tns6:RequestID>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns6:RequestID>&#xa;            &lt;tns6:SourceRequestID>&#xa;                &lt;xsl:value-of select=&quot;$get.parameters/tns5:requestId&quot;/>&#xa;            &lt;/tns6:SourceRequestID>&#xa;            &lt;tns6:RequestType>&#xa;                &lt;xsl:value-of select=&quot;'R'&quot;/>&#xa;            &lt;/tns6:RequestType>&#xa;            &lt;tns6:RequestName>&#xa;                &lt;xsl:value-of select=&quot;'GetMDMContractByPartyId'&quot;/>&#xa;            &lt;/tns6:RequestName>&#xa;            &lt;tns6:RequestRcvdDatTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns6:RequestRcvdDatTime>&#xa;            &lt;tns6:RequestApplication>&#xa;                &lt;xsl:value-of select=&quot;$get.parameters/tns5:appName&quot;/>&#xa;            &lt;/tns6:RequestApplication>&#xa;            &lt;tns6:RequestUser>&#xa;                &lt;xsl:value-of select=&quot;$get.parameters/tns5:userName&quot;/>&#xa;            &lt;/tns6:RequestUser>&#xa;            &lt;tns6:LOB>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns6:LOB>&#xa;            &lt;tns6:RequestMessage>&#xa;                &lt;xsl:value-of select=&quot;tib:render-xml($get.parameters)&quot;/>&#xa;            &lt;/tns6:RequestMessage>&#xa;            &lt;tns6:ResponseMessage>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns6:ResponseMessage>&#xa;            &lt;tns6:RequestStatus>&#xa;                &lt;xsl:value-of select=&quot;'R'&quot;/>&#xa;            &lt;/tns6:RequestStatus>&#xa;            &lt;tns6:ErrorCode>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns6:ErrorCode>&#xa;            &lt;tns6:LastUpdateDateTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns6:LastUpdateDateTime>&#xa;            &lt;tns6:LastUpdateUser>&#xa;                &lt;xsl:value-of select=&quot;$get.parameters/tns5:userName&quot;/>&#xa;            &lt;/tns6:LastUpdateUser>&#xa;        &lt;/tns6:RequestHeader>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <tibex:CallProcess
+                                    moduleRef="UDTSharedModule"
+                                    subProcessName="LoggingProcesses.LogRcvExtMsg" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                                </tibex:extActivity>
+                            </bpws:extensionActivity>
+                            <bpws:extensionActivity>
+                                <tibex:activityExtension
+                                    inputVariable="StepName"
+                                    name="Assign"
+                                    outputVariable="StepName"
+                                    tibex:xpdlId="8e1fe852-567e-4690-9562-9f880823d2a6" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                    <bpws:targets>
+                                    <bpws:target linkName="LogRecvdExtMessageToAssign"/>
+                                    </bpws:targets>
+                                    <bpws:sources>
+                                    <bpws:source linkName="AssignToLogDetails">
+                                    <tibex:DesignExpression>
+                                    <tibex:expression
+                                    expression="string-length($get/parameters/tns:contractbypartyidGetParameters/tns:id) > 0" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"/>
+                                    </tibex:DesignExpression>
+                                    <bpws:transitionCondition expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"><![CDATA[string-length($get.parameters/tns:id) > 0]]></bpws:transitionCondition>
+                                    </bpws:source>
+                                    <bpws:source linkName="AssignToMapper">
+                                    <tibex:DesignExpression>
+                                    <tibex:expression
+                                    expression="##otherwise##" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath2.0"/>
+                                    </tibex:DesignExpression>
+                                    <bpws:transitionCondition><![CDATA[##otherwise##]]></bpws:transitionCondition>
+                                    </bpws:source>
+                                    </bpws:sources>
+                                    <tibex:inputBindings>
+                                    <tibex:inputBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns5=&quot;http://www.example.com/namespaces/tns/1502283726739&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:template name=&quot;StepName&quot; match=&quot;/&quot;>&#xa;        &lt;tns5:StepDetails>&#xa;            &lt;tns5:StepName>&#xa;                &lt;xsl:value-of select=&quot;'Input Validation'&quot;/>&#xa;            &lt;/tns5:StepName>&#xa;        &lt;/tns5:StepDetails>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <tibex:config>
+                                    <bwext:BWActivity
+                                    activityTypeID="bw.generalactivities.bwassign"
+                                    xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                                    xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext"
+                                    xmlns:generalactivities="http://ns.tibco.com/bw/palette/generalactivities" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                                    <activityConfig>
+                                    <properties
+                                    name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/palette/generalactivities#//BWAssign"/>
+                                    <value
+                                    processVariable="StepName" xsi:type="generalactivities:BWAssign"/>
+                                    </properties>
+                                    </activityConfig>
+                                    </bwext:BWActivity>
+                                    </tibex:config>
+                                </tibex:activityExtension>
+                            </bpws:extensionActivity>
+                            <bpws:extensionActivity>
+                                <tibex:extActivity
+                                    inputVariable="LogDetails-input"
+                                    name="LogDetails"
+                                    outputVariable="LogDetails"
+                                    tibex:xpdlId="757d1be6-fbc7-4ee6-8a33-30480640dbf9"
+                                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                    <bpws:targets>
+                                    <bpws:target linkName="AssignToLogDetails"/>
+                                    </bpws:targets>
+                                    <bpws:sources>
+                                    <bpws:source linkName="LogDetailsToAssign1"/>
+                                    </bpws:sources>
+                                    <tibex:inputBindings>
+                                    <tibex:inputBinding coercion=""
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns6=&quot;http://www.example.org/LogHeader&quot; xmlns:tns5=&quot;http://www.example.com/namespaces/tns/1502283726739&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;LogRecvdExtMessage&quot;/>&#xa;    &lt;xsl:param name=&quot;StepName&quot;/>&#xa;    &lt;xsl:template name=&quot;LogDetails-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns6:RequestDetailsHeader>&#xa;            &lt;tns6:RequestDetailID>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns6:RequestDetailID>&#xa;            &lt;tns6:RequestID>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns6:RequestID&quot;/>&#xa;            &lt;/tns6:RequestID>&#xa;            &lt;tns6:TargetSystemName>&#xa;                &lt;xsl:value-of select=&quot;'MDM'&quot;/>&#xa;            &lt;/tns6:TargetSystemName>&#xa;            &lt;tns6:RequestDetailName>&#xa;                &lt;xsl:value-of select=&quot;$StepName/tns5:StepName&quot;/>&#xa;            &lt;/tns6:RequestDetailName>&#xa;            &lt;tns6:RequestDetailsLogLevel>&#xa;                &lt;xsl:value-of select=&quot;'Passed'&quot;/>&#xa;            &lt;/tns6:RequestDetailsLogLevel>&#xa;            &lt;tns6:Message>&#xa;                &lt;xsl:value-of select=&quot;'Success'&quot;/>&#xa;            &lt;/tns6:Message>&#xa;            &lt;tns6:Exception>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns6:Exception>&#xa;            &lt;tns6:StackTrace>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns6:StackTrace>&#xa;            &lt;tns6:MachineName>&#xa;                &lt;xsl:value-of select=&quot;bw:getHostName()&quot;/>&#xa;            &lt;/tns6:MachineName>&#xa;        &lt;/tns6:RequestDetailsHeader>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <tibex:CallProcess
+                                    moduleRef="UDTSharedModule"
+                                    subProcessName="LoggingProcesses.LogMsg" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                                </tibex:extActivity>
+                            </bpws:extensionActivity>
+                            <bpws:extensionActivity>
+                                <tibex:activityExtension
+                                    inputVariable="StepName"
+                                    name="Assign1"
+                                    outputVariable="StepName"
+                                    tibex:xpdlId="ab216102-a4f9-40a0-ac62-3478b51a5edb" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                    <bpws:targets>
+                                    <bpws:target linkName="LogDetailsToAssign1"/>
+                                    </bpws:targets>
+                                    <bpws:sources>
+                                    <bpws:source linkName="Assign1ToInvokeMDM"/>
+                                    </bpws:sources>
+                                    <tibex:inputBindings>
+                                    <tibex:inputBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns5=&quot;http://www.example.com/namespaces/tns/1502283726739&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:template name=&quot;StepName&quot; match=&quot;/&quot;>&#xa;        &lt;tns5:StepDetails>&#xa;            &lt;tns5:StepName>&#xa;                &lt;xsl:value-of select=&quot;'Invoke MDM'&quot;/>&#xa;            &lt;/tns5:StepName>&#xa;        &lt;/tns5:StepDetails>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <tibex:config>
+                                    <bwext:BWActivity
+                                    activityTypeID="bw.generalactivities.bwassign"
+                                    xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                                    xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext"
+                                    xmlns:generalactivities="http://ns.tibco.com/bw/palette/generalactivities" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                                    <activityConfig>
+                                    <properties
+                                    name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/palette/generalactivities#//BWAssign"/>
+                                    <value
+                                    processVariable="StepName" xsi:type="generalactivities:BWAssign"/>
+                                    </properties>
+                                    </activityConfig>
+                                    </bwext:BWActivity>
+                                    </tibex:config>
+                                </tibex:activityExtension>
+                            </bpws:extensionActivity>
+                            <bpws:extensionActivity>
+                                <tibex:extActivity
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns6=&quot;http://www.example.com/namespaces/tns/1502344123497&quot; xmlns:tns7=&quot;http://xmlns.example.com/ContractByPartyId/parameters&quot; xmlns:tns5=&quot;http://www.example.org/LogHeader&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;get&quot;/>&#xa;    &lt;xsl:param name=&quot;LogRecvdExtMessage&quot;/>&#xa;    &lt;xsl:template name=&quot;InvokeMDM-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns6:InputParameters>&#xa;            &lt;tns6:id>&#xa;                &lt;xsl:value-of select=&quot;$get/parameters/tns7:contractbypartyidGetParameters/tns7:id&quot;/>&#xa;            &lt;/tns6:id>&#xa;            &lt;xsl:if test=&quot;$get/parameters/tns7:contractbypartyidGetParameters/tns7:requestId&quot;>&#xa;                &lt;tns6:request_id>&#xa;                    &lt;xsl:value-of select=&quot;$get/parameters/tns7:contractbypartyidGetParameters/tns7:requestId&quot;/>&#xa;                &lt;/tns6:request_id>&#xa;            &lt;/xsl:if>&#xa;            &lt;xsl:if test=&quot;$get/parameters/tns7:contractbypartyidGetParameters/tns7:appName&quot;>&#xa;                &lt;tns6:app_name>&#xa;                    &lt;xsl:value-of select=&quot;$get/parameters/tns7:contractbypartyidGetParameters/tns7:appName&quot;/>&#xa;                &lt;/tns6:app_name>&#xa;            &lt;/xsl:if>&#xa;            &lt;xsl:if test=&quot;$get/parameters/tns7:contractbypartyidGetParameters/tns7:userName&quot;>&#xa;                &lt;tns6:user_name>&#xa;                    &lt;xsl:value-of select=&quot;$get/parameters/tns7:contractbypartyidGetParameters/tns7:userName&quot;/>&#xa;                &lt;/tns6:user_name>&#xa;            &lt;/xsl:if>&#xa;            &lt;tns6:logRequestId>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestID&quot;/>&#xa;            &lt;/tns6:logRequestId>&#xa;        &lt;/tns6:InputParameters>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>"
+                                    expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"
+                                    inputVariable="InvokeMDM-input"
+                                    name="InvokeMDM"
+                                    outputVariable="InvokeMDM"
+                                    tibex:xpdlId="26b6e689-25d2-4a6d-a580-02a674098b67"
+                                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                    <bpws:targets>
+                                    <bpws:target linkName="Assign1ToInvokeMDM"/>
+                                    </bpws:targets>
+                                    <bpws:sources>
+                                    <bpws:source linkName="__Link"/>
+                                    </bpws:sources>
+                                    <tibex:inputBindings>
+                                    <tibex:inputBinding coercion=""
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns6=&quot;http://www.example.com/namespaces/tns/1502344123497&quot; xmlns:tns7=&quot;http://xmlns.example.com/ContractByPartyId/parameters&quot; xmlns:tns5=&quot;http://www.example.org/LogHeader&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;get.parameters&quot;/>&#xa;    &lt;xsl:param name=&quot;LogRecvdExtMessage&quot;/>&#xa;    &lt;xsl:template name=&quot;InvokeMDM-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns6:InputParameters>&#xa;            &lt;tns6:id>&#xa;                &lt;xsl:value-of select=&quot;$get.parameters/tns7:id&quot;/>&#xa;            &lt;/tns6:id>&#xa;            &lt;xsl:if test=&quot;$get.parameters/tns7:requestId&quot;>&#xa;                &lt;tns6:request_id>&#xa;                    &lt;xsl:value-of select=&quot;$get.parameters/tns7:requestId&quot;/>&#xa;                &lt;/tns6:request_id>&#xa;            &lt;/xsl:if>&#xa;            &lt;xsl:if test=&quot;$get.parameters/tns7:appName&quot;>&#xa;                &lt;tns6:app_name>&#xa;                    &lt;xsl:value-of select=&quot;$get.parameters/tns7:appName&quot;/>&#xa;                &lt;/tns6:app_name>&#xa;            &lt;/xsl:if>&#xa;            &lt;xsl:if test=&quot;$get.parameters/tns7:userName&quot;>&#xa;                &lt;tns6:user_name>&#xa;                    &lt;xsl:value-of select=&quot;$get.parameters/tns7:userName&quot;/>&#xa;                &lt;/tns6:user_name>&#xa;            &lt;/xsl:if>&#xa;            &lt;tns6:logRequestId>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns5:RequestID&quot;/>&#xa;            &lt;/tns6:logRequestId>&#xa;        &lt;/tns6:InputParameters>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <tibex:CallProcess
+                                    subProcessName="UDTCommon.MDMSubProcesses.InvokeMDMContractAPI" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                                </tibex:extActivity>
+                            </bpws:extensionActivity>
+                            <bpws:extensionActivity>
+                                <tibex:extActivity
+                                    inputVariable="UpdaterequestandDetails-input"
+                                    name="UpdaterequestandDetails"
+                                    tibex:xpdlId="0ef217f5-703c-470d-92a9-bcc05096da52"
+                                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                    <bpws:targets>
+                                    <bpws:target linkName="__Link"/>
+                                    </bpws:targets>
+                                    <bpws:sources>
+                                    <bpws:source linkName="UpdaterequestandDetailsToReply"/>
+                                    </bpws:sources>
+                                    <tibex:inputBindings>
+                                    <tibex:inputBinding coercion=""
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns7=&quot;http://www.example.org/LogHeader&quot; xmlns:tns6=&quot;http://www.example.org/LogAndNotify&quot; xmlns:tns5=&quot;http://www.example.com/namespaces/tns/1502283726739&quot; xmlns:tib=&quot;http://www.tibco.com/bw/xslt/custom-functions&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;LogRecvdExtMessage&quot;/>&#xa;    &lt;xsl:param name=&quot;LogDetails&quot;/>&#xa;    &lt;xsl:param name=&quot;InvokeMDM&quot;/>&#xa;    &lt;xsl:param name=&quot;StepName&quot;/>&#xa;    &lt;xsl:template name=&quot;UpdaterequestandDetails-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns6:LogNotifyHeader>&#xa;            &lt;tns6:RequestID>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns7:RequestID&quot;/>&#xa;            &lt;/tns6:RequestID>&#xa;            &lt;tns6:SourceRequestID>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns7:SourceRequestID&quot;/>&#xa;            &lt;/tns6:SourceRequestID>&#xa;            &lt;tns6:RequestType>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns7:RequestType&quot;/>&#xa;            &lt;/tns6:RequestType>&#xa;            &lt;tns6:RequestName>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns7:RequestName&quot;/>&#xa;            &lt;/tns6:RequestName>&#xa;            &lt;tns6:RequestRcvdDatTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns6:RequestRcvdDatTime>&#xa;            &lt;tns6:RequestApplication>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns7:RequestApplication&quot;/>&#xa;            &lt;/tns6:RequestApplication>&#xa;            &lt;tns6:RequestUser>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns7:RequestUser&quot;/>&#xa;            &lt;/tns6:RequestUser>&#xa;            &lt;tns6:LOB>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns7:LOB&quot;/>&#xa;            &lt;/tns6:LOB>&#xa;            &lt;tns6:RequestMessage>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns7:RequestMessage&quot;/>&#xa;            &lt;/tns6:RequestMessage>&#xa;            &lt;tns6:ResponseMessage>&#xa;                &lt;xsl:value-of select=&quot;tib:render-xml($InvokeMDM)&quot;/>&#xa;            &lt;/tns6:ResponseMessage>&#xa;            &lt;tns6:RequestStatus>&#xa;                &lt;xsl:value-of select=&quot;'S'&quot;/>&#xa;            &lt;/tns6:RequestStatus>&#xa;            &lt;tns6:ErrorCode>&#xa;                &lt;xsl:value-of select=&quot;0&quot;/>&#xa;            &lt;/tns6:ErrorCode>&#xa;            &lt;tns6:LastUpdateDateTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns6:LastUpdateDateTime>&#xa;            &lt;tns6:LastUpdateUser>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns7:LastUpdateUser&quot;/>&#xa;            &lt;/tns6:LastUpdateUser>&#xa;            &lt;tns6:TargetSystemName>&#xa;                &lt;xsl:value-of select=&quot;$LogDetails/tns7:TargetSystemName&quot;/>&#xa;            &lt;/tns6:TargetSystemName>&#xa;            &lt;tns6:RequestDetailName>&#xa;                &lt;xsl:value-of select=&quot;$StepName/tns5:StepName&quot;/>&#xa;            &lt;/tns6:RequestDetailName>&#xa;            &lt;tns6:RequestDetailsLogLevel>&#xa;                &lt;xsl:value-of select=&quot;'Passed'&quot;/>&#xa;            &lt;/tns6:RequestDetailsLogLevel>&#xa;            &lt;tns6:Message>&#xa;                &lt;xsl:value-of select=&quot;'MDM has responded with contract data'&quot;/>&#xa;            &lt;/tns6:Message>&#xa;            &lt;tns6:Exception>&#xa;                &lt;xsl:value-of select=&quot;$LogDetails/tns7:Exception&quot;/>&#xa;            &lt;/tns6:Exception>&#xa;            &lt;tns6:StackTrace>&#xa;                &lt;xsl:value-of select=&quot;$LogDetails/tns7:StackTrace&quot;/>&#xa;            &lt;/tns6:StackTrace>&#xa;            &lt;tns6:MachineName>&#xa;                &lt;xsl:value-of select=&quot;bw:getHostName()&quot;/>&#xa;            &lt;/tns6:MachineName>&#xa;        &lt;/tns6:LogNotifyHeader>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <tibex:CallProcess
+                                    moduleRef="UDTSharedModule"
+                                    subProcessName="LoggingProcesses.LogandUpdateRequest" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                                </tibex:extActivity>
+                            </bpws:extensionActivity>
+                            <bpws:reply name="ReplyOnSucces"
+                                operation="get"
+                                partnerLink="contractbypartyid"
+                                portType="ns:contractbypartyid"
+                                tibex:xpdlId="a9d24f8a-146e-4559-a495-0d19e7cd1d95" variable="ReplyOnSucces-input">
+                                <tibex:inputBinding expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tns1="http://xmlns.example.com/20171109015135PLT" xmlns:tns="http://tns.tibco.com/bw/json/1504608933079" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:tns3="http://www.example.org/relatedPolicies" xmlns:tns2="http://xmlns.example.com/ContractByPartyId/headerParameters" version="2.0"&gt;
+    &lt;xsl:param name="InvokeMDM"/&gt;
+    &lt;xsl:param name="SuccessCode"/&gt;
+    &lt;xsl:param name="SuccessMessage"/&gt;
+    &lt;xsl:param name="AllowOrigin"/&gt;
+    &lt;xsl:template name="ReplyOnSucces-input" match="/"&gt;
+        &lt;tns1:getResponse&gt;
+            &lt;ContractByPartyIdResponse&gt;
+                &lt;tns:ResponseGetPartyByIdElement&gt;
+                    &lt;tns:status&gt;
+                        &lt;tns:statusCode&gt;
+                            &lt;xsl:value-of select="$SuccessCode"/&gt;
+                        &lt;/tns:statusCode&gt;
+                        &lt;tns:statusMessage&gt;
+                            &lt;xsl:value-of select="$SuccessMessage"/&gt;
+                        &lt;/tns:statusMessage&gt;
+                    &lt;/tns:status&gt;
+                    &lt;xsl:if test="$InvokeMDM/tns:enterprisePartyId"&gt;
+                        &lt;tns:enterprisePartyId&gt;
+                            &lt;xsl:copy-of select="$InvokeMDM/tns:enterprisePartyId/@xsi:nil"/&gt;
+                            &lt;xsl:value-of select="$InvokeMDM/tns:enterprisePartyId"/&gt;
+                        &lt;/tns:enterprisePartyId&gt;
+                    &lt;/xsl:if&gt;
+                    &lt;xsl:if test="$InvokeMDM/tns:partyType"&gt;
+                        &lt;tns:partyType&gt;
+                            &lt;xsl:copy-of select="$InvokeMDM/tns:partyType/@xsi:nil"/&gt;
+                            &lt;xsl:value-of select="$InvokeMDM/tns:partyType"/&gt;
+                        &lt;/tns:partyType&gt;
+                    &lt;/xsl:if&gt;
+                    &lt;xsl:if test="$InvokeMDM/tns:firstName"&gt;
+                        &lt;tns:firstName&gt;
+                            &lt;xsl:copy-of select="$InvokeMDM/tns:firstName/@xsi:nil"/&gt;
+                            &lt;xsl:value-of select="$InvokeMDM/tns:firstName"/&gt;
+                        &lt;/tns:firstName&gt;
+                    &lt;/xsl:if&gt;
+                    &lt;xsl:if test="$InvokeMDM/tns:lastName"&gt;
+                        &lt;tns:lastName&gt;
+                            &lt;xsl:copy-of select="$InvokeMDM/tns:lastName/@xsi:nil"/&gt;
+                            &lt;xsl:value-of select="$InvokeMDM/tns:lastName"/&gt;
+                        &lt;/tns:lastName&gt;
+                    &lt;/xsl:if&gt;
+                    &lt;xsl:if test="$InvokeMDM/tns:organizationName"&gt;
+                        &lt;tns:organizationName&gt;
+                            &lt;xsl:copy-of select="$InvokeMDM/tns:organizationName/@xsi:nil"/&gt;
+                            &lt;xsl:value-of select="$InvokeMDM/tns:organizationName"/&gt;
+                        &lt;/tns:organizationName&gt;
+                    &lt;/xsl:if&gt;
+                    &lt;xsl:if test="$InvokeMDM/tns:taxId"&gt;
+                        &lt;tns:taxId&gt;
+                            &lt;xsl:copy-of select="$InvokeMDM/tns:taxId/@xsi:nil"/&gt;
+                            &lt;xsl:value-of select="$InvokeMDM/tns:taxId"/&gt;
+                        &lt;/tns:taxId&gt;
+                    &lt;/xsl:if&gt;
+                    &lt;xsl:if test="$InvokeMDM/tns:dateOfBirth"&gt;
+                        &lt;tns:dateOfBirth&gt;
+                            &lt;xsl:copy-of select="$InvokeMDM/tns:dateOfBirth/@xsi:nil"/&gt;
+                            &lt;xsl:value-of select="$InvokeMDM/tns:dateOfBirth"/&gt;
+                        &lt;/tns:dateOfBirth&gt;
+                    &lt;/xsl:if&gt;
+                    &lt;xsl:for-each select="$InvokeMDM/tns:relatedPolicies"&gt;
+                        &lt;tns:relatedPolicies&gt;
+                            &lt;tns3:contractNumber&gt;
+                                &lt;xsl:copy-of select="tns3:contractNumber/@xsi:nil"/&gt;
+                                &lt;xsl:value-of select="tns3:contractNumber"/&gt;
+                            &lt;/tns3:contractNumber&gt;
+                            &lt;tns3:contractStatus&gt;
+                                &lt;xsl:copy-of select="tns3:contractStatus/@xsi:nil"/&gt;
+                                &lt;xsl:value-of select="tns3:contractStatus"/&gt;
+                            &lt;/tns3:contractStatus&gt;
+                            &lt;tns3:specialHandlingIndicator&gt;
+                                &lt;xsl:copy-of select="tns3:specialHandlingIndicator/@xsi:nil"/&gt;
+                                &lt;xsl:value-of select="tns3:specialHandlingIndicator"/&gt;
+                            &lt;/tns3:specialHandlingIndicator&gt;
+                            &lt;tns3:specialHandlingNotes&gt;
+                                &lt;xsl:copy-of select="tns3:specialHandlingNotes/@xsi:nil"/&gt;
+                                &lt;xsl:value-of select="tns3:specialHandlingNotes"/&gt;
+                            &lt;/tns3:specialHandlingNotes&gt;
+                            &lt;tns3:LineOfBusines&gt;
+                                &lt;xsl:copy-of select="tns3:LineOfBusines/@xsi:nil"/&gt;
+                                &lt;xsl:value-of select="tns3:LineOfBusines"/&gt;
+                            &lt;/tns3:LineOfBusines&gt;
+                            &lt;tns3:role&gt;
+                                &lt;xsl:copy-of select="tns3:role/@xsi:nil"/&gt;
+                                &lt;xsl:value-of select="tns3:role"/&gt;
+                            &lt;/tns3:role&gt;
+                            &lt;tns3:productName&gt;
+                                &lt;xsl:copy-of select="tns3:productName/@xsi:nil"/&gt;
+                                &lt;xsl:value-of select="tns3:productName"/&gt;
+                            &lt;/tns3:productName&gt;
+                            &lt;tns3:sourceSystem&gt;
+                                &lt;xsl:copy-of select="tns3:sourceSystem/@xsi:nil"/&gt;
+                                &lt;xsl:value-of select="tns3:sourceSystem"/&gt;
+                            &lt;/tns3:sourceSystem&gt;
+                            &lt;tns3:isOwner&gt;
+                                &lt;xsl:copy-of select="tns3:isOwner/@xsi:nil"/&gt;
+                                &lt;xsl:value-of select="tns3:isOwner"/&gt;
+                            &lt;/tns3:isOwner&gt;
+                            &lt;tns3:addresses xsi:nil="true"/&gt;
+                            &lt;xsl:copy-of select="tns3:phoneNumbers"/&gt;
+                            &lt;xsl:copy-of select="tns3:emailAddresses"/&gt;
+                        &lt;/tns:relatedPolicies&gt;
+                    &lt;/xsl:for-each&gt;
+                &lt;/tns:ResponseGetPartyByIdElement&gt;
+            &lt;/ContractByPartyIdResponse&gt;
+            &lt;httpResponseHeaders&gt;
+                &lt;tns2:contractbypartyidGetResponseHeader&gt;
+                    &lt;DynamicHeaders&gt;
+                        &lt;Header&gt;
+                            &lt;Name&gt;
+                                &lt;xsl:value-of select="&amp;quot;Cache-control&amp;quot;"/&gt;
+                            &lt;/Name&gt;
+                            &lt;Value&gt;
+                                &lt;xsl:value-of select="&amp;quot;no-store, no-cache, must-revalidate&amp;quot;"/&gt;
+                            &lt;/Value&gt;
+                        &lt;/Header&gt;
+                        &lt;Header&gt;
+                            &lt;Name&gt;
+                                &lt;xsl:value-of select="&amp;quot;Strict-Transport-Security&amp;quot;"/&gt;
+                            &lt;/Name&gt;
+                            &lt;Value&gt;
+                                &lt;xsl:value-of select="&amp;quot;max-age=31536000; includeSubDomains&amp;quot;"/&gt;
+                            &lt;/Value&gt;
+                        &lt;/Header&gt;
+                        &lt;Header&gt;
+                            &lt;Name&gt;
+                                &lt;xsl:value-of select="&amp;quot;X-XSS-Protection&amp;quot;"/&gt;
+                            &lt;/Name&gt;
+                            &lt;Value&gt;
+                                &lt;xsl:value-of select="&amp;quot;1; mode=block&amp;quot;"/&gt;
+                            &lt;/Value&gt;
+                        &lt;/Header&gt;
+                        &lt;Header&gt;
+                            &lt;Name&gt;
+                                &lt;xsl:value-of select="&amp;quot;Content-Security-Policy&amp;quot;"/&gt;
+                            &lt;/Name&gt;
+                            &lt;Value&gt;
+                                &lt;xsl:value-of select="&amp;quot;default-src 'self' frame-ancestors 'self'&amp;quot;"/&gt;
+                            &lt;/Value&gt;
+                        &lt;/Header&gt;
+                        &lt;Header&gt;
+                            &lt;Name&gt;
+                                &lt;xsl:value-of select="&amp;quot;X-Content-Type-Options&amp;quot;"/&gt;
+                            &lt;/Name&gt;
+                            &lt;Value&gt;
+                                &lt;xsl:value-of select="&amp;quot;nosniff&amp;quot;"/&gt;
+                            &lt;/Value&gt;
+                        &lt;/Header&gt;
+                        &lt;Header&gt;
+                            &lt;Name&gt;
+                                &lt;xsl:value-of select="&amp;quot;Pragma&amp;quot;"/&gt;
+                            &lt;/Name&gt;
+                            &lt;Value&gt;
+                                &lt;xsl:value-of select="&amp;quot;no-cache&amp;quot;"/&gt;
+                            &lt;/Value&gt;
+                        &lt;/Header&gt;
+                        &lt;Header&gt;
+                            &lt;Name&gt;
+                                &lt;xsl:value-of select="&amp;quot;X-Frame-Options&amp;quot;"/&gt;
+                            &lt;/Name&gt;
+                            &lt;Value&gt;
+                                &lt;xsl:value-of select="&amp;quot;DENY&amp;quot;"/&gt;
+                            &lt;/Value&gt;
+                        &lt;/Header&gt;
+                    &lt;/DynamicHeaders&gt;
+                    &lt;Access-Control-Allow-Origin&gt;
+                        &lt;xsl:value-of select="$AllowOrigin"/&gt;
+                    &lt;/Access-Control-Allow-Origin&gt;
+                &lt;/tns2:contractbypartyidGetResponseHeader&gt;
+            &lt;/httpResponseHeaders&gt;
+        &lt;/tns1:getResponse&gt;
+    &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</tibex:inputBinding>
+                                <tibex:inputBindings>
+                                    <tibex:partBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;http://xmlns.example.com/20171109015135PLT&quot; xmlns:tns=&quot;http://tns.tibco.com/bw/json/1504608933079&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:tns3=&quot;http://www.example.org/relatedPolicies&quot; xmlns:tns2=&quot;http://xmlns.example.com/ContractByPartyId/headerParameters&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;InvokeMDM&quot;/>&lt;xsl:param name=&quot;SuccessCode&quot;/>&lt;xsl:param name=&quot;SuccessMessage&quot;/>&lt;xsl:template name=&quot;ReplyOnSucces-input&quot; match=&quot;/&quot;>&lt;tns:ResponseGetPartyByIdElement>&lt;tns:status>&lt;tns:statusCode>&lt;xsl:value-of select=&quot;$SuccessCode&quot;/>&lt;/tns:statusCode>&lt;tns:statusMessage>&lt;xsl:value-of select=&quot;$SuccessMessage&quot;/>&lt;/tns:statusMessage>&lt;/tns:status>&lt;xsl:if test=&quot;$InvokeMDM/tns:enterprisePartyId&quot;>&lt;tns:enterprisePartyId>&lt;xsl:copy-of select=&quot;$InvokeMDM/tns:enterprisePartyId/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$InvokeMDM/tns:enterprisePartyId&quot;/>&lt;/tns:enterprisePartyId>&lt;/xsl:if>&lt;xsl:if test=&quot;$InvokeMDM/tns:partyType&quot;>&lt;tns:partyType>&lt;xsl:copy-of select=&quot;$InvokeMDM/tns:partyType/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$InvokeMDM/tns:partyType&quot;/>&lt;/tns:partyType>&lt;/xsl:if>&lt;xsl:if test=&quot;$InvokeMDM/tns:firstName&quot;>&lt;tns:firstName>&lt;xsl:copy-of select=&quot;$InvokeMDM/tns:firstName/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$InvokeMDM/tns:firstName&quot;/>&lt;/tns:firstName>&lt;/xsl:if>&lt;xsl:if test=&quot;$InvokeMDM/tns:lastName&quot;>&lt;tns:lastName>&lt;xsl:copy-of select=&quot;$InvokeMDM/tns:lastName/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$InvokeMDM/tns:lastName&quot;/>&lt;/tns:lastName>&lt;/xsl:if>&lt;xsl:if test=&quot;$InvokeMDM/tns:organizationName&quot;>&lt;tns:organizationName>&lt;xsl:copy-of select=&quot;$InvokeMDM/tns:organizationName/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$InvokeMDM/tns:organizationName&quot;/>&lt;/tns:organizationName>&lt;/xsl:if>&lt;xsl:if test=&quot;$InvokeMDM/tns:taxId&quot;>&lt;tns:taxId>&lt;xsl:copy-of select=&quot;$InvokeMDM/tns:taxId/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$InvokeMDM/tns:taxId&quot;/>&lt;/tns:taxId>&lt;/xsl:if>&lt;xsl:if test=&quot;$InvokeMDM/tns:dateOfBirth&quot;>&lt;tns:dateOfBirth>&lt;xsl:copy-of select=&quot;$InvokeMDM/tns:dateOfBirth/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$InvokeMDM/tns:dateOfBirth&quot;/>&lt;/tns:dateOfBirth>&lt;/xsl:if>&lt;xsl:for-each select=&quot;$InvokeMDM/tns:relatedPolicies&quot;>&lt;tns:relatedPolicies>&lt;tns3:contractNumber>&lt;xsl:copy-of select=&quot;tns3:contractNumber/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns3:contractNumber&quot;/>&lt;/tns3:contractNumber>&lt;tns3:contractStatus>&lt;xsl:copy-of select=&quot;tns3:contractStatus/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns3:contractStatus&quot;/>&lt;/tns3:contractStatus>&lt;tns3:specialHandlingIndicator>&lt;xsl:copy-of select=&quot;tns3:specialHandlingIndicator/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns3:specialHandlingIndicator&quot;/>&lt;/tns3:specialHandlingIndicator>&lt;tns3:specialHandlingNotes>&lt;xsl:copy-of select=&quot;tns3:specialHandlingNotes/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns3:specialHandlingNotes&quot;/>&lt;/tns3:specialHandlingNotes>&lt;tns3:LineOfBusines>&lt;xsl:copy-of select=&quot;tns3:LineOfBusines/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns3:LineOfBusines&quot;/>&lt;/tns3:LineOfBusines>&lt;tns3:role>&lt;xsl:copy-of select=&quot;tns3:role/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns3:role&quot;/>&lt;/tns3:role>&lt;tns3:productName>&lt;xsl:copy-of select=&quot;tns3:productName/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns3:productName&quot;/>&lt;/tns3:productName>&lt;tns3:sourceSystem>&lt;xsl:copy-of select=&quot;tns3:sourceSystem/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns3:sourceSystem&quot;/>&lt;/tns3:sourceSystem>&lt;tns3:isOwner>&lt;xsl:copy-of select=&quot;tns3:isOwner/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns3:isOwner&quot;/>&lt;/tns3:isOwner>&lt;tns3:addresses xsi:nil=&quot;true&quot;/>&lt;xsl:copy-of select=&quot;tns3:phoneNumbers&quot;/>&lt;xsl:copy-of select=&quot;tns3:emailAddresses&quot;/>&lt;/tns:relatedPolicies>&lt;/xsl:for-each>&lt;/tns:ResponseGetPartyByIdElement>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    <tibex:partBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;http://xmlns.example.com/20171109015135PLT&quot; xmlns:tns=&quot;http://tns.tibco.com/bw/json/1504608933079&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:tns3=&quot;http://www.example.org/relatedPolicies&quot; xmlns:tns2=&quot;http://xmlns.example.com/ContractByPartyId/headerParameters&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;AllowOrigin&quot;/>&lt;xsl:template name=&quot;ReplyOnSucces-input&quot; match=&quot;/&quot;>&lt;tns2:contractbypartyidGetResponseHeader>&lt;DynamicHeaders>&lt;Header>&lt;Name>&lt;xsl:value-of select=&quot;&amp;quot;Cache-control&amp;quot;&quot;/>&lt;/Name>&lt;Value>&lt;xsl:value-of select=&quot;&amp;quot;no-store, no-cache, must-revalidate&amp;quot;&quot;/>&lt;/Value>&lt;/Header>&lt;Header>&lt;Name>&lt;xsl:value-of select=&quot;&amp;quot;Strict-Transport-Security&amp;quot;&quot;/>&lt;/Name>&lt;Value>&lt;xsl:value-of select=&quot;&amp;quot;max-age=31536000; includeSubDomains&amp;quot;&quot;/>&lt;/Value>&lt;/Header>&lt;Header>&lt;Name>&lt;xsl:value-of select=&quot;&amp;quot;X-XSS-Protection&amp;quot;&quot;/>&lt;/Name>&lt;Value>&lt;xsl:value-of select=&quot;&amp;quot;1; mode=block&amp;quot;&quot;/>&lt;/Value>&lt;/Header>&lt;Header>&lt;Name>&lt;xsl:value-of select=&quot;&amp;quot;Content-Security-Policy&amp;quot;&quot;/>&lt;/Name>&lt;Value>&lt;xsl:value-of select=&quot;&amp;quot;default-src 'self' frame-ancestors 'self'&amp;quot;&quot;/>&lt;/Value>&lt;/Header>&lt;Header>&lt;Name>&lt;xsl:value-of select=&quot;&amp;quot;X-Content-Type-Options&amp;quot;&quot;/>&lt;/Name>&lt;Value>&lt;xsl:value-of select=&quot;&amp;quot;nosniff&amp;quot;&quot;/>&lt;/Value>&lt;/Header>&lt;Header>&lt;Name>&lt;xsl:value-of select=&quot;&amp;quot;Pragma&amp;quot;&quot;/>&lt;/Name>&lt;Value>&lt;xsl:value-of select=&quot;&amp;quot;no-cache&amp;quot;&quot;/>&lt;/Value>&lt;/Header>&lt;Header>&lt;Name>&lt;xsl:value-of select=&quot;&amp;quot;X-Frame-Options&amp;quot;&quot;/>&lt;/Name>&lt;Value>&lt;xsl:value-of select=&quot;&amp;quot;DENY&amp;quot;&quot;/>&lt;/Value>&lt;/Header>&lt;/DynamicHeaders>&lt;Access-Control-Allow-Origin>&lt;xsl:value-of select=&quot;$AllowOrigin&quot;/>&lt;/Access-Control-Allow-Origin>&lt;/tns2:contractbypartyidGetResponseHeader>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                </tibex:inputBindings>
+                                <bpws:targets>
+                                    <bpws:target linkName="UpdaterequestandDetailsToReply"/>
+                                </bpws:targets>
+                            </bpws:reply>
+                            <bpws:extensionActivity>
+                                <tibex:extActivity
+                                    inputVariable="LogonInvalidInput-input"
+                                    name="LogonInvalidInput"
+                                    tibex:xpdlId="cdd45f5c-5f70-4332-99fe-1f3a2bd041f5"
+                                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                    <bpws:targets>
+                                    <bpws:target linkName="MapperToLogonInvalidInput"/>
+                                    </bpws:targets>
+                                    <bpws:sources>
+                                    <bpws:source linkName="LogonInvalidInputToReply1"/>
+                                    </bpws:sources>
+                                    <tibex:inputBindings>
+                                    <tibex:inputBinding coercion=""
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns6=&quot;http://www.example.org/LogHeader&quot; xmlns:tns5=&quot;http://www.example.org/LogAndNotify&quot; xmlns:tns7=&quot;http://www.example.com/namespaces/tns/1502283726739&quot; xmlns:tns=&quot;http://tns.tibco.com/bw/json/1504608933079&quot; xmlns:tib=&quot;http://www.tibco.com/bw/xslt/custom-functions&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;LogRecvdExtMessage&quot;/>&#xa;    &lt;xsl:param name=&quot;StepName&quot;/>&#xa;    &lt;xsl:param name=&quot;Mapper&quot;/>&#xa;    &lt;xsl:template name=&quot;LogonInvalidInput-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns5:LogNotifyHeader>&#xa;            &lt;tns5:RequestID>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns6:RequestID&quot;/>&#xa;            &lt;/tns5:RequestID>&#xa;            &lt;tns5:SourceRequestID>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns6:SourceRequestID&quot;/>&#xa;            &lt;/tns5:SourceRequestID>&#xa;            &lt;tns5:RequestType>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns6:RequestType&quot;/>&#xa;            &lt;/tns5:RequestType>&#xa;            &lt;tns5:RequestName>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns6:RequestName&quot;/>&#xa;            &lt;/tns5:RequestName>&#xa;            &lt;tns5:RequestRcvdDatTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns5:RequestRcvdDatTime>&#xa;            &lt;tns5:RequestApplication>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns6:RequestApplication&quot;/>&#xa;            &lt;/tns5:RequestApplication>&#xa;            &lt;tns5:RequestUser>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns6:RequestUser&quot;/>&#xa;            &lt;/tns5:RequestUser>&#xa;            &lt;tns5:LOB>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns6:LOB&quot;/>&#xa;            &lt;/tns5:LOB>&#xa;            &lt;tns5:RequestMessage>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns6:RequestMessage&quot;/>&#xa;            &lt;/tns5:RequestMessage>&#xa;            &lt;tns5:ResponseMessage>&#xa;                &lt;xsl:value-of select=&quot;tib:render-xml($Mapper)&quot;/>&#xa;            &lt;/tns5:ResponseMessage>&#xa;            &lt;tns5:RequestStatus>&#xa;                &lt;xsl:value-of select=&quot;'E'&quot;/>&#xa;            &lt;/tns5:RequestStatus>&#xa;            &lt;tns5:ErrorCode>&#xa;                &lt;xsl:value-of select=&quot;$Mapper/tns:status/tns:statusCode&quot;/>&#xa;            &lt;/tns5:ErrorCode>&#xa;            &lt;tns5:LastUpdateDateTime>&#xa;                &lt;xsl:value-of select=&quot;current-dateTime()&quot;/>&#xa;            &lt;/tns5:LastUpdateDateTime>&#xa;            &lt;tns5:LastUpdateUser>&#xa;                &lt;xsl:value-of select=&quot;$LogRecvdExtMessage/tns6:LastUpdateUser&quot;/>&#xa;            &lt;/tns5:LastUpdateUser>&#xa;            &lt;tns5:TargetSystemName>&#xa;                &lt;xsl:value-of select=&quot;'MDM'&quot;/>&#xa;            &lt;/tns5:TargetSystemName>&#xa;            &lt;tns5:RequestDetailName>&#xa;                &lt;xsl:value-of select=&quot;$StepName/tns7:StepName&quot;/>&#xa;            &lt;/tns5:RequestDetailName>&#xa;            &lt;tns5:RequestDetailsLogLevel>&#xa;                &lt;xsl:value-of select=&quot;'Failed'&quot;/>&#xa;            &lt;/tns5:RequestDetailsLogLevel>&#xa;            &lt;tns5:Message>&#xa;                &lt;xsl:value-of select=&quot;'Request does not contains any Party ID'&quot;/>&#xa;            &lt;/tns5:Message>&#xa;            &lt;tns5:Exception>&#xa;                &lt;xsl:value-of select=&quot;''&quot;/>&#xa;            &lt;/tns5:Exception>&#xa;            &lt;tns5:StackTrace>&#xa;                &lt;xsl:value-of select=&quot;'Request does not contains any Party ID'&quot;/>&#xa;            &lt;/tns5:StackTrace>&#xa;            &lt;tns5:MachineName>&#xa;                &lt;xsl:value-of select=&quot;bw:getHostName()&quot;/>&#xa;            &lt;/tns5:MachineName>&#xa;        &lt;/tns5:LogNotifyHeader>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <tibex:CallProcess
+                                    moduleRef="UDTSharedModule"
+                                    subProcessName="LoggingProcesses.LogAndNotify" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                                </tibex:extActivity>
+                            </bpws:extensionActivity>
+                            <bpws:extensionActivity>
+                                <tibex:activityExtension
+                                    inputVariable="Mapper-input"
+                                    name="Mapper"
+                                    outputVariable="Mapper"
+                                    tibex:xpdlId="fffa0524-a175-483b-babe-baf021fa269f" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                    <bpws:targets>
+                                    <bpws:target linkName="AssignToMapper"/>
+                                    </bpws:targets>
+                                    <bpws:sources>
+                                    <bpws:source linkName="MapperToLogonInvalidInput"/>
+                                    </bpws:sources>
+                                    <tibex:inputBindings>
+                                    <tibex:inputBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;http://tns.tibco.com/bw/json/1504608933079&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;InvalidInputCode&quot;/>&lt;xsl:param name=&quot;InvalidInputMessage&quot;/>&lt;xsl:template name=&quot;Mapper-input&quot; match=&quot;/&quot;>&lt;tns:ResponseGetPartyByIdElement>&lt;tns:status>&lt;tns:statusCode>&lt;xsl:value-of select=&quot;$InvalidInputCode&quot;/>&lt;/tns:statusCode>&lt;tns:statusMessage>&lt;xsl:value-of select=&quot;$InvalidInputMessage&quot;/>&lt;/tns:statusMessage>&lt;/tns:status>&lt;/tns:ResponseGetPartyByIdElement>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    </tibex:inputBindings>
+                                    <tibex:config>
+                                    <bwext:BWActivity
+                                    activityTypeID="bw.generalactivities.mapper"
+                                    version="6.0.0.001"
+                                    xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                                    xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext"
+                                    xmlns:generalactivities="http://ns.tibco.com/bw/palette/generalactivities"
+                                    xmlns:json_1504608933079="http://tns.tibco.com/bw/json/1504608933079" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                                    <activityConfig>
+                                    <properties
+                                    name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/palette/generalactivities#//Mapper"/>
+                                    <value
+                                    inputQName="json_1504608933079:ResponseGetPartyByIdElement" xsi:type="generalactivities:Mapper"/>
+                                    </properties>
+                                    </activityConfig>
+                                    </bwext:BWActivity>
+                                    </tibex:config>
+                                </tibex:activityExtension>
+                            </bpws:extensionActivity>
+                            <bpws:reply name="ReplyOnValidationFailure"
+                                operation="get"
+                                partnerLink="contractbypartyid"
+                                portType="ns:contractbypartyid"
+                                tibex:xpdlId="c652c74e-eab4-4b38-95eb-6a0d3dd604aa" variable="ReplyOnValidationFailure-input">
+                                <tibex:inputBinding expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tns="http://tns.tibco.com/bw/json/1504608933079" xmlns:tns1="http://xmlns.example.com/20171109015135PLT" xmlns:tns2="http://xmlns.example.com/ContractByPartyId/headerParameters" version="2.0"&gt;&lt;xsl:param name="Mapper"/&gt;&lt;xsl:param name="AllowOrigin"/&gt;&lt;xsl:template name="ReplyOnValidationFailure-input" match="/"&gt;&lt;tns1:getResponse&gt;&lt;ContractByPartyIdResponse&gt;&lt;tns:ResponseGetPartyByIdElement&gt;&lt;xsl:copy-of select="$Mapper/tns:status"/&gt;&lt;/tns:ResponseGetPartyByIdElement&gt;&lt;/ContractByPartyIdResponse&gt;&lt;httpResponseHeaders&gt;&lt;tns2:contractbypartyidGetResponseHeader&gt;&lt;DynamicHeaders&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Cache-control&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;no-store, no-cache, must-revalidate&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Strict-Transport-Security&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;max-age=31536000; includeSubDomains&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;X-XSS-Protection&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;1; mode=block&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Content-Security-Policy&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;default-src 'self' frame-ancestors 'self'&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;X-Content-Type-Options&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;nosniff&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;Pragma&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;no-cache&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;Header&gt;&lt;Name&gt;&lt;xsl:value-of select="&amp;quot;X-Frame-Options&amp;quot;"/&gt;&lt;/Name&gt;&lt;Value&gt;&lt;xsl:value-of select="&amp;quot;DENY&amp;quot;"/&gt;&lt;/Value&gt;&lt;/Header&gt;&lt;/DynamicHeaders&gt;&lt;Access-Control-Allow-Origin&gt;&lt;xsl:value-of select="$AllowOrigin"/&gt;&lt;/Access-Control-Allow-Origin&gt;&lt;/tns2:contractbypartyidGetResponseHeader&gt;&lt;/httpResponseHeaders&gt;&lt;/tns1:getResponse&gt;&lt;/xsl:template&gt;&lt;/xsl:stylesheet&gt;</tibex:inputBinding>
+                                <tibex:inputBindings>
+                                    <tibex:partBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;http://tns.tibco.com/bw/json/1504608933079&quot; xmlns:tns1=&quot;http://xmlns.example.com/20171109015135PLT&quot; xmlns:tns2=&quot;http://xmlns.example.com/ContractByPartyId/headerParameters&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;Mapper&quot;/>&#xa;    &lt;xsl:template name=&quot;ReplyOnValidationFailure-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns:ResponseGetPartyByIdElement>&#xa;            &lt;xsl:copy-of select=&quot;$Mapper/tns:status&quot;/>&#xa;        &lt;/tns:ResponseGetPartyByIdElement>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                    <tibex:partBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;http://tns.tibco.com/bw/json/1504608933079&quot; xmlns:tns1=&quot;http://xmlns.example.com/20171109015135PLT&quot; xmlns:tns2=&quot;http://xmlns.example.com/ContractByPartyId/headerParameters&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;AllowOrigin&quot;/>&#xa;    &lt;xsl:template name=&quot;ReplyOnValidationFailure-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns2:contractbypartyidGetResponseHeader>&#xa;            &lt;DynamicHeaders>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Cache-control&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;no-store, no-cache, must-revalidate&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Strict-Transport-Security&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;max-age=31536000; includeSubDomains&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;X-XSS-Protection&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;1; mode=block&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Content-Security-Policy&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;default-src 'self' frame-ancestors 'self'&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;X-Content-Type-Options&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;nosniff&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;Pragma&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;no-cache&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;                &lt;Header>&#xa;                    &lt;Name>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;X-Frame-Options&amp;quot;&quot;/>&#xa;                    &lt;/Name>&#xa;                    &lt;Value>&#xa;                        &lt;xsl:value-of select=&quot;&amp;quot;DENY&amp;quot;&quot;/>&#xa;                    &lt;/Value>&#xa;                &lt;/Header>&#xa;            &lt;/DynamicHeaders>&#xa;            &lt;Access-Control-Allow-Origin>&#xa;                &lt;xsl:value-of select=&quot;$AllowOrigin&quot;/>&#xa;            &lt;/Access-Control-Allow-Origin>&#xa;        &lt;/tns2:contractbypartyidGetResponseHeader>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                </tibex:inputBindings>
+                                <bpws:targets>
+                                    <bpws:target linkName="LogonInvalidInputToReply1"/>
+                                </bpws:targets>
+                            </bpws:reply>
+                        </bpws:flow>
+                    </bpws:scope>
+                </bpws:onMessage>
+            </bpws:pick>
+        </bpws:flow>
+    </bpws:scope>
+</bpws:process>

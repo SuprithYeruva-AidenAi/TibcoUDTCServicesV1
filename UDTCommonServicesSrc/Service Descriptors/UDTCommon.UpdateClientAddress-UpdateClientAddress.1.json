@@ -1,0 +1,187 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "Summary about the new REST service.",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/address" : {
+      "post" : {
+        "summary" : "",
+        "description" : "Create a new item",
+        "operationId" : "createItem",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "body",
+          "in" : "body",
+          "description" : "",
+          "schema" : {
+            "$ref" : "#/definitions/UpdateAddrRequest"
+          },
+          "required" : true
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a UpdateAddrResponse to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/UpdateAddrResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "UpdateAddrResponse" : {
+      "type" : "object",
+      "required" : [ "status" ],
+      "properties" : {
+        "status" : {
+          "$ref" : "#/definitions/status"
+        },
+        "updateAddressStatus" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/updateAddressStatus",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "addresses" : {
+      "type" : "object",
+      "properties" : {
+        "addressLine1" : {
+          "type" : "string"
+        },
+        "addressLine2" : {
+          "type" : "string"
+        },
+        "addressLine3" : {
+          "type" : "string"
+        },
+        "addressType" : {
+          "type" : "string"
+        },
+        "city" : {
+          "type" : "string"
+        },
+        "country" : {
+          "type" : "string"
+        },
+        "postalCode" : {
+          "type" : "string"
+        },
+        "state" : {
+          "type" : "string"
+        },
+        "addressBlob" : {
+          "type" : "string"
+        },
+        "flipIndicator" : {
+          "type" : "string"
+        },
+        "clientLocationNumberDI" : {
+          "type" : "string"
+        },
+        "phoneNumber" : {
+          "type" : "string"
+        }
+      }
+    },
+    "UpdateAddrRequest" : {
+      "type" : "object",
+      "required" : [ "updateAddressDetails", "requestHeader" ],
+      "properties" : {
+        "requestHeader" : {
+          "$ref" : "#/definitions/requestHeader"
+        },
+        "updateAddressDetails" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/updateAddressDetails",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "updateAddressDetails" : {
+      "type" : "object",
+      "properties" : {
+        "policyNumber" : {
+          "type" : "string"
+        },
+        "taxId" : {
+          "type" : "string"
+        },
+        "ownerName" : {
+          "type" : "string"
+        },
+        "clientReferenceNumberDI" : {
+          "type" : "string"
+        },
+        "lineOfBusiness" : {
+          "type" : "string"
+        },
+        "sourceSystem" : {
+          "type" : "string"
+        },
+        "isWorkItemType" : {
+          "type" : "string"
+        },
+        "addresses" : {
+          "$ref" : "#/definitions/addresses"
+        }
+      }
+    },
+    "requestHeader" : {
+      "type" : "object",
+      "properties" : {
+        "appName" : {
+          "type" : "string"
+        },
+        "requestId" : {
+          "type" : "string"
+        },
+        "userName" : {
+          "type" : "string"
+        }
+      }
+    },
+    "updateAddressStatus" : {
+      "type" : "object",
+      "required" : [ "addressType", "policyNumber", "StatusCode", "StatusMessage" ],
+      "properties" : {
+        "policyNumber" : {
+          "type" : "string"
+        },
+        "addressType" : {
+          "type" : "string"
+        },
+        "StatusCode" : {
+          "type" : "string"
+        },
+        "StatusMessage" : {
+          "type" : "string"
+        }
+      }
+    },
+    "status" : {
+      "type" : "object",
+      "required" : [ "statusMessage", "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:Q1="http://www.example.org/TypeValue" xmlns:tns="http://www.example.org/agentSchema" elementFormDefault="qualified" targetNamespace="http://www.example.org/agentSchema">
+
+    <import namespace="http://www.example.org/TypeValue" schemaLocation="../Common/TypeValue.xsd"/>
+    <element name="agentElements" nillable="true" type="tns:agentElementsType"/>
+    		<complexType name="agentElementsType">
+    	<sequence>
+
+    		<element maxOccurs="1" minOccurs="0" name="agentType"
+    			nillable="true" type="string">
+    		</element>
+
+    		<element maxOccurs="1" minOccurs="0"
+    			name="enterprisePartyId" nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="firstName"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="lastName"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="organizationName"
+    			nillable="true" type="string">
+    		</element>
+
+
+    		<element maxOccurs="1" minOccurs="0" name="taxId"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="role"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0"
+    			name="isAgentTransferAuthorized" nillable="true"
+    			type="boolean">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="name"
+    			nillable="true" type="string">
+    		</element>
+
+
+
+    		<element maxOccurs="1" minOccurs="0" name="agentCode"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0"
+    			name="agentPercentageSplit" nillable="true"
+    			type="Q1:typeValuePair">
+    		</element>
+
+    		<element maxOccurs="1" minOccurs="0" name="vipIndicator"
+    			nillable="true" type="string">
+    		</element>
+    		<element maxOccurs="1" minOccurs="0" name="agencyCode"
+    			nillable="true" type="string" />
+    		<element name="teamCode" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="writingCodeActive" type="string"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="writingCodeTerminationDate" type="date"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    	</sequence>
+    		</complexType> 
+
+    		<complexType name="addressesType">
+    			<sequence>
+    				<element maxOccurs="1" minOccurs="0" name="AddressType" nillable="true" type="string">
+    				</element>
+    				<element maxOccurs="1" minOccurs="0" name="city" nillable="true" type="string">
+    				</element>
+    				<element maxOccurs="1" minOccurs="0" name="countryCode" nillable="true" type="string">
+    				</element>
+    				<element maxOccurs="1" minOccurs="0" name="isForeignAddress" nillable="true" type="string">
+    				</element>
+    				<element maxOccurs="1" minOccurs="0" name="isMilitaryAddress" nillable="true" type="string">
+    				</element>
+    				<element maxOccurs="1" minOccurs="0" name="state" nillable="true" type="string">
+    				</element>
+    				<element maxOccurs="1" minOccurs="0" name="streetAddress1" nillable="true" type="string">
+    				</element>
+    				<element maxOccurs="1" minOccurs="0" name="streetAddress2" nillable="true" type="string">
+    				</element>
+    				<element maxOccurs="1" minOccurs="0" name="streetAddress3" nillable="true" type="string">
+    				</element>
+    				<element maxOccurs="1" minOccurs="0" name="streetAddress4" nillable="true" type="string">
+    				</element>
+    				<element maxOccurs="1" minOccurs="0" name="streetAddress5" nillable="true" type="string">
+    				</element>
+    				<element name="zipCode" nillable="true" type="string"/>
+    			</sequence>
+    		</complexType>
+
+    		<complexType name="phoneNumbersType">
+    			<sequence>
+    				<element maxOccurs="1" minOccurs="0" name="phoneNumber" nillable="true" type="string"/>
+    				<element maxOccurs="1" minOccurs="0" name="phoneType" nillable="true" type="string"/>
+    			</sequence>
+    		</complexType>
+
+    		<complexType name="emailAddressesType">
+    			<sequence>
+    				<element maxOccurs="1" minOccurs="0" name="emailAddress" type="string">
+    				</element>
+    				<element maxOccurs="1" minOccurs="0" name="emailType" type="string"/>
+    			</sequence>
+    		</complexType>
+</schema>

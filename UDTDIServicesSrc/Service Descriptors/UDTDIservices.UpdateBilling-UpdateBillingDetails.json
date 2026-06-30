@@ -1,0 +1,138 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "UpdateBillingDetails",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/di/billing" : {
+      "post" : {
+        "summary" : "",
+        "description" : "Create a new item",
+        "operationId" : "createItem",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "body",
+          "in" : "body",
+          "description" : "",
+          "schema" : {
+            "$ref" : "#/definitions/RequestUpdateBillingMode"
+          },
+          "required" : true
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a ResponseUpdateBillingMode to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/ResponseUpdateBillingMode"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "ResponseUpdateBillingMode" : {
+      "type" : "object",
+      "required" : [ "status" ],
+      "properties" : {
+        "status" : {
+          "$ref" : "#/definitions/statusType"
+        },
+        "message" : {
+          "type" : "string"
+        },
+        "success" : {
+          "type" : "string"
+        },
+        "policyNumber" : {
+          "type" : "string"
+        }
+      }
+    },
+    "statusType" : {
+      "type" : "object",
+      "required" : [ "statusMessage", "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    },
+    "RequestUpdateBillingMode" : {
+      "type" : "object",
+      "required" : [ "requestHeader" ],
+      "properties" : {
+        "requestHeader" : {
+          "$ref" : "#/definitions/requestHeader"
+        },
+        "policyNumber" : {
+          "type" : "string"
+        },
+        "billingFrequency" : {
+          "type" : "string"
+        },
+        "billingMethod" : {
+          "type" : "string"
+        },
+        "institutionType" : {
+          "type" : "string"
+        },
+        "pacNumber" : {
+          "type" : "string"
+        },
+        "shouldSuppressRepayment" : {
+          "type" : "boolean"
+        },
+        "isNewArrangement" : {
+          "type" : "boolean"
+        },
+        "groupNumber" : {
+          "type" : "string"
+        },
+        "listBillNumber" : {
+          "type" : "string"
+        },
+        "effectiveDate" : {
+          "type" : "string",
+          "format" : "date-time"
+        },
+        "billAnniversary" : {
+          "type" : "string",
+          "format" : "date-time"
+        },
+        "paidToDate" : {
+          "type" : "string",
+          "format" : "date-time"
+        },
+        "billingToDate" : {
+          "type" : "string",
+          "format" : "date-time"
+        }
+      }
+    },
+    "requestHeader" : {
+      "type" : "object",
+      "required" : [ "appName", "requestNo", "userName" ],
+      "properties" : {
+        "appName" : {
+          "type" : "string"
+        },
+        "requestNo" : {
+          "type" : "string"
+        },
+        "userName" : {
+          "type" : "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/AddressInputSchema" xmlns:tns="http://www.example.org/AddressInputSchema" elementFormDefault="qualified">
+
+    <element name="AddressesRequest" type="tns:AddressesRequestType"></element>
+    
+    <complexType name="AddressesRequestType">
+    	<sequence>
+    		<element name="TaxID" type="string" maxOccurs="1"
+    			minOccurs="1">
+    		</element>
+    		<element name="RequestID" type="string" maxOccurs="1" minOccurs="1"></element>
+    	</sequence>
+    </complexType>
+</schema>

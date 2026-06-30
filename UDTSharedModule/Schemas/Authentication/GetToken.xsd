@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/GetToken" xmlns:tns="http://www.example.org/GetToken" elementFormDefault="qualified">
+
+    <element name="authenticationToken"
+    	type="tns:authenticationToken">
+    </element>
+    
+    <complexType name="authenticationToken">
+    	<sequence>
+    		<element name="accessToken" type="string"></element>
+    	</sequence>
+    </complexType>
+
+    <element name="authenticationVariable"
+    	type="tns:authenticationVariable">
+    </element>
+    
+    <complexType name="authenticationVariable">
+    	<sequence>
+    		<element name="accessToken" type="string"></element>
+    		<element name="issuedAt" type="string"></element>
+    		<element name="expiresIn" type="string"></element>
+    	</sequence>
+    </complexType>
+</schema>

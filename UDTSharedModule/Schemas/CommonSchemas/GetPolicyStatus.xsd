@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/GetPolicyStatus" xmlns:tns="http://www.example.org/GetPolicyStatus" elementFormDefault="qualified">
+
+    <element name="policyStatusInput" type="tns:policyStatusInput"></element>
+
+    <element name="PolicyStatusOutput" type="tns:policyStatusOutput"></element>
+    
+    <complexType name="policyStatusInput">
+    	<sequence>
+    		<element name="requestId" type="string" maxOccurs="1" minOccurs="0"></element>
+    		<element name="policyNumber" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="sourceSystem" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="policyStatusName" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="targetSystem" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+    
+    <complexType name="policyStatusOutput">
+    	<sequence>
+    		<element name="policyStatus" type="string" maxOccurs="1" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+
+    <element name="policyStatusesInput"
+    	type="tns:policyStatusesInput">
+    </element>
+    
+    <complexType name="policyStatusesInput">
+    	<sequence>
+    		<element name="policyStatusInput"
+    			type="tns:policyStatusInput" maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <element name="policyStatusesOutput"
+    	type="tns:policyStatusesOutput">
+    </element>
+    
+    <complexType name="policyStatusesOutput">
+    	<sequence>
+    		<element name="policyStatusOutput"
+    			type="tns:policyStatusOutput" maxOccurs="unbounded"
+    			minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+</schema>

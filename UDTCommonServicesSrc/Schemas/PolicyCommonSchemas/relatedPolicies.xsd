@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/relatedPolicies" xmlns:tns="http://www.example.org/relatedPolicies" elementFormDefault="qualified">
+
+
+
+    <element name="relatedPolicies" type="tns:relatedPoliciesType"></element>
+    
+    <complexType name="relatedPoliciesType">
+    	<sequence>
+    		<element name="contractNumber" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="contractStatus" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="specialHandlingIndicator" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="specialHandlingNotes" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="LineOfBusines" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="role" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="productName" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="sourceSystem" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="isOwner" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="addresses" type="tns:addressesType" maxOccurs="unbounded" minOccurs="0" nillable="true"></element>
+    		<element name="phoneNumbers" type="tns:phoneNumbersType" maxOccurs="unbounded" minOccurs="0" nillable="true"></element>
+    		<element name="emailAddresses"
+    			type="tns:emailAddressesType" maxOccurs="unbounded" minOccurs="0" nillable="true">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="addressesType">
+    	<sequence>
+    		<element name="addressLine1" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="addressLine2" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="addressLine3" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="addressLine4" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="addressLine5" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="AddressType" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="city" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="country" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="postalCode" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="state" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="AddressBlob" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="flipIndicator" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="clientLocationNumberDI" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="phoneNumbersType">
+    	<sequence>
+    		<element name="phoneNumber" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="phoneType" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="emailAddressesType">
+    	<sequence>
+    		<element name="emailAddress" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    		<element name="emailType" type="string" maxOccurs="1" minOccurs="1" nillable="true"></element>
+    	</sequence>
+    </complexType>
+</schema>

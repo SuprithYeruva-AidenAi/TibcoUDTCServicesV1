@@ -1,0 +1,17 @@
+{
+    "records": [],
+    "resources": [
+        {
+            "location": "Service Descriptors/UDTDIservices.UpdateBilling-UpdateBillingDetails.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTDIservices.CheckByPhone-CheckByPhone.json",
+            "type": "generated"
+        },
+        {
+            "location": "Service Descriptors/UDTDIservices.GetCaseDetails-GetCaseDetails.json",
+            "type": "generated"
+        }
+    ]
+}

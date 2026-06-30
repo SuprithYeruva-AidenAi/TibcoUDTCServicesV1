@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/RequestCheckByPhone" xmlns:tns="http://www.example.org/RequestCheckByPhone" elementFormDefault="qualified">
+
+
+    <element name="cbpInputData" type="tns:cbpInputDataType"></element>
+    
+    <complexType name="cbpInputDataType">
+    	<sequence>
+    		<element name="requestHeader"
+    			type="tns:requestHeaderType">
+    		</element>
+    		<element name="routingNumber" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="accountNumber" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyNumber1" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyNumberAmount1" type="decimal"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="groupNumber1" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="groupNumberAmount1" type="decimal"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyNumber2" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyNumberAmount2" type="decimal"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="groupNumber2" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="groupNumberAmount2" type="decimal"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyNumber3" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyNumberAmount3" type="decimal"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="groupNumber3" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="groupNumberAmount3" type="decimal"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyNumber4" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyNumberAmount4" type="decimal"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyNumber5" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="policyNumberAmount5" type="decimal"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		
+    	</sequence>
+    </complexType>
+    
+
+    <complexType name="requestHeaderType">
+    	<sequence>
+    		<element name="appName" type="string" maxOccurs="1" minOccurs="1"></element>
+    		<element name="requestNo" type="string" maxOccurs="1" minOccurs="1"></element>
+    		<element name="userName" type="string" maxOccurs="1" minOccurs="1"></element>
+    	</sequence>
+    </complexType>
+</schema>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmlns:sp="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/securityprovider" xmlns:subject="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/identity/subject" xmi:id="_Lz3X8OSdEeeY3t_l2GUoUg" name="UDTCommon.AnnuityIdentityProvider" type="subject:SubjectConfiguration">
+  <jndi:configuration xsi:type="sp:IdentitySecurityProvider" xmi:id="_Lz3X8eSdEeeY3t_l2GUoUg">
+    <configuration xsi:type="subject:SubjectConfiguration" xmi:id="_Lz3X8uSdEeeY3t_l2GUoUg">
+      <substitutionBindings xmi:id="_guiXEOTJEeeQHcVp1wjKUg" template="username" propName="/Annuity/BasicAuthUserName"/>
+      <substitutionBindings xmi:id="_hM8KUOTJEeeQHcVp1wjKUg" template="userpassword" propName="/Annuity/BasicAuthPassword"/>
+    </configuration>
+  </jndi:configuration>
+</jndi:namedResource>

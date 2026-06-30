@@ -1,0 +1,123 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "CreateWorkItem",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/workItem" : {
+      "post" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "post-createworkitem",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "body",
+          "in" : "body",
+          "description" : "",
+          "schema" : {
+            "$ref" : "#/definitions/WorkItemRequest"
+          },
+          "required" : true
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a WorkItemResponse to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/WorkItemResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "WorkItemRequest" : {
+      "type" : "object",
+      "properties" : {
+        "requestHeader" : {
+          "$ref" : "#/definitions/requestHeaderType"
+        },
+        "policyNumber" : {
+          "type" : "string"
+        },
+        "sourceSystem" : {
+          "type" : "string"
+        },
+        "workItemName" : {
+          "type" : "string"
+        },
+        "teamName" : {
+          "type" : "string"
+        },
+        "comments" : {
+          "type" : "string"
+        },
+        "uploadedFilesList" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/uploadedFilesList",
+            "uniqueItems" : false
+          }
+        },
+        "IsRush" : {
+          "type" : "boolean"
+        }
+      }
+    },
+    "WorkItemResponse" : {
+      "type" : "object",
+      "required" : [ "status" ],
+      "properties" : {
+        "status" : {
+          "$ref" : "#/definitions/statusType"
+        }
+      }
+    },
+    "statusType" : {
+      "type" : "object",
+      "required" : [ "statusMessage", "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    },
+    "uploadedFilesList" : {
+      "type" : "object",
+      "properties" : {
+        "fileName" : {
+          "type" : "string"
+        },
+        "type" : {
+          "type" : "string"
+        },
+        "content" : {
+          "type" : "string"
+        }
+      }
+    },
+    "requestHeaderType" : {
+      "type" : "object",
+      "properties" : {
+        "appName" : {
+          "type" : "string"
+        },
+        "requestId" : {
+          "type" : "string"
+        },
+        "userName" : {
+          "type" : "string"
+        }
+      }
+    }
+  }
+}

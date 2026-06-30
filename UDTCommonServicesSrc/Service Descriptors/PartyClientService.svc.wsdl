@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions name="PartyClientService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<wsdl:types>
+		<xs:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+			<xs:import namespace="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+			<xs:import namespace="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums"/>
+			<xs:element name="AddClientAddress">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="clientAddress" nillable="true" type="q1:PartyClient" xmlns:q1="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+						<xs:element minOccurs="0" name="sourceSystem" nillable="true" type="q2:Source" xmlns:q2="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="AddClientAddressResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="AddClientAddressResult" nillable="true" type="q3:ServiceMethodResponse" xmlns:q3="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="AddAllClientAddresses">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="clientAddress" nillable="true" type="q4:PartyClient" xmlns:q4="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+						<xs:element minOccurs="0" name="sourceSystem" nillable="true" type="q5:Source" xmlns:q5="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+						<xs:element minOccurs="0" name="policyNumber" nillable="true" type="xs:string"/>
+						<xs:element minOccurs="0" name="addressTypes" nillable="true" type="q6:ArrayOfAddressPreferenceEnum" xmlns:q6="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="AddAllClientAddressesResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="AddAllClientAddressesResult" nillable="true" type="q7:ServiceMethodResponse" xmlns:q7="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="UpdateClientAddress">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="clientAddress" nillable="true" type="q8:PartyClient" xmlns:q8="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+						<xs:element minOccurs="0" name="sourceSystem" nillable="true" type="q9:Source" xmlns:q9="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="UpdateClientAddressResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="UpdateClientAddressResult" nillable="true" type="q10:ServiceMethodResponse" xmlns:q10="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="AddClient">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="client" nillable="true" type="q11:PartyClient" xmlns:q11="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+						<xs:element minOccurs="0" name="sourceSystem" nillable="true" type="q12:Source" xmlns:q12="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="AddClientResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="AddClientResult" nillable="true" type="q13:ServiceMethodResponse" xmlns:q13="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="UpdateClient">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="client" nillable="true" type="q14:PartyClient" xmlns:q14="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+						<xs:element minOccurs="0" name="sourceSystem" nillable="true" type="q15:Source" xmlns:q15="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="UpdateClientResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="UpdateClientResult" nillable="true" type="q16:ServiceMethodResponse" xmlns:q16="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="AddClientNote">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="clientNote" nillable="true" type="q17:PartyClientNote" xmlns:q17="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+						<xs:element minOccurs="0" name="sourceSystem" nillable="true" type="q18:Source" xmlns:q18="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="AddClientNoteResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="AddClientNoteResult" nillable="true" type="q19:ServiceMethodResponse" xmlns:q19="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetClientAddresses">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="clientReferenceNumber" nillable="true" type="xs:string"/>
+						<xs:element minOccurs="0" name="sourceSystem" nillable="true" type="q20:Source" xmlns:q20="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetClientAddressesResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="GetClientAddressesResult" nillable="true" type="q21:ArrayOfAddress" xmlns:q21="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetClient">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="socialSecurityNumber" nillable="true" type="xs:string"/>
+						<xs:element minOccurs="0" name="sourceSystem" nillable="true" type="q22:Source" xmlns:q22="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetClientResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="GetClientResult" nillable="true" type="q23:PartyClient" xmlns:q23="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetClientNotes">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="clientReferenceNumber" nillable="true" type="xs:string"/>
+						<xs:element minOccurs="0" name="sourceSystem" nillable="true" type="q24:Source" xmlns:q24="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetClientNotesResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="GetClientNotesResult" nillable="true" type="q25:ArrayOfPartyClientNote" xmlns:q25="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="UpdatePartyClient">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="client" nillable="true" type="q26:PartyClient" xmlns:q26="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+						<xs:element minOccurs="0" name="source" nillable="true" type="q27:Source" xmlns:q27="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="UpdatePartyClientResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element minOccurs="0" name="UpdatePartyClientResult" nillable="true" type="q28:ServiceMethodResponse" xmlns:q28="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:schema>
+		<xs:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/">
+			<xs:element name="anyType" nillable="true" type="xs:anyType"/>
+			<xs:element name="anyURI" nillable="true" type="xs:anyURI"/>
+			<xs:element name="base64Binary" nillable="true" type="xs:base64Binary"/>
+			<xs:element name="boolean" nillable="true" type="xs:boolean"/>
+			<xs:element name="byte" nillable="true" type="xs:byte"/>
+			<xs:element name="dateTime" nillable="true" type="xs:dateTime"/>
+			<xs:element name="decimal" nillable="true" type="xs:decimal"/>
+			<xs:element name="double" nillable="true" type="xs:double"/>
+			<xs:element name="float" nillable="true" type="xs:float"/>
+			<xs:element name="int" nillable="true" type="xs:int"/>
+			<xs:element name="long" nillable="true" type="xs:long"/>
+			<xs:element name="QName" nillable="true" type="xs:QName"/>
+			<xs:element name="short" nillable="true" type="xs:short"/>
+			<xs:element name="string" nillable="true" type="xs:string"/>
+			<xs:element name="unsignedByte" nillable="true" type="xs:unsignedByte"/>
+			<xs:element name="unsignedInt" nillable="true" type="xs:unsignedInt"/>
+			<xs:element name="unsignedLong" nillable="true" type="xs:unsignedLong"/>
+			<xs:element name="unsignedShort" nillable="true" type="xs:unsignedShort"/>
+			<xs:element name="char" nillable="true" type="tns:char"/>
+			<xs:simpleType name="char">
+				<xs:restriction base="xs:int"/>
+			</xs:simpleType>
+			<xs:element name="duration" nillable="true" type="tns:duration"/>
+			<xs:simpleType name="duration">
+				<xs:restriction base="xs:duration">
+					<xs:pattern value="\-?P(\d*D)?(T(\d*H)?(\d*M)?(\d*(\.\d*)?S)?)?"/>
+					<xs:minInclusive value="-P10675199DT2H48M5.4775808S"/>
+					<xs:maxInclusive value="P10675199DT2H48M5.4775807S"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:element name="guid" nillable="true" type="tns:guid"/>
+			<xs:simpleType name="guid">
+				<xs:restriction base="xs:string">
+					<xs:pattern value="[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:attribute name="FactoryType" type="xs:QName"/>
+			<xs:attribute name="Id" type="xs:ID"/>
+			<xs:attribute name="Ref" type="xs:IDREF"/>
+		</xs:schema>
+		<xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts">
+			<xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/"/>
+			<xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+			<xs:import namespace="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums"/>
+			<xs:complexType name="PartyClient">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="AddressLine1" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="AddressLine2" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="AddressLine3" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Addressee" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="BirthPlace" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="CityOrTown" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="ClientReference" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="ClientStatus" type="ser:char"/>
+					<xs:element minOccurs="0" name="CurrentEmployer" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="CurrentOccupation" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="DOBConfirmed" type="xs:boolean"/>
+					<xs:element minOccurs="0" name="DateOfBirth" type="xs:dateTime"/>
+					<xs:element minOccurs="0" name="DeliveryType" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="DuplicateSSN" type="xs:boolean"/>
+					<xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Gender" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="GroupConvNumber" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="IdentityNumber" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="IsAddOrChange" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Language" type="ser:char"/>
+					<xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="LocationReferenceNumber" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="MessageLine" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="MiddleName" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Municipality" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Nationality" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Occupation" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="OldLocationReferenceNumber" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="PhoneNumber" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="ResidentState" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Salutation" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="ShortName" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Suffix" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="WithHoldTax" type="xs:boolean"/>
+					<xs:element minOccurs="0" name="ZipCode" nillable="true" type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:element name="PartyClient" nillable="true" type="tns:PartyClient"/>
+			<xs:complexType name="Source">
+				<xs:sequence>
+					<xs:element name="SessionId" nillable="true" type="xs:string"/>
+					<xs:element name="SourceSystem" type="xs:int"/>
+					<xs:element name="UserId" nillable="true" type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:element name="Source" nillable="true" type="tns:Source"/>
+			<xs:complexType name="ServiceMethodResponse">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+					<xs:element minOccurs="0" name="Values" nillable="true" type="q1:ArrayOfKeyValueOfstringstring" xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:element name="ServiceMethodResponse" nillable="true" type="tns:ServiceMethodResponse"/>
+			<xs:complexType name="ServiceFault">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="Code" type="q2:ServiceFaultCodeEnum" xmlns:q2="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums"/>
+					<xs:element minOccurs="0" name="Details" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:element name="ServiceFault" nillable="true" type="tns:ServiceFault"/>
+			<xs:complexType name="PartyClientNote">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="ClientReferenceNumber" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Destination" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="FirstActionDate" nillable="true" type="xs:dateTime"/>
+					<xs:element minOccurs="0" name="Frequency" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="MessageLine" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="NoteLines" nillable="true" type="q3:ArrayOfstring" xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+					<xs:element minOccurs="0" name="NoteType" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Source" nillable="true" type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:element name="PartyClientNote" nillable="true" type="tns:PartyClientNote"/>
+			<xs:complexType name="ArrayOfAddress">
+				<xs:sequence>
+					<xs:element minOccurs="0" maxOccurs="unbounded" name="Address" nillable="true" type="tns:Address"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:element name="ArrayOfAddress" nillable="true" type="tns:ArrayOfAddress"/>
+			<xs:complexType name="Address">
+				<xs:sequence>
+					<xs:element minOccurs="0" name="AddressLine1" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="AddressLine2" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="AddressLine3" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="AddressType" type="q4:AddressTypeEnum" xmlns:q4="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums"/>
+					<xs:element minOccurs="0" name="Addressee" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="CityOrTown" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="ClientReferenceNumber" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="IsAddOrChange" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="LocationReferenceNumber" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="MessageLine" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="Municipality" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="OldLocationReferenceNumber" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="PhoneNumber" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="State" nillable="true" type="xs:string"/>
+					<xs:element minOccurs="0" name="ZipCode" nillable="true" type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:element name="Address" nillable="true" type="tns:Address"/>
+			<xs:complexType name="ArrayOfPartyClientNote">
+				<xs:sequence>
+					<xs:element minOccurs="0" maxOccurs="unbounded" name="PartyClientNote" nillable="true" type="tns:PartyClientNote"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:element name="ArrayOfPartyClientNote" nillable="true" type="tns:ArrayOfPartyClientNote"/>
+		</xs:schema>
+		<xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+			<xs:complexType name="ArrayOfKeyValueOfstringstring">
+				<xs:annotation>
+					<xs:appinfo>
+						<IsDictionary xmlns="http://schemas.microsoft.com/2003/10/Serialization/">true</IsDictionary>
+					</xs:appinfo>
+				</xs:annotation>
+				<xs:sequence>
+					<xs:element minOccurs="0" maxOccurs="unbounded" name="KeyValueOfstringstring">
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="Key" nillable="true" type="xs:string"/>
+								<xs:element name="Value" nillable="true" type="xs:string"/>
+							</xs:sequence>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:element name="ArrayOfKeyValueOfstringstring" nillable="true" type="tns:ArrayOfKeyValueOfstringstring"/>
+			<xs:complexType name="ArrayOfstring">
+				<xs:sequence>
+					<xs:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:element name="ArrayOfstring" nillable="true" type="tns:ArrayOfstring"/>
+		</xs:schema>
+		<xs:schema elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums">
+			<xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/"/>
+			<xs:simpleType name="ServiceFaultCodeEnum">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Error"/>
+					<xs:enumeration value="Exception"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:element name="ServiceFaultCodeEnum" nillable="true" type="tns:ServiceFaultCodeEnum"/>
+			<xs:complexType name="ArrayOfAddressPreferenceEnum">
+				<xs:sequence>
+					<xs:element minOccurs="0" maxOccurs="unbounded" name="AddressPreferenceEnum" type="tns:AddressPreferenceEnum"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:element name="ArrayOfAddressPreferenceEnum" nillable="true" type="tns:ArrayOfAddressPreferenceEnum"/>
+			<xs:simpleType name="AddressPreferenceEnum">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="BILLING">
+						<xs:annotation>
+							<xs:appinfo>
+								<EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+							</xs:appinfo>
+						</xs:annotation>
+					</xs:enumeration>
+					<xs:enumeration value="MAILING">
+						<xs:annotation>
+							<xs:appinfo>
+								<EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+							</xs:appinfo>
+						</xs:annotation>
+					</xs:enumeration>
+					<xs:enumeration value="RESIDENTIAL">
+						<xs:annotation>
+							<xs:appinfo>
+								<EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+							</xs:appinfo>
+						</xs:annotation>
+					</xs:enumeration>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:element name="AddressPreferenceEnum" nillable="true" type="tns:AddressPreferenceEnum"/>
+			<xs:simpleType name="AddressTypeEnum">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="HB"/>
+					<xs:enumeration value="HR"/>
+					<xs:enumeration value="IB"/>
+					<xs:enumeration value="IR"/>
+					<xs:enumeration value="LB"/>
+					<xs:enumeration value="LR"/>
+					<xs:enumeration value="OB"/>
+					<xs:enumeration value="OR"/>
+					<xs:enumeration value="PD"/>
+					<xs:enumeration value="RB"/>
+					<xs:enumeration value="RR"/>
+					<xs:enumeration value="SB"/>
+					<xs:enumeration value="SR"/>
+					<xs:enumeration value="TE"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:element name="AddressTypeEnum" nillable="true" type="tns:AddressTypeEnum"/>
+		</xs:schema>
+	</wsdl:types>
+	<wsdl:message name="IPartyClient_AddClientAddress_InputMessage">
+		<wsdl:part name="parameters" element="tns:AddClientAddress"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_AddClientAddress_OutputMessage">
+		<wsdl:part name="parameters" element="tns:AddClientAddressResponse"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_AddClientAddress_ServiceFaultFault_FaultMessage">
+		<wsdl:part name="detail" element="q1:ServiceFault" xmlns:q1="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_AddAllClientAddresses_InputMessage">
+		<wsdl:part name="parameters" element="tns:AddAllClientAddresses"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_AddAllClientAddresses_OutputMessage">
+		<wsdl:part name="parameters" element="tns:AddAllClientAddressesResponse"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_AddAllClientAddresses_ServiceFaultFault_FaultMessage">
+		<wsdl:part name="detail" element="q2:ServiceFault" xmlns:q2="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_UpdateClientAddress_InputMessage">
+		<wsdl:part name="parameters" element="tns:UpdateClientAddress"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_UpdateClientAddress_OutputMessage">
+		<wsdl:part name="parameters" element="tns:UpdateClientAddressResponse"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_UpdateClientAddress_ServiceFaultFault_FaultMessage">
+		<wsdl:part name="detail" element="q3:ServiceFault" xmlns:q3="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_AddClient_InputMessage">
+		<wsdl:part name="parameters" element="tns:AddClient"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_AddClient_OutputMessage">
+		<wsdl:part name="parameters" element="tns:AddClientResponse"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_AddClient_ServiceFaultFault_FaultMessage">
+		<wsdl:part name="detail" element="q4:ServiceFault" xmlns:q4="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_UpdateClient_InputMessage">
+		<wsdl:part name="parameters" element="tns:UpdateClient"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_UpdateClient_OutputMessage">
+		<wsdl:part name="parameters" element="tns:UpdateClientResponse"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_UpdateClient_ServiceFaultFault_FaultMessage">
+		<wsdl:part name="detail" element="q5:ServiceFault" xmlns:q5="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_AddClientNote_InputMessage">
+		<wsdl:part name="parameters" element="tns:AddClientNote"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_AddClientNote_OutputMessage">
+		<wsdl:part name="parameters" element="tns:AddClientNoteResponse"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_AddClientNote_ServiceFaultFault_FaultMessage">
+		<wsdl:part name="detail" element="q6:ServiceFault" xmlns:q6="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_GetClientAddresses_InputMessage">
+		<wsdl:part name="parameters" element="tns:GetClientAddresses"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_GetClientAddresses_OutputMessage">
+		<wsdl:part name="parameters" element="tns:GetClientAddressesResponse"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_GetClientAddresses_ServiceFaultFault_FaultMessage">
+		<wsdl:part name="detail" element="q7:ServiceFault" xmlns:q7="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_GetClient_InputMessage">
+		<wsdl:part name="parameters" element="tns:GetClient"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_GetClient_OutputMessage">
+		<wsdl:part name="parameters" element="tns:GetClientResponse"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_GetClient_ServiceFaultFault_FaultMessage">
+		<wsdl:part name="detail" element="q8:ServiceFault" xmlns:q8="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_GetClientNotes_InputMessage">
+		<wsdl:part name="parameters" element="tns:GetClientNotes"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_GetClientNotes_OutputMessage">
+		<wsdl:part name="parameters" element="tns:GetClientNotesResponse"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_GetClientNotes_ServiceFaultFault_FaultMessage">
+		<wsdl:part name="detail" element="q9:ServiceFault" xmlns:q9="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_UpdatePartyClient_InputMessage">
+		<wsdl:part name="parameters" element="tns:UpdatePartyClient"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_UpdatePartyClient_OutputMessage">
+		<wsdl:part name="parameters" element="tns:UpdatePartyClientResponse"/>
+	</wsdl:message>
+	<wsdl:message name="IPartyClient_UpdatePartyClient_ServiceFaultFault_FaultMessage">
+		<wsdl:part name="detail" element="q10:ServiceFault" xmlns:q10="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+	</wsdl:message>
+	<wsdl:portType name="IPartyClient">
+		<wsdl:operation name="AddClientAddress">
+			<wsdl:input wsaw:Action="http://tempuri.org/IPartyClient/AddClientAddress" message="tns:IPartyClient_AddClientAddress_InputMessage"/>
+			<wsdl:output wsaw:Action="http://tempuri.org/IPartyClient/AddClientAddressResponse" message="tns:IPartyClient_AddClientAddress_OutputMessage"/>
+			<wsdl:fault wsaw:Action="http://tempuri.org/IPartyClient/AddClientAddressServiceFaultFault" name="ServiceFaultFault" message="tns:IPartyClient_AddClientAddress_ServiceFaultFault_FaultMessage"/>
+		</wsdl:operation>
+		<wsdl:operation name="AddAllClientAddresses">
+			<wsdl:input wsaw:Action="http://tempuri.org/IPartyClient/AddAllClientAddresses" message="tns:IPartyClient_AddAllClientAddresses_InputMessage"/>
+			<wsdl:output wsaw:Action="http://tempuri.org/IPartyClient/AddAllClientAddressesResponse" message="tns:IPartyClient_AddAllClientAddresses_OutputMessage"/>
+			<wsdl:fault wsaw:Action="http://tempuri.org/IPartyClient/AddAllClientAddressesServiceFaultFault" name="ServiceFaultFault" message="tns:IPartyClient_AddAllClientAddresses_ServiceFaultFault_FaultMessage"/>
+		</wsdl:operation>
+		<wsdl:operation name="UpdateClientAddress">
+			<wsdl:input wsaw:Action="http://tempuri.org/IPartyClient/UpdateClientAddress" message="tns:IPartyClient_UpdateClientAddress_InputMessage"/>
+			<wsdl:output wsaw:Action="http://tempuri.org/IPartyClient/UpdateClientAddressResponse" message="tns:IPartyClient_UpdateClientAddress_OutputMessage"/>
+			<wsdl:fault wsaw:Action="http://tempuri.org/IPartyClient/UpdateClientAddressServiceFaultFault" name="ServiceFaultFault" message="tns:IPartyClient_UpdateClientAddress_ServiceFaultFault_FaultMessage"/>
+		</wsdl:operation>
+		<wsdl:operation name="AddClient">
+			<wsdl:input wsaw:Action="http://tempuri.org/IPartyClient/AddClient" message="tns:IPartyClient_AddClient_InputMessage"/>
+			<wsdl:output wsaw:Action="http://tempuri.org/IPartyClient/AddClientResponse" message="tns:IPartyClient_AddClient_OutputMessage"/>
+			<wsdl:fault wsaw:Action="http://tempuri.org/IPartyClient/AddClientServiceFaultFault" name="ServiceFaultFault" message="tns:IPartyClient_AddClient_ServiceFaultFault_FaultMessage"/>
+		</wsdl:operation>
+		<wsdl:operation name="UpdateClient">
+			<wsdl:input wsaw:Action="http://tempuri.org/IPartyClient/UpdateClient" message="tns:IPartyClient_UpdateClient_InputMessage"/>
+			<wsdl:output wsaw:Action="http://tempuri.org/IPartyClient/UpdateClientResponse" message="tns:IPartyClient_UpdateClient_OutputMessage"/>
+			<wsdl:fault wsaw:Action="http://tempuri.org/IPartyClient/UpdateClientServiceFaultFault" name="ServiceFaultFault" message="tns:IPartyClient_UpdateClient_ServiceFaultFault_FaultMessage"/>
+		</wsdl:operation>
+		<wsdl:operation name="AddClientNote">
+			<wsdl:input wsaw:Action="http://tempuri.org/IPartyClient/AddClientNote" message="tns:IPartyClient_AddClientNote_InputMessage"/>
+			<wsdl:output wsaw:Action="http://tempuri.org/IPartyClient/AddClientNoteResponse" message="tns:IPartyClient_AddClientNote_OutputMessage"/>
+			<wsdl:fault wsaw:Action="http://tempuri.org/IPartyClient/AddClientNoteServiceFaultFault" name="ServiceFaultFault" message="tns:IPartyClient_AddClientNote_ServiceFaultFault_FaultMessage"/>
+		</wsdl:operation>
+		<wsdl:operation name="GetClientAddresses">
+			<wsdl:input wsaw:Action="http://tempuri.org/IPartyClient/GetClientAddresses" message="tns:IPartyClient_GetClientAddresses_InputMessage"/>
+			<wsdl:output wsaw:Action="http://tempuri.org/IPartyClient/GetClientAddressesResponse" message="tns:IPartyClient_GetClientAddresses_OutputMessage"/>
+			<wsdl:fault wsaw:Action="http://tempuri.org/IPartyClient/GetClientAddressesServiceFaultFault" name="ServiceFaultFault" message="tns:IPartyClient_GetClientAddresses_ServiceFaultFault_FaultMessage"/>
+		</wsdl:operation>
+		<wsdl:operation name="GetClient">
+			<wsdl:input wsaw:Action="http://tempuri.org/IPartyClient/GetClient" message="tns:IPartyClient_GetClient_InputMessage"/>
+			<wsdl:output wsaw:Action="http://tempuri.org/IPartyClient/GetClientResponse" message="tns:IPartyClient_GetClient_OutputMessage"/>
+			<wsdl:fault wsaw:Action="http://tempuri.org/IPartyClient/GetClientServiceFaultFault" name="ServiceFaultFault" message="tns:IPartyClient_GetClient_ServiceFaultFault_FaultMessage"/>
+		</wsdl:operation>
+		<wsdl:operation name="GetClientNotes">
+			<wsdl:input wsaw:Action="http://tempuri.org/IPartyClient/GetClientNotes" message="tns:IPartyClient_GetClientNotes_InputMessage"/>
+			<wsdl:output wsaw:Action="http://tempuri.org/IPartyClient/GetClientNotesResponse" message="tns:IPartyClient_GetClientNotes_OutputMessage"/>
+			<wsdl:fault wsaw:Action="http://tempuri.org/IPartyClient/GetClientNotesServiceFaultFault" name="ServiceFaultFault" message="tns:IPartyClient_GetClientNotes_ServiceFaultFault_FaultMessage"/>
+		</wsdl:operation>
+		<wsdl:operation name="UpdatePartyClient">
+			<wsdl:input wsaw:Action="http://tempuri.org/IPartyClient/UpdatePartyClient" message="tns:IPartyClient_UpdatePartyClient_InputMessage"/>
+			<wsdl:output wsaw:Action="http://tempuri.org/IPartyClient/UpdatePartyClientResponse" message="tns:IPartyClient_UpdatePartyClient_OutputMessage"/>
+			<wsdl:fault wsaw:Action="http://tempuri.org/IPartyClient/UpdatePartyClientServiceFaultFault" name="ServiceFaultFault" message="tns:IPartyClient_UpdatePartyClient_ServiceFaultFault_FaultMessage"/>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="PartyClientHttp" type="tns:IPartyClient">
+		<soap12:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="AddClientAddress">
+			<soap12:operation soapAction="http://tempuri.org/IPartyClient/AddClientAddress" style="document"/>
+			<wsdl:input>
+				<soap12:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap12:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="ServiceFaultFault">
+				<soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="AddAllClientAddresses">
+			<soap12:operation soapAction="http://tempuri.org/IPartyClient/AddAllClientAddresses" style="document"/>
+			<wsdl:input>
+				<soap12:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap12:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="ServiceFaultFault">
+				<soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="UpdateClientAddress">
+			<soap12:operation soapAction="http://tempuri.org/IPartyClient/UpdateClientAddress" style="document"/>
+			<wsdl:input>
+				<soap12:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap12:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="ServiceFaultFault">
+				<soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="AddClient">
+			<soap12:operation soapAction="http://tempuri.org/IPartyClient/AddClient" style="document"/>
+			<wsdl:input>
+				<soap12:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap12:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="ServiceFaultFault">
+				<soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="UpdateClient">
+			<soap12:operation soapAction="http://tempuri.org/IPartyClient/UpdateClient" style="document"/>
+			<wsdl:input>
+				<soap12:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap12:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="ServiceFaultFault">
+				<soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="AddClientNote">
+			<soap12:operation soapAction="http://tempuri.org/IPartyClient/AddClientNote" style="document"/>
+			<wsdl:input>
+				<soap12:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap12:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="ServiceFaultFault">
+				<soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="GetClientAddresses">
+			<soap12:operation soapAction="http://tempuri.org/IPartyClient/GetClientAddresses" style="document"/>
+			<wsdl:input>
+				<soap12:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap12:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="ServiceFaultFault">
+				<soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="GetClient">
+			<soap12:operation soapAction="http://tempuri.org/IPartyClient/GetClient" style="document"/>
+			<wsdl:input>
+				<soap12:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap12:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="ServiceFaultFault">
+				<soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="GetClientNotes">
+			<soap12:operation soapAction="http://tempuri.org/IPartyClient/GetClientNotes" style="document"/>
+			<wsdl:input>
+				<soap12:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap12:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="ServiceFaultFault">
+				<soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="UpdatePartyClient">
+			<soap12:operation soapAction="http://tempuri.org/IPartyClient/UpdatePartyClient" style="document"/>
+			<wsdl:input>
+				<soap12:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap12:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="ServiceFaultFault">
+				<soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="PartyClientService">
+		<wsdl:port name="PartyClientHttp" binding="tns:PartyClientHttp">
+			<soap12:address location="http://dtnetapp-vip.bro.glic.com:81/PartyClientService.svc"/>
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

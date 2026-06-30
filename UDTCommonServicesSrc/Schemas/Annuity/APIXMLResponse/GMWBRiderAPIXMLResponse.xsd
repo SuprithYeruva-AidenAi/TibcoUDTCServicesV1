@@ -1,0 +1,52 @@
+<schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns="http://www.w3.org/2001/XMLSchema">
+  <element name="JSON">
+    <complexType>
+      <sequence>
+ <element maxOccurs="1" minOccurs="0" nillable="true" name="Version" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderVersion" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Code" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Name" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderStatus" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderPolicyNumber" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderCoverageSeq" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderPolicySeq" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="ValueDate" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="ContractValue" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="CurrentQuarterDate" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="GuaranteedWithdrawalBalance" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="GuaranteedWithdrawalBalanceQtr" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="GuaranteedWithdrawalAmount" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="GuaranteedWithdrawalAmountQtr" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="GuaranteedWithdrawalAmtLeft" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimeWithdrawalAmount" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimeWithdrawalAmountQtr" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimewithdrawalAmtLeft" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimeWdrlEligibilityAge" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimeWdrlEligibilityDate" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="NextStepUpOpportunity" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="NextBonusOpportunity" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="NextBonusOpportunityPct" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="OneTimeBonusOpp" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="OneTimeBonusOppPct" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="TwoHundPctCumulGuarDate" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="TwoHundredPercentLbl" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="TwoFiftyThreeHundCumulGuarDate" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="TwoFiftyThreeHundredPercentLbl" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="DeathBenefitAmount" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="DeathBenefitAmountLabel" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="ElectedInvestmentModel" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="IsGMWBRider" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="IsDIARider" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderFee" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderFeePercentage" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderFeeChargedAtDeath" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderFeeChargedAtDeathPct" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="LastStepUpDate" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="LastStepUpDateEligible" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimeWithdrawalPercentage" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="GWBBaseForLWAGWA" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="GLWBRiderActivated" type="string"/>
+      </sequence>
+    </complexType>
+  </element>
+</schema>

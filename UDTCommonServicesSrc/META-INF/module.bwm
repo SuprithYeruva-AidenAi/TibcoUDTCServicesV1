@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sca:composite xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:BW="http://xsd.tns.tibco.com/amf/models/sca/implementationtype/BW" xmlns:Guardian.Core.Services.MainframeServiceLibrary.DataContracts="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" xmlns:XMLSchema="http://www.w3.org/2001/XMLSchema" xmlns:axis2="http://xsd.tns.tibco.com/bw/models/binding/soap/axis2" xmlns:compositeext="http://schemas.tibco.com/amx/3.0/compositeext" xmlns:property="http://ns.tibco.com/bw/property" xmlns:pt="http://tempuri.org/" xmlns:rest="http://xsd.tns.tibco.com/bw/models/binding/rest" xmlns:sca="http://www.osoa.org/xmlns/sca/1.0" xmlns:scact="http://xsd.tns.tibco.com/amf/models/sca/componentType" xmlns:scaext="http://xsd.tns.tibco.com/amf/models/sca/extensions" xmi:id="_-bfxYFTNEee6zu1ebh_ttQ" targetNamespace="http://tns.tibco.com/bw/composite/UDTCommonServicesSrc" name="UDTCommonServicesSrc" compositeext:version="1.0.0" compositeext:formatVersion="2">
+  <sca:service xmi:id="_hACf8IynEee6NeCV3xaibA" name="v1-contracts-searchpagesize" promote="ComponentPolicyContractSearch/v1-contracts-searchpagesize">
+    <sca:interface.wsdl xmi:id="_hACf9IynEee6NeCV3xaibA" interface="http://xmlns.example.com/20170829064754PLT#wsdl.interface(v1-contracts-searchpagesize)" scaext:wsdlLocation="../Processes/unifieddesktop/MDM/PolicyContractSearch.bwp"/>
+    <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_hCFHUIynEee6NeCV3xaibA" name="RestService2" path="/udt/api/v1/contracts/search?{page}&amp;{size}" docBasePath="http://localhost:7777/UDTCommonServicesSrc" docResourcePath="PolicySearch" basePath="/" connector="UDTCommon.Resource" structuredData="true" technologyVersion="2.0" implementation="Service Descriptors/unifieddesktop.MDM.PolicyContractSearch-PolicyContractSearch.json">
+      <operation xmi:id="_hCQGcIynEee6NeCV3xaibA" operationName="post" nickname="post-v1-contracts-searchpagesize" httpMethod="POST" responseStyle="element" requestStyle="element">
+        <parameters xmi:id="_hC-fMYynEee6NeCV3xaibA">
+          <parameterMapping xmi:id="_hC-fMoynEee6NeCV3xaibA" parameterName="page" parameterType="Query"/>
+          <parameterMapping xmi:id="_hC-fM4ynEee6NeCV3xaibA" parameterName="size" parameterType="Query"/>
+          <parameterMapping xmi:id="_qnPJQGKqEeyhK5VM9SDJ1A" parameterName="Access-Control-Allow-Origin" parameterType="ResponseHeader" dataType="string"/>
+        </parameters>
+        <clientFormat>json</clientFormat>
+        <clientRequestFormat>json</clientRequestFormat>
+      </operation>
+      <parameters xmi:id="_ytuXMM4lEeep1vfFY1Fh-w"/>
+      <advancedConfig xmi:id="_q6UBgPg-EeqXu5La6oeOtg" blockingQueueSize="2147483647"/>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_hCQGcYynEee6NeCV3xaibA" bindingName="RestService2"/>
+  </sca:service>
+  <sca:service xmi:id="_UkNNMIyuEee6NeCV3xaibA" name="v1-contracts" promote="ComponentGetContractbyContractNumber/v1-contracts">
+    <sca:interface.wsdl xmi:id="_UkNNNIyuEee6NeCV3xaibA" interface="http://xmlns.example.com/20170829073636PLT#wsdl.interface(v1-contracts)" scaext:wsdlLocation="../Processes/unifieddesktop/MDM/GetContractbyContractNumber.bwp"/>
+    <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_UnNd4IyuEee6NeCV3xaibA" name="RestService3" path="/udt/api/v1/contract/{contractNumber}?{requestID}&amp;{appName}&amp;{userName}" docBasePath="http://localhost:7777/UDTCommonServicesSrc" docResourcePath="GetContractbyContractNumber" basePath="/" connector="UDTCommon.Resource" structuredData="true" technologyVersion="2.0" implementation="Service Descriptors/unifieddesktop.MDM.GetContractbyContractNumber-GetContractbyContractNumber.json">
+      <operation xmi:id="_UnZEEIyuEee6NeCV3xaibA" operationName="get" nickname="get-v1-contracts" httpMethod="GET" responseStyle="element">
+        <parameters xmi:id="_UowWAoyuEee6NeCV3xaibA">
+          <parameterMapping xmi:id="_UowWA4yuEee6NeCV3xaibA" parameterName="requestID" parameterType="Query"/>
+          <parameterMapping xmi:id="_Uow9EIyuEee6NeCV3xaibA" parameterName="appName" parameterType="Query"/>
+          <parameterMapping xmi:id="_Uow9EYyuEee6NeCV3xaibA" parameterName="userName" parameterType="Query"/>
+          <parameterMapping xmi:id="_cGvmMGKoEeyio7Slc1l0DA" parameterName="Access-Control-Allow-Origin" parameterType="ResponseHeader" dataType="string"/>
+        </parameters>
+        <clientFormat>json</clientFormat>
+        <clientRequestFormat>json</clientRequestFormat>
+      </operation>
+      <parameters xmi:id="_HRJ90M4MEeep1vfFY1Fh-w">
+        <parameterMapping xmi:id="_HRJ90c4MEeep1vfFY1Fh-w" parameterName="contractNumber" parameterType="Path" dataType="string" required="true"/>
+      </parameters>
+      <advancedConfig xmi:id="_q6YS8Pg-EeqXu5La6oeOtg" blockingQueueSize="2147483647"/>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_UnZEEYyuEee6NeCV3xaibA" bindingName="RestService3"/>
+  </sca:service>
+  <sca:service xmi:id="_xO1bILfbEeebg6jP98OlMA" name="updateclientaddress" promote="ComponentUpdateClientAddress/updateclientaddress">
+    <sca:interface.wsdl xmi:id="_xO8v4LfbEeebg6jP98OlMA" interface="http://xmlns.example.com/20171019061350PLT#wsdl.interface(updateclientaddress)" scaext:wsdlLocation="../UDTProcesses/unifieddesktopcommon/UpdateClientAddress.bwp"/>
+    <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_6i1WELfbEeebg6jP98OlMA" name="RestService" path="/udt/api/v1/address" docBasePath="http://localhost:7777/UDTCommonServicesSrc" docResourcePath="UpdateClientAddress" connector="UDTCommon.Resource" structuredData="true" technologyVersion="2.0">
+      <operation xmi:id="_6jEmoLfbEeebg6jP98OlMA" operationName="post" nickname="createItem" httpMethod="POST" notes="Create a new item">
+        <parameters xmi:id="_l2kMYGKmEeyio7Slc1l0DA">
+          <parameterMapping xmi:id="_l2kzcGKmEeyio7Slc1l0DA" parameterName="Access-Control-Allow-Origin" parameterType="ResponseHeader" dataType="string"/>
+        </parameters>
+      </operation>
+      <clientFormat>JSON</clientFormat>
+      <advancedConfig xmi:id="_q6Y6APg-EeqXu5La6oeOtg" blockingQueueSize="2147483647"/>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_6jFNsLfbEeebg6jP98OlMA" bindingName="RestService"/>
+  </sca:service>
+  <sca:service xmi:id="_ooKbhMOoEeeuaMMup2YgMA" name="getRelatedPolicies" promote="ComponentGetRelatedPolicies/getRelatedPolicies">
+    <sca:interface.wsdl xmi:id="_ooKbiMOoEeeuaMMup2YgMA" interface="http://xmlns.example.com/20171107054430PLT#wsdl.interface(getRelatedPolicies)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/GetRelatedPolicies.bwp"/>
+    <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_oo1J4MOoEeeuaMMup2YgMA" name="RestService1" path="/udt/api/v1/party/{partyId}/policy/{contractNumber}?{sourceSystem}&amp;{requestID}&amp;{appName}&amp;{userName}" docBasePath="http://localhost:7777/UDTCommonServicesSrc" docResourcePath="GetRelatedPolicies" basePath="/" connector="UDTCommon.Resource" structuredData="true" technologyVersion="2.0" implementation="Service Descriptors/UDTCommon.GetRelatedPolicies-GetRelatedPolicies.json" enforceBWServiceResponse="true">
+      <operation xmi:id="_opIE0MOoEeeuaMMup2YgMA" operationName="get" nickname="get-getRelatedPolicies" httpMethod="GET" responseStyle="element">
+        <parameters xmi:id="_opM9U8OoEeeuaMMup2YgMA">
+          <parameterMapping xmi:id="_opR10MOoEeeuaMMup2YgMA" parameterName="sourceSystem" parameterType="Query"/>
+          <parameterMapping xmi:id="_opR10cOoEeeuaMMup2YgMA" parameterName="requestID" parameterType="Query"/>
+          <parameterMapping xmi:id="_opR10sOoEeeuaMMup2YgMA" parameterName="appName" parameterType="Query"/>
+          <parameterMapping xmi:id="_opR108OoEeeuaMMup2YgMA" parameterName="userName" parameterType="Query"/>
+          <parameterMapping xmi:id="_tDOTUGHVEeyio7Slc1l0DA" parameterName="Access-Control-Allow-Origin" parameterType="ResponseHeader" dataType="string"/>
+        </parameters>
+        <clientFormat>json</clientFormat>
+        <clientRequestFormat>json</clientRequestFormat>
+      </operation>
+      <parameters xmi:id="_m9WgcM4lEeep1vfFY1Fh-w">
+        <parameterMapping xmi:id="_m9Wgcc4lEeep1vfFY1Fh-w" parameterName="partyId" parameterType="Path" dataType="string" required="true"/>
+        <parameterMapping xmi:id="_m9Wgcs4lEeep1vfFY1Fh-w" parameterName="contractNumber" parameterType="Path" dataType="string" required="true"/>
+      </parameters>
+      <advancedConfig xmi:id="_q6Y6Afg-EeqXu5La6oeOtg" blockingQueueSize="2147483647"/>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_opIE0cOoEeeuaMMup2YgMA" bindingName="RestService1"/>
+  </sca:service>
+  <sca:service xmi:id="_bc3gwMUaEeeFWO6pwdnhHQ" name="contractbypartyid" promote="ComponentContractByPartyId/contractbypartyid">
+    <sca:interface.wsdl xmi:id="_bdE8IMUaEeeFWO6pwdnhHQ" interface="http://xmlns.example.com/20171109015135PLT#wsdl.interface(contractbypartyid)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/MDM/ContractByPartyId.bwp"/>
+    <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_bdRwcMUaEeeFWO6pwdnhHQ" name="RestService4" path="/udt/api/v1/contract/party/{id}?{requestId}&amp;{appName}&amp;{userName}" docBasePath="http://localhost:7777/UDTCommonServicesSrc" docResourcePath="ContractByPartyId" basePath="/" connector="UDTCommon.Resource" structuredData="true" technologyVersion="2.0" implementation="Service Descriptors/UDTCommon.MDM.ContractByPartyId-ContractByPartyId.json">
+      <operation xmi:id="_bdWB4MUaEeeFWO6pwdnhHQ" operationName="get" nickname="get-contractbypartyid" httpMethod="GET" responseStyle="element">
+        <parameters xmi:id="_bdhBAsUaEeeFWO6pwdnhHQ">
+          <parameterMapping xmi:id="_bdhBA8UaEeeFWO6pwdnhHQ" parameterName="requestId" parameterType="Query"/>
+          <parameterMapping xmi:id="_bdhoEMUaEeeFWO6pwdnhHQ" parameterName="appName" parameterType="Query"/>
+          <parameterMapping xmi:id="_bdhoEcUaEeeFWO6pwdnhHQ" parameterName="userName" parameterType="Query"/>
+          <parameterMapping xmi:id="_1FtaoGKnEeyio7Slc1l0DA" parameterName="Access-Control-Allow-Origin" parameterType="ResponseHeader" dataType="string"/>
+        </parameters>
+        <clientFormat>json</clientFormat>
+        <clientRequestFormat>json</clientRequestFormat>
+      </operation>
+      <parameters xmi:id="_qdu28M4lEeep1vfFY1Fh-w">
+        <parameterMapping xmi:id="_qdu28c4lEeep1vfFY1Fh-w" parameterName="id" parameterType="Path" dataType="string" required="true"/>
+      </parameters>
+      <advancedConfig xmi:id="_q6ZhEPg-EeqXu5La6oeOtg" blockingQueueSize="2147483647"/>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_bdWB4cUaEeeFWO6pwdnhHQ" bindingName="RestService4"/>
+  </sca:service>
+  <sca:service xmi:id="_mI5B4Mh4EeexlcbOgz7Lrg" name="createworkitem" promote="ComponentCreateWorkItem/createworkitem">
+    <sca:interface.wsdl xmi:id="_mJKusMh4EeexlcbOgz7Lrg" interface="http://xmlns.example.com/20171113084313PLT#wsdl.interface(createworkitem)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/WorkItem/CreateWorkItem.bwp"/>
+    <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_mJmzkMh4EeexlcbOgz7Lrg" name="RestService5" path="/udt/api/v1/workItem" docBasePath="http://localhost:7777/UDTCommonServicesSrc" docResourcePath="CreateWorkItem" basePath="/" connector="UDTCommon.Resource" structuredData="true" technologyVersion="2.0" implementation="Service Descriptors/UDTCommon.WorkItem.CreateWorkItem-CreateWorkItem.json">
+      <operation xmi:id="_mJrFAMh4EeexlcbOgz7Lrg" operationName="post" nickname="post-createworkitem" httpMethod="POST" responseStyle="element" requestStyle="element">
+        <clientFormat>json</clientFormat>
+        <clientRequestFormat>json</clientRequestFormat>
+      </operation>
+      <advancedConfig xmi:id="_q6aIIPg-EeqXu5La6oeOtg" blockingQueueSize="2147483647"/>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_mJrFAch4EeexlcbOgz7Lrg" bindingName="RestService5"/>
+  </sca:service>
+  <sca:service xmi:id="_hpTkcNTqEeeflZZxEa6j2g" name="udt-api-v1-life-policy" promote="ComponentGetLifeIVRData/udt-api-v1-life-policy">
+    <sca:interface.wsdl xmi:id="_hpkqMNTqEeeflZZxEa6j2g" interface="http://xmlns.example.com/20171129044859PLT#wsdl.interface(udt-api-v1-life-policy)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/GetLifeIVRData.bwp"/>
+    <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_hqID0NTqEeeflZZxEa6j2g" name="RestService6" path="/udt/api/v1/life/policy/{policynumber}?{requestid}&amp;{appname}&amp;{username}" docBasePath="http://localhost:7777/UDTCommonServicesSrc" docResourcePath="GetLifeIVRData" basePath="/" connector="UDTCommon.Resource" structuredData="true" technologyVersion="2.0" implementation="Service Descriptors/UDTCommon.GetLifeIVRData-GetLifeIVRData.json">
+      <operation xmi:id="_hqLuMNTqEeeflZZxEa6j2g" operationName="get" nickname="get-udt-api-v1-life-policy" httpMethod="GET" responseStyle="element">
+        <parameters xmi:id="_hqRNwNTqEeeflZZxEa6j2g">
+          <parameterMapping xmi:id="_hqRNwdTqEeeflZZxEa6j2g" parameterName="requestid" parameterType="Query"/>
+          <parameterMapping xmi:id="_hqRNwtTqEeeflZZxEa6j2g" parameterName="appname" parameterType="Query"/>
+          <parameterMapping xmi:id="_hqRNw9TqEeeflZZxEa6j2g" parameterName="username" parameterType="Query"/>
+          <parameterMapping xmi:id="_Sy91EGKlEeyio7Slc1l0DA" parameterName="Access-Control-Allow-Origin" parameterType="ResponseHeader" dataType="string"/>
+        </parameters>
+        <clientFormat>json</clientFormat>
+        <clientRequestFormat>json</clientRequestFormat>
+      </operation>
+      <parameters xmi:id="_hqQmsNTqEeeflZZxEa6j2g">
+        <parameterMapping xmi:id="_hqQmsdTqEeeflZZxEa6j2g" parameterName="policynumber" parameterType="Path" required="true"/>
+      </parameters>
+      <advancedConfig xmi:id="_q6aIIfg-EeqXu5La6oeOtg" blockingQueueSize="2147483647"/>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_hqMVQNTqEeeflZZxEa6j2g" bindingName="RestService6"/>
+  </sca:service>
+  <sca:service xmi:id="_i1eukAW8EeiULI75J35nWw" name="udt-api-v1-loghistory-policy" promote="ComponentGetCallLogsHistory/udt-api-v1-loghistory-policy">
+    <sca:interface.wsdl xmi:id="_i2MgQAW8EeiULI75J35nWw" interface="http://xmlns.example.com/20180130075316PLT#wsdl.interface(udt-api-v1-loghistory-policy)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/GetCallLogsHistory.bwp"/>
+    <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_i3Ml0AW8EeiULI75J35nWw" name="RestService7" path="/udt/api/v1/loghistory/policy/{policynumber}?{requestid}&amp;{appname}&amp;{username}" docBasePath="http://localhost:7777/UDTCommonServicesSrc" docResourcePath="GetCallLogsHistory" basePath="/" connector="UDTCommon.Resource" structuredData="true" technologyVersion="2.0" implementation="Service Descriptors/UDTCommon.GetCallLogsHistory-GetCallLogsHistory.json">
+      <operation xmi:id="_i3T6kAW8EeiULI75J35nWw" operationName="get" nickname="get-udt-api-v1-loghistory-policy" httpMethod="GET" responseStyle="element">
+        <parameters xmi:id="_i3jLIgW8EeiULI75J35nWw">
+          <parameterMapping xmi:id="_i3jyMAW8EeiULI75J35nWw" parameterName="requestid" parameterType="Query"/>
+          <parameterMapping xmi:id="_i3jyMQW8EeiULI75J35nWw" parameterName="appname" parameterType="Query"/>
+          <parameterMapping xmi:id="_i3jyMgW8EeiULI75J35nWw" parameterName="username" parameterType="Query"/>
+          <parameterMapping xmi:id="_XTbacGKjEeyio7Slc1l0DA" parameterName="Access-Control-Allow-Origin" parameterType="ResponseHeader" dataType="string"/>
+        </parameters>
+        <clientFormat>json</clientFormat>
+        <clientRequestFormat>json</clientRequestFormat>
+      </operation>
+      <parameters xmi:id="_i3jLIAW8EeiULI75J35nWw">
+        <parameterMapping xmi:id="_i3jLIQW8EeiULI75J35nWw" parameterName="policynumber" parameterType="Path" required="true"/>
+      </parameters>
+      <advancedConfig xmi:id="_q6avMPg-EeqXu5La6oeOtg" blockingQueueSize="2147483647"/>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_i3VIsAW8EeiULI75J35nWw" bindingName="RestService7"/>
+  </sca:service>
+  <sca:service xmi:id="_u4TK0BiBEeixpIQXW1MgJg" name="udt-api-v1-common-contract-date" promote="ComponentGetAnnuityPolicyDetailsByDate/udt-api-v1-common-contract-date">
+    <sca:interface.wsdl xmi:id="_u4ms0BiBEeixpIQXW1MgJg" interface="http://xmlns.example.com/20180223051010PLT#wsdl.interface(udt-api-v1-common-contract-date)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/GetAnnuityPolicyDetailsByDate.bwp"/>
+    <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_u5DYwBiBEeixpIQXW1MgJg" name="RestService8" path="/udt/api/v1/annuity/contract/{policyNumber}/date/{asofDate}?{requestID}&amp;{appName}&amp;{userName}" docBasePath="http://localhost:7777/UDTCommonServicesSrc" docResourcePath="GetAnnuityPolicyDetailsByDate" basePath="/" connector="UDTCommon.Resource" structuredData="true" technologyVersion="2.0" implementation="Service Descriptors/UDTCommon.GetAnnuityPolicyDetailsByDate-GetAnnuityPolicyDetailsByDate.json">
+      <operation xmi:id="_u5MisBiBEeixpIQXW1MgJg" operationName="get" nickname="annuityDetailsByDate" httpMethod="GET" responseStyle="element">
+        <parameters xmi:id="_u5VFkBiBEeixpIQXW1MgJg">
+          <parameterMapping xmi:id="_u5VFkRiBEeixpIQXW1MgJg" parameterName="requestID" parameterType="Query"/>
+          <parameterMapping xmi:id="_u5VFkhiBEeixpIQXW1MgJg" parameterName="appName" parameterType="Query"/>
+          <parameterMapping xmi:id="_u5VFkxiBEeixpIQXW1MgJg" parameterName="userName" parameterType="Query"/>
+        </parameters>
+        <clientFormat>json</clientFormat>
+        <clientRequestFormat>json</clientRequestFormat>
+      </operation>
+      <parameters xmi:id="_u5UegBiBEeixpIQXW1MgJg">
+        <parameterMapping xmi:id="_u5UegRiBEeixpIQXW1MgJg" parameterName="policyNumber" parameterType="Path" required="true"/>
+        <parameterMapping xmi:id="_u5UeghiBEeixpIQXW1MgJg" parameterName="asofDate" parameterType="Path" required="true"/>
+      </parameters>
+      <advancedConfig xmi:id="_q6avMfg-EeqXu5La6oeOtg" blockingQueueSize="2147483647"/>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_u5MisRiBEeixpIQXW1MgJg" bindingName="RestService8"/>
+  </sca:service>
+  <sca:service xmi:id="_Egu5ELnaEeyBkYNIxF2ftg" name="PolicyDetails" promote="ComponentGetPolicyDetails/PolicyDetails">
+    <sca:interface.wsdl xmi:id="_Eg4qELnaEeyBkYNIxF2ftg" interface="http://xmlns.example.com/20170922062659PLT#wsdl.interface(resource)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/GetPolicyDetails.bwp"/>
+    <scaext:binding xsi:type="rest:RestServiceBinding" xmi:id="_iyVZ4LnbEeyBkYNIxF2ftg" name="RestService9" path="/udt/api/v1/admin/policy/{policyNumber}?{sourceSystem}&amp;{requestID}&amp;{appName}&amp;{userName}" docBasePath="http://localhost:7777/UDTCommonServicesSrc" docResourcePath="Resource" connector="UDTCommon.Resource" structuredData="true" technologyVersion="2.0" enforceBWServiceResponse="true">
+      <operation xmi:id="_iyd8wLnbEeyBkYNIxF2ftg" operationName="get" nickname="getItem" httpMethod="GET" notes="Get an item">
+        <parameters xmi:id="_rWBSMLnbEeyBkYNIxF2ftg">
+          <parameterMapping xmi:id="_rWBSMbnbEeyBkYNIxF2ftg" parameterName="sourceSystem" parameterType="Query"/>
+          <parameterMapping xmi:id="_rWBSMrnbEeyBkYNIxF2ftg" parameterName="requestID" parameterType="Query"/>
+          <parameterMapping xmi:id="_rWBSM7nbEeyBkYNIxF2ftg" parameterName="appName" parameterType="Query"/>
+          <parameterMapping xmi:id="_rWBSNLnbEeyBkYNIxF2ftg" parameterName="userName" parameterType="Query"/>
+          <parameterMapping xmi:id="_j9zSALncEeyBkYNIxF2ftg" parameterName="Access-Control-Allow-Origin" parameterType="ResponseHeader" dataType="string"/>
+        </parameters>
+      </operation>
+      <parameters xmi:id="_rWBSNbnbEeyBkYNIxF2ftg">
+        <parameterMapping xmi:id="_rWBSNrnbEeyBkYNIxF2ftg" parameterName="policyNumber" parameterType="Path" required="true"/>
+      </parameters>
+      <clientFormat>JSON</clientFormat>
+      <advancedConfig xmi:id="_iyWA8LnbEeyBkYNIxF2ftg" blockingQueueSize="2147483647"/>
+    </scaext:binding>
+    <scact:bindingAdjunct xmi:id="_iyd8wbnbEeyBkYNIxF2ftg" bindingName="RestService9"/>
+  </sca:service>
+  <sca:property xmi:id="__Ac4kFTNEee6zu1ebh_ttQ" name="BW.DEPLOYMENTUNIT.TYPE" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="__AvzgFTNEee6zu1ebh_ttQ" name="BW.APPNODE.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="__AvzgVTNEee6zu1ebh_ttQ" name="BW.DEPLOYMENTUNIT.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="__A5kgFTNEee6zu1ebh_ttQ" name="BW.HOST.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="__BDVgFTNEee6zu1ebh_ttQ" name="BW.DOMAIN.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="__BDVgVTNEee6zu1ebh_ttQ" name="BW.DEPLOYMENTUNIT.VERSION" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="__BMfcFTNEee6zu1ebh_ttQ" name="BW.APPSPACE.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="__BMfcVTNEee6zu1ebh_ttQ" name="BW.MODULE.VERSION" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="__BMfclTNEee6zu1ebh_ttQ" name="BW.MODULE.NAME" type="XMLSchema:string" scalable="true"/>
+  <sca:property xmi:id="_fCZwAFZsEee6zu1ebh_ttQ" name="/DIWS/SourceSystem" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true"/>
+  <sca:property xmi:id="_Jt0vUG06EeeiZpKu5Gz_5A" name="/DIWS/DITimeOut" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_96sR8MLMEeepUIpBCuWrqw" name="/DIWS/Host" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_V4uYYMLNEeepUIpBCuWrqw" name="/DIWS/Port" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_b8U5kMLNEeepUIpBCuWrqw" name="/DIWS/EndPoint" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_PRbVUMRvEeeqw7nnzpRipA" name="/DIWS/UserName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_T3_30MRvEeeqw7nnzpRipA" name="/DIWS/Password" type="property:password" scaext:simpleValue="#!7NlZ5siMwTu/p3xTslSfoA==" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_s_8QkFwMEee9doIPeNHBBg" name="/MSL/EndPoint" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_LUwxEF_KEeeumqHq7DCrNQ" name="/MSL/UserID" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_6aWQAJ-TEeewEuzlyTxIog" name="/MSL/MSLWSTimeOut" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_AVlC4J-VEeewEuzlyTxIog" name="/MSL/Host" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_CUJBUJ-VEeewEuzlyTxIog" name="/MSL/Port" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_y6oRUKmzEee_7uXA_sP5jw" name="/MSL/UserName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_5VVD4KmzEee_7uXA_sP5jw" name="/MSL/Password" type="property:password" scaext:simpleValue="#!i0kJK0CQgkeJ4pIa0hAmug==" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_MMu68LlbEee1up5mWsYJvA" name="/MSL/PartyClientEndPoint" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_uuyLcJkqEeeSf_-IbIRwRQ" name="/Annuity/MAMHost" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_126EsJkqEeeSf_-IbIRwRQ" name="/Annuity/MAMPort" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_9ad8wJkqEeeSf_-IbIRwRQ" name="/Annuity/OwnerPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_C_3fAJkrEeeSf_-IbIRwRQ" name="/Annuity/AnnuitantPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_DMzu0JkrEeeSf_-IbIRwRQ" name="/Annuity/BeneficiaryPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_DjMOgJkrEeeSf_-IbIRwRQ" name="/Annuity/AgentPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_D1MkgJkrEeeSf_-IbIRwRQ" name="/Annuity/ContractPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_D1th4JkrEeeSf_-IbIRwRQ" name="/Annuity/DeathBenefitPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_D7NF4JkrEeeSf_-IbIRwRQ" name="/Annuity/GmwbriderPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_EA2a4JkrEeeSf_-IbIRwRQ" name="/Annuity/AddressPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_jbdnoJkrEeeSf_-IbIRwRQ" name="/Annuity/KeyStorePath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_jhYpcJkrEeeSf_-IbIRwRQ" name="/Annuity/KeyStorePassword" type="property:password" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_m62uEKHbEeeULO3uychQrg" name="/Annuity/TransactionPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_P3KEoKNqEeeobphfmx1nVg" name="/Annuity/CoverageSequence" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_QyC_kKNqEeeobphfmx1nVg" name="/Annuity/StartDate" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_RBw2kKNqEeeobphfmx1nVg" name="/Annuity/TransactionDescription" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_cO66AKQDEeeeAIMeLIameg" name="/Annuity/CorporateEmailType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_cj9V4KQDEeeeAIMeLIameg" name="/Annuity/GuardianEmailType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_clBs4KQDEeeeAIMeLIameg" name="/Annuity/PersonelEmailType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_adw3ALifEeebI67ETvmovA" name="/Annuity/AddressUpdatePath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_hwRUQMXlEeewkudYTpbI-w" name="/Annuity/FutureAllocationPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_zwTyQMXlEeewkudYTpbI-w" name="/Annuity/CurrentAllocationPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_K60MEOTJEeeQHcVp1wjKUg" name="/Annuity/BasicAuthUserName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_LOfWAOTJEeeQHcVp1wjKUg" name="/Annuity/BasicAuthPassword" type="property:password" scaext:simpleValue="#!JMMiiGh5R4+KWt++A24ang==" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_qw9V8PUqEeejhLVWCi7o4w" name="/Annuity/LegalholdinfoPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_1jX9UPXzEeelAfYJmRib1A" name="/Annuity/BillgroupinfoPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_yz0CkP0AEeeL3KJco5Brsg" name="/Annuity/LastBusinessDayPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_t7pSYP0DEeeTHcd2SNBOJA" name="/Annuity/PeoplePath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_mB8Q4AfoEeiojZdv9MRJYQ" name="/Annuity/ContractQuotePath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_XphjsJFhEeeie7gSxphz_w" name="/MDM/MDMHost" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_elsroJFhEeeie7gSxphz_w" name="/MDM/MDMPort" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_kCazAJFhEeeie7gSxphz_w" name="/MDM/ContractByPartyPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_CI6vcMLZEeepUIpBCuWrqw" name="/MDM/ContractByPolicyPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_H_XlcMLZEeepUIpBCuWrqw" name="/MDM/ContractSearchPath" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_z74OAKREEee0LMY9ENlTbA" name="/MDM/PolicyStatus/TargetSystem" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_L_-A0LP2Eee1l6xHbhc6Bg" name="/MDM/ContractSearch/page" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_Tu3mMLP2Eee1l6xHbhc6Bg" name="/MDM/ContractSearch/size" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_X8qBMMLcEeeSRbvIBATpKw" name="/LOB/Schema" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_dE_M8MLcEeeSRbvIBATpKw" name="/LOB/DatabaseName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_1xzE8MLcEeeSRbvIBATpKw" name="/LOB/TimeOut" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_5xU1kMLcEeeSRbvIBATpKw" name="/LOB/MaxRows" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_a6ExsKQpEeepA83P2I0OSg" name="/ServerDetails/AppPort" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_cIwVEKRaEee0LMY9ENlTbA" name="/Common/TargetSystem" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_Ra2r4KnUEeew5PlYmgBDRQ" name="/Common/PolicyStatus" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_wiHsUMLiEeeSRbvIBATpKw" name="/Common/CurrencyType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_yVRE8MLiEeeSRbvIBATpKw" name="/Common/PercentType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="__X7xMKzBEeew5PlYmgBDRQ" name="/Life/LifeHost" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_Fw3CIKzCEeew5PlYmgBDRQ" name="/Life/LifePort" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_rmcegKzTEeew5PlYmgBDRQ" name="/Life/ILSMUsername" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_SSlisKzVEeew5PlYmgBDRQ" name="/Life/ILSMPassword" type="property:password" scaext:simpleValue="#!h7CIRJY/UU0XjcFNso7BnQ==" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_orK40KzWEeew5PlYmgBDRQ" name="/Life/TransRefGUID" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_1yy2YKzWEeew5PlYmgBDRQ" name="/Life/TransType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_4dLZAKzWEeew5PlYmgBDRQ" name="/Life/TransTypetc" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_4dlosKzWEeew5PlYmgBDRQ" name="/Life/ObjectType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_EbHKoKzXEeew5PlYmgBDRQ" name="/Life/ObjectTypetc" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_QHocIKzXEeew5PlYmgBDRQ" name="/Life/PropertyName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_QW5nMKzXEeew5PlYmgBDRQ" name="/Life/PropertyValuetc" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_tgjdAMSIEeeiFtETEM4b4A" name="/Life/LoadPolicyEndPoint" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_blLnIMSJEeeiFtETEM4b4A" name="/Life/BulkDataEndPoint" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_hdbz8MSJEeeiFtETEM4b4A" name="/Life/FinDataEndPoint" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_1EPm8MVDEeeQ_P5HRpJdwA" name="/Life/PolicyShortTimeOut" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_1NhewMVDEeeQ_P5HRpJdwA" name="/Life/FinDataTimeOut" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_1YJaYMVDEeeQ_P5HRpJdwA" name="/Life/BulkDataTimeOut" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_dDOr4Ox9Eeezb7NTWVkEVg" name="/Life/LCSAdminSystem" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_dOs8EOx9Eeezb7NTWVkEVg" name="/Life/UnityAdminSystem" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_dZAuoOx9Eeezb7NTWVkEVg" name="/Life/LeverageAdminSystem" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_piJqgNZfEeepLsrIps2KrA" name="/WorkItem/SmtpHost" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_4wljkNZfEeepLsrIps2KrA" name="/WorkItem/SmtpPort" type="XMLSchema:int" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_5E4YkNZfEeepLsrIps2KrA" name="/WorkItem/SmtpTimeOut" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_4-El8NZfEeepLsrIps2KrA" name="/WorkItem/EmailFrom" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_EhzAcNZjEeepLsrIps2KrA" name="/WorkItem/ILSMIdentityUserName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_EpXBANZjEeepLsrIps2KrA" name="/WorkItem/ILSMIdentityPassword" type="property:password" scaext:simpleValue="#!dkquWPZHJ9nRADPD0+nVWA==" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_EzMScNZjEeepLsrIps2KrA" name="/WorkItem/UserAuthLoginName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_EziQsNZjEeepLsrIps2KrA" name="/WorkItem/UserAuthPassword" type="property:password" scaext:simpleValue="#!bDrMObv3FPlYJsev/x860w==" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_E6XRcNZjEeepLsrIps2KrA" name="/WorkItem/TransType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_l6xh4NZkEeepLsrIps2KrA" name="/WorkItem/TransTypetc" type="XMLSchema:int" scaext:simpleValue="" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_mPd_gNZkEeepLsrIps2KrA" name="/WorkItem/SourceInfoName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_l9bNQNZkEeepLsrIps2KrA" name="/WorkItem/SourceInfoDescription" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_mCPb0NZkEeepLsrIps2KrA" name="/WorkItem/WorkItemTypeCode" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_mI4PUNZkEeepLsrIps2KrA" name="/WorkItem/WorkItemType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_mO_eYNZkEeepLsrIps2KrA" name="/WorkItem/WorkItemRushIn" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_NWcCsNjQEeeW9qIrdTBOLQ" name="/WorkItem/TextMIMEType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_xaS0wNvsEeeS5c8WgJx2Cw" name="/WorkItem/MIMEType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_d9ULAOx8Eeezb7NTWVkEVg" name="/WorkItem/AdminTxnEndPoint" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_t2kcUB1IEeibPorMsOigrA" name="/WorkItem/WorkItemHost" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_xIrtUB1IEeibPorMsOigrA" name="/WorkItem/WorkItemPort" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_xdl5QNjfEee4zLVdOVpCUg" name="/AddressUpdate/AnnuityHomeURL" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_7AiPINjfEee4zLVdOVpCUg" name="/AddressUpdate/AnnuityMailingURL" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_FvLjINjgEee4zLVdOVpCUg" name="/AddressUpdate/SourceSystem" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_F4aXoNjgEee4zLVdOVpCUg" name="/AddressUpdate/TeamName" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_GBtdkNjgEee4zLVdOVpCUg" name="/AddressUpdate/WorkItemType" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_Gab1AOsHEee3xL6LLtEHrA" name="/ResponseDictionary/Success/Code" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_dUtYYOsHEee3xL6LLtEHrA" name="/ResponseDictionary/Success/Message" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_LpwZkOsHEee3xL6LLtEHrA" name="/ResponseDictionary/ValidationFailure/Code" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_gTuHMOsHEee3xL6LLtEHrA" name="/ResponseDictionary/ValidationFailure/Message" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_PG1kcOsHEee3xL6LLtEHrA" name="/ResponseDictionary/InvalidPolicyNumber/Code" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_hsZxYOsHEee3xL6LLtEHrA" name="/ResponseDictionary/InvalidPolicyNumber/Message" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_SbU0AOsHEee3xL6LLtEHrA" name="/ResponseDictionary/InvalidInput/Code" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_i27q0OsHEee3xL6LLtEHrA" name="/ResponseDictionary/InvalidInput/Message" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_Yyi2cPE2Eee2OtBYsnZeEw" name="/ResponseDictionary/NoResultsFound/Code" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_im7hoPE2Eee2OtBYsnZeEw" name="/ResponseDictionary/NoResultsFound/Message" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_pU5C0Af9Eei6lMoYRIxndQ" name="/CallLogHistory/TimeOut" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_0Rbo4Af9Eei6lMoYRIxndQ" name="/CallLogHistory/MaxRows" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_OLKQ4AgHEei6lMoYRIxndQ" name="/CallLogHistory/DBSchema" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_dMjUEERuEeiacdDlOZqUpA" name="/RelatedPolicies/RelatedPoliciesCount" type="XMLSchema:string" scaext:simpleValue="" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_t2pJEE4BEeiSctixyM7vqA" name="/APISettings/HTTPConnector/AcceptQueueSize" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_2Wvh4E4BEeiSctixyM7vqA" name="/APISettings/HTTPConnector/AcceptorThreads" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_2jar8E4BEeiSctixyM7vqA" name="/APISettings/HTTPConnector/MaxIdleTime" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_2j2w0E4BEeiSctixyM7vqA" name="/APISettings/HTTPConnector/LowResourceMaxIdleTime" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_57hawE4CEeiSctixyM7vqA" name="/APISettings/HTTPConnector/SessionTimeout" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_58PMcE4CEeiSctixyM7vqA" name="/APISettings/HTTPConnector/MinimumQTPThreads" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_64L3UE4CEeiSctixyM7vqA" name="/APISettings/HTTPConnector/MaximumQTPThreads" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_yTknYE4BEeiSctixyM7vqA" name="/APISettings/HTTPClient/DisableConnectionPooling" type="XMLSchema:boolean" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_3fb9YE4DEeiSctixyM7vqA" name="/APISettings/HTTPClient/MaximumTotalConnections" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_3sh-ME4DEeiSctixyM7vqA" name="/APISettings/HTTPClient/MaximumTotalConnectionsPerHost" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_WZaiQE4EEeiSctixyM7vqA" name="/APISettings/HTTPClient/IdleConnectionTimeout" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_WhRdwE4EEeiSctixyM7vqA" name="/APISettings/HTTPClient/SocketTimeout" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_WmaccE4EEeiSctixyM7vqA" name="/APISettings/HTTPClient/ConnectionTimeout" type="XMLSchema:int" scaext:simpleValue="0" publicAccess="true" scalable="true"/>
+  <sca:property xmi:id="_MQdAwGKZEeyio7Slc1l0DA" name="/BUIConversion/AllowOrigin" type="XMLSchema:string" publicAccess="true" scalable="true"/>
+  <sca:component xmi:id="_g_POsIynEee6NeCV3xaibA" name="ComponentPolicyContractSearch" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_g_POsYynEee6NeCV3xaibA" processName="UDTCommon.MDM.PolicySearch"/>
+    <sca:service xmi:id="_hAB44IynEee6NeCV3xaibA" name="v1-contracts-searchpagesize">
+      <sca:interface.wsdl xmi:id="_hAB44YynEee6NeCV3xaibA" interface="http://xmlns.example.com/20170829064754PLT#wsdl.interface(v1-contracts-searchpagesize)" scaext:wsdlLocation="../Processes/unifieddesktop/MDM/PolicyContractSearch.bwp"/>
+    </sca:service>
+  </sca:component>
+  <sca:component xmi:id="_Ui17QIyuEee6NeCV3xaibA" name="ComponentGetContractbyContractNumber" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_Ui17QYyuEee6NeCV3xaibA" processName="UDTCommon.MDM.GetContractbyContractNumber"/>
+    <sca:service xmi:id="_UkMmIIyuEee6NeCV3xaibA" name="v1-contracts">
+      <sca:interface.wsdl xmi:id="_UkMmIYyuEee6NeCV3xaibA" interface="http://xmlns.example.com/20170829073636PLT#wsdl.interface(v1-contracts)" scaext:wsdlLocation="../Processes/unifieddesktop/MDM/GetContractbyContractNumber.bwp"/>
+    </sca:service>
+  </sca:component>
+  <sca:component xmi:id="_xOrqILfbEeebg6jP98OlMA" name="ComponentUpdateClientAddress" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_xOrqIbfbEeebg6jP98OlMA" processName="UDTCommon.UpdateClientAddress"/>
+    <sca:service xmi:id="_xOxwwLfbEeebg6jP98OlMA" name="updateclientaddress">
+      <sca:interface.wsdl xmi:id="_xOxwwbfbEeebg6jP98OlMA" interface="http://xmlns.example.com/20171019061350PLT#wsdl.interface(updateclientaddress)" scaext:wsdlLocation="../UDTProcesses/unifieddesktopcommon/UpdateClientAddress.bwp"/>
+    </sca:service>
+  </sca:component>
+  <sca:component xmi:id="_ooKbgMOoEeeuaMMup2YgMA" name="ComponentGetRelatedPolicies" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_ooKbgcOoEeeuaMMup2YgMA" processName="UDTCommon.GetRelatedPolicies"/>
+    <sca:service xmi:id="_ooKbgsOoEeeuaMMup2YgMA" name="getRelatedPolicies">
+      <sca:interface.wsdl xmi:id="_ooKbg8OoEeeuaMMup2YgMA" interface="http://xmlns.example.com/20171107054430PLT#wsdl.interface(getRelatedPolicies)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/GetRelatedPolicies.bwp"/>
+    </sca:service>
+  </sca:component>
+  <sca:component xmi:id="_bcoQMMUaEeeFWO6pwdnhHQ" name="ComponentContractByPartyId" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_bcoQMcUaEeeFWO6pwdnhHQ" processName="UDTCommon.MDM.ContractByPartyId"/>
+    <sca:service xmi:id="_bctIsMUaEeeFWO6pwdnhHQ" name="contractbypartyid">
+      <sca:interface.wsdl xmi:id="_bcyoQMUaEeeFWO6pwdnhHQ" interface="http://xmlns.example.com/20171109015135PLT#wsdl.interface(contractbypartyid)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/MDM/ContractByPartyId.bwp"/>
+    </sca:service>
+  </sca:component>
+  <sca:component xmi:id="_mIs0oMh4EeexlcbOgz7Lrg" name="ComponentCreateWorkItem" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_mIs0och4EeexlcbOgz7Lrg" processName="UDTCommon.WorkItem.CreateWorkItem"/>
+    <sca:service xmi:id="_mIziUMh4EeexlcbOgz7Lrg" name="createworkitem">
+      <sca:interface.wsdl xmi:id="_mI0wcMh4EeexlcbOgz7Lrg" interface="http://xmlns.example.com/20171113084313PLT#wsdl.interface(createworkitem)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/WorkItem/CreateWorkItem.bwp"/>
+    </sca:service>
+  </sca:component>
+  <sca:component xmi:id="_hpGJENTqEeeflZZxEa6j2g" name="ComponentGetLifeIVRData" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_hpGJEdTqEeeflZZxEa6j2g" processName="UDTCommon.GetLifeIVRData"/>
+    <sca:service xmi:id="_hpNd0NTqEeeflZZxEa6j2g" name="udt-api-v1-life-policy">
+      <sca:interface.wsdl xmi:id="_hpOr8NTqEeeflZZxEa6j2g" interface="http://xmlns.example.com/20171129044859PLT#wsdl.interface(udt-api-v1-life-policy)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/GetLifeIVRData.bwp"/>
+    </sca:service>
+  </sca:component>
+  <sca:component xmi:id="_i05fwAW8EeiULI75J35nWw" name="ComponentGetCallLogsHistory" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_i06t4AW8EeiULI75J35nWw" processName="UDTCommon.GetCallLogsHistory"/>
+    <sca:service xmi:id="_i1KlgAW8EeiULI75J35nWw" name="udt-api-v1-loghistory-policy">
+      <sca:interface.wsdl xmi:id="_i1UWgAW8EeiULI75J35nWw" interface="http://xmlns.example.com/20180130075316PLT#wsdl.interface(udt-api-v1-loghistory-policy)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/GetCallLogsHistory.bwp"/>
+    </sca:service>
+  </sca:component>
+  <sca:component xmi:id="_u3-asBiBEeixpIQXW1MgJg" name="ComponentGetAnnuityPolicyDetailsByDate" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_u3-asRiBEeixpIQXW1MgJg" processName="UDTCommon.GetAnnuityPolicyDetailsByDate"/>
+    <sca:service xmi:id="_u4JZ0BiBEeixpIQXW1MgJg" name="udt-api-v1-common-contract-date">
+      <sca:interface.wsdl xmi:id="_u4NEMBiBEeixpIQXW1MgJg" interface="http://xmlns.example.com/20180223051010PLT#wsdl.interface(udt-api-v1-common-contract-date)" scaext:wsdlLocation="../UDTCommonProcesses/UDTCommon/GetAnnuityPolicyDetailsByDate.bwp"/>
+    </sca:service>
+  </sca:component>
+  <sca:component xmi:id="_EghdsLnaEeyBkYNIxF2ftg" name="ComponentGetPolicyDetails" compositeext:version="1.0.0.qualifier">
+    <scaext:implementation xsi:type="BW:BWComponentImplementation" xmi:id="_EghdsbnaEeyBkYNIxF2ftg" processName="UDTCommon.GetPolicyDetails"/>
+    <sca:service xmi:id="_Egm9QLnaEeyBkYNIxF2ftg" name="PolicyDetails">
+      <sca:interface.wsdl xmi:id="_EgoLYLnaEeyBkYNIxF2ftg" interface="http://xmlns.example.com/20170922062659PLT#wsdl.interface(resource)"/>
+    </sca:service>
+  </sca:component>
+</sca:composite>

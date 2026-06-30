@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmlns:smtp="http://xsd.tns.tibco.com/bw/models/sharedresource/smtp" xmlns:subject="http://xsd.tns.tibco.com/trinity/models/identity/subject" xmi:id="_X-LVUdXOEeepLsrIps2KrA" name="UDTCommon.WorkItemSMTPResource" type="smtp:SmtpConfiguration">
+  <jndi:reference xmi:id="_X-dCINXOEeepLsrIps2KrA" key="identityJNDIName" type="subject:SubjectConfiguration" value=""/>
+  <jndi:configuration xsi:type="smtp:SmtpConfiguration" xmi:id="_X-dCIdXOEeepLsrIps2KrA">
+    <tcpDetails xmi:id="_X-eQQNXOEeepLsrIps2KrA" connectionTimeout="60000">
+      <substitutionBindings xmi:id="_WAX3gNZgEeepLsrIps2KrA" template="host" propName="/WorkItem/SmtpHost"/>
+      <substitutionBindings xmi:id="_YGgdkNZgEeepLsrIps2KrA" template="port" propName="/WorkItem/SmtpPort"/>
+      <substitutionBindings xmi:id="_hprAcNZhEeepLsrIps2KrA" template="soTimeout" propName="/WorkItem/SmtpTimeOut"/>
+    </tcpDetails>
+    <userCredentials xmi:id="_X-eQQdXOEeepLsrIps2KrA"/>
+  </jndi:configuration>
+</jndi:namedResource>

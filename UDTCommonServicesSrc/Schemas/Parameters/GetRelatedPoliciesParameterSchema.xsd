@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xs:schema xmlns:source="bw.rest" xmlns:tns="http://xmlns.example.com/GetRelatedPolicies/parameters" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://xmlns.example.com/GetRelatedPolicies/parameters">
+  <xs:element name="getrelatedpoliciesGetParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="partyid" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="0" name="sourcesystem" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="0" name="requestid" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="0" name="appname" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="0" name="username" type="xs:string"/>
+                <xs:element maxOccurs="1" minOccurs="1" name="contractNumber" type="xs:string"/>
+            </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getrelatedpoliciesPutParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="partyid" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="contractId" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getrelatedpoliciesPostParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="partyid" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="contractId" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getrelatedpoliciesDeleteParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="partyid" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="contractId" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getrelatedpoliciesPatchParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="partyid" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="contractId" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+    <xs:element name="getRelatedPoliciesGetParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="partyId" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="contractNumber" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="0" name="sourceSystem" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="0" name="requestID" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="0" name="appName" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="0" name="userName" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+    <xs:element name="getRelatedPoliciesPutParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="partyId" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="contractNumber" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+    <xs:element name="getRelatedPoliciesPostParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="partyId" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="contractNumber" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+    <xs:element name="getRelatedPoliciesDeleteParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="partyId" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="contractNumber" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+    <xs:element name="getRelatedPoliciesPatchParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" name="partyId" type="xs:string"/>
+        <xs:element maxOccurs="1" minOccurs="1" name="contractNumber" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,633 @@
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="PolicyBillingService" targetNamespace="http://tempuri.org/">
+  <wsdl:types>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts"/>
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums"/>
+      <xs:element name="GetBillDetails">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="policyNumber" nillable="true" type="xs:string"/>
+            <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="sourceSystem" nillable="true" type="q1:Source"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetBillDetailsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="GetBillDetailsResult" nillable="true" type="q2:BillDetails"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SuspendBill">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="policyNumber" nillable="true" type="xs:string"/>
+            <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" minOccurs="0" name="suspendType" type="q3:SuspendLapseTypeEnum"/>
+            <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="sourceSystem" nillable="true" type="q4:Source"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SuspendBillResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="SuspendBillResult" nillable="true" type="q5:ServiceMethodResponse"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateBillDetails">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="insuredBill" nillable="true" type="q6:BillDetails"/>
+            <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="sourceSystem" nillable="true" type="q7:Source"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateBillDetailsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="UpdateBillDetailsResult" nillable="true" type="q8:CalculatedBillDetails"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetBillQuotes">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="insuredBill" nillable="true" type="q9:BillQuoteDetails"/>
+            <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="sourceSystem" nillable="true" type="q10:Source"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetBillQuotesResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="GetBillQuotesResult" nillable="true" type="q11:CalculatedBillQuotes"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetAllBillQuotes">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="insuredBill" nillable="true" type="q12:BillQuoteDetails"/>
+            <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="sourceSystem" nillable="true" type="q13:Source"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetAllBillQuotesResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="GetAllBillQuotesResult" nillable="true" type="q14:BillAllQuotes"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateMode">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="insuredBill" nillable="true" type="q15:BillModeDetails"/>
+            <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="sourceSystem" nillable="true" type="q16:Source"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateModeResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" minOccurs="0" name="UpdateModeResult" nillable="true" type="q17:UpdateModeResponse"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/" attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/">
+      <xs:element name="anyType" nillable="true" type="xs:anyType"/>
+      <xs:element name="anyURI" nillable="true" type="xs:anyURI"/>
+      <xs:element name="base64Binary" nillable="true" type="xs:base64Binary"/>
+      <xs:element name="boolean" nillable="true" type="xs:boolean"/>
+      <xs:element name="byte" nillable="true" type="xs:byte"/>
+      <xs:element name="dateTime" nillable="true" type="xs:dateTime"/>
+      <xs:element name="decimal" nillable="true" type="xs:decimal"/>
+      <xs:element name="double" nillable="true" type="xs:double"/>
+      <xs:element name="float" nillable="true" type="xs:float"/>
+      <xs:element name="int" nillable="true" type="xs:int"/>
+      <xs:element name="long" nillable="true" type="xs:long"/>
+      <xs:element name="QName" nillable="true" type="xs:QName"/>
+      <xs:element name="short" nillable="true" type="xs:short"/>
+      <xs:element name="string" nillable="true" type="xs:string"/>
+      <xs:element name="unsignedByte" nillable="true" type="xs:unsignedByte"/>
+      <xs:element name="unsignedInt" nillable="true" type="xs:unsignedInt"/>
+      <xs:element name="unsignedLong" nillable="true" type="xs:unsignedLong"/>
+      <xs:element name="unsignedShort" nillable="true" type="xs:unsignedShort"/>
+      <xs:element name="char" nillable="true" type="tns:char"/>
+      <xs:simpleType name="char">
+        <xs:restriction base="xs:int"/>
+      </xs:simpleType>
+      <xs:element name="duration" nillable="true" type="tns:duration"/>
+      <xs:simpleType name="duration">
+        <xs:restriction base="xs:duration">
+          <xs:pattern value="\-?P(\d*D)?(T(\d*H)?(\d*M)?(\d*(\.\d*)?S)?)?"/>
+          <xs:minInclusive value="-P10675199DT2H48M5.4775808S"/>
+          <xs:maxInclusive value="P10675199DT2H48M5.4775807S"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="guid" nillable="true" type="tns:guid"/>
+      <xs:simpleType name="guid">
+        <xs:restriction base="xs:string">
+          <xs:pattern value="[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:attribute name="FactoryType" type="xs:QName"/>
+      <xs:attribute name="Id" type="xs:ID"/>
+      <xs:attribute name="Ref" type="xs:IDREF"/>
+    </xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts">
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums"/>
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays"/>
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/"/>
+      <xs:complexType name="Source">
+        <xs:sequence>
+          <xs:element name="SessionId" nillable="true" type="xs:string"/>
+          <xs:element name="SourceSystem" type="xs:int"/>
+          <xs:element name="UserId" nillable="true" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="Source" nillable="true" type="tns:Source"/>
+      <xs:complexType name="BillDetails">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ServiceMethodResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="AccountName" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string"/>
+              <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" minOccurs="0" name="AccountType" type="q1:BankAccountTypeEnum"/>
+              <xs:element minOccurs="0" name="BilledToDate" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="BillingAnniversary" type="xs:dateTime"/>
+              <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" minOccurs="0" name="BillingFrequency" type="q2:BillingFrequencyEnum"/>
+              <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" minOccurs="0" name="BillingMethod" type="q3:PaymentMethodEnum"/>
+              <xs:element minOccurs="0" name="ClientReferenceNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="EffectiveDate" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="GroupNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="InstallmentAmount" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="InstitutionName" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="InstitutionRoutingNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="InstitutionType" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="InsuredName" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="IsNewArrangement" type="xs:boolean"/>
+              <xs:element minOccurs="0" name="LevelOutlayValue" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ListBillNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="PacNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="PaidToDate" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="PolicyNumber" nillable="true" type="xs:string"/>
+              <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" minOccurs="0" name="PolicyStatus" type="q4:PolicyStatusEnum"/>
+              <xs:element minOccurs="0" name="ReferenceMessage" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ShouldDrawOnFirst" type="xs:boolean"/>
+              <xs:element minOccurs="0" name="ShouldSuppressRepayment" type="xs:boolean"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="BillDetails" nillable="true" type="tns:BillDetails"/>
+      <xs:complexType name="ServiceMethodResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+          <xs:element minOccurs="0" name="Success" type="xs:boolean"/>
+          <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Values" nillable="true" type="q5:ArrayOfKeyValueOfstringstring"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ServiceMethodResponse" nillable="true" type="tns:ServiceMethodResponse"/>
+      <xs:complexType name="ServiceFault">
+        <xs:sequence>
+          <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" minOccurs="0" name="Code" type="q6:ServiceFaultCodeEnum"/>
+          <xs:element minOccurs="0" name="Details" nillable="true" type="xs:string"/>
+          <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ServiceFault" nillable="true" type="tns:ServiceFault"/>
+      <xs:complexType name="CalculatedBillDetails">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ServiceMethodResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="CalculatedInstallmentAmount" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="NextDueDate" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="PolicyNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="PremiumBalance" type="xs:decimal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="CalculatedBillDetails" nillable="true" type="tns:CalculatedBillDetails"/>
+      <xs:complexType name="BillQuoteDetails">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ServiceMethodResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="BillingAnniversary" type="xs:dateTime"/>
+              <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" minOccurs="0" name="BillingFrequency" type="q7:BillingFrequencyEnum"/>
+              <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" minOccurs="0" name="BillingMethod" type="q8:PaymentMethodEnum"/>
+              <xs:element minOccurs="0" name="EffectiveDate" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="GroupNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="InstitutionType" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="IsNewArrangement" nillable="true" type="xs:boolean"/>
+              <xs:element minOccurs="0" name="ListBillNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="Override" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="PacNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="PolicyNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ReferenceMessage" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ShouldSuppressRepayment" type="xs:boolean"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="BillQuoteDetails" nillable="true" type="tns:BillQuoteDetails"/>
+      <xs:complexType name="CalculatedBillQuotes">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ServiceMethodResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="CalculatedInstallmentAmount" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="NextDueDate" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="PolicyNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="PremiumBalance" type="xs:decimal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="CalculatedBillQuotes" nillable="true" type="tns:CalculatedBillQuotes"/>
+      <xs:complexType name="BillAllQuotes">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string"/>
+          <xs:element minOccurs="0" name="PolicyInstallments" nillable="true" type="tns:ArrayOfPolicyInstallments"/>
+          <xs:element minOccurs="0" name="PolicyNumber" nillable="true" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="BillAllQuotes" nillable="true" type="tns:BillAllQuotes"/>
+      <xs:complexType name="ArrayOfPolicyInstallments">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="PolicyInstallments" nillable="true" type="tns:PolicyInstallments"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfPolicyInstallments" nillable="true" type="tns:ArrayOfPolicyInstallments"/>
+      <xs:complexType name="PolicyInstallments">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="BillingFrequency" type="ser:char"/>
+          <xs:element minOccurs="0" name="NextDueDate" type="xs:dateTime"/>
+          <xs:element minOccurs="0" name="PremiumBalanceAmt" type="xs:decimal"/>
+          <xs:element minOccurs="0" name="TotalPremiumInstallment" type="xs:decimal"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="PolicyInstallments" nillable="true" type="tns:PolicyInstallments"/>
+      <xs:complexType name="BillModeDetails">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ServiceMethodResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="AccountName" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string"/>
+              <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" minOccurs="0" name="AccountType" type="q9:BankAccountTypeEnum"/>
+              <xs:element minOccurs="0" name="BillingAnniversary" type="xs:dateTime"/>
+              <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" minOccurs="0" name="BillingFrequency" type="q10:BillingFrequencyEnum"/>
+              <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" minOccurs="0" name="BillingMethod" type="q11:PaymentMethodEnum"/>
+              <xs:element minOccurs="0" name="ClientReferenceNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="EffectiveDate" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="GroupNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="InstitutionRoutingNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="InstitutionType" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="IsNewArrangement" nillable="true" type="xs:boolean"/>
+              <xs:element minOccurs="0" name="ListBillNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="OverrideInd" nillable="true" type="xs:boolean"/>
+              <xs:element minOccurs="0" name="PacNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="PolicyNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ReferenceMessage" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="ShouldDrawOnFirst" type="xs:boolean"/>
+              <xs:element minOccurs="0" name="ShouldSuppressRepayment" type="xs:boolean"/>
+              <xs:element minOccurs="0" name="UserInitials" nillable="true" type="xs:string"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="BillModeDetails" nillable="true" type="tns:BillModeDetails"/>
+      <xs:complexType name="UpdateModeResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ServiceMethodResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="BankName" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="InstallPremium" type="xs:decimal"/>
+              <xs:element minOccurs="0" name="NextDueDate" type="xs:dateTime"/>
+              <xs:element minOccurs="0" name="PACNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="PolicyNumber" nillable="true" type="xs:string"/>
+              <xs:element minOccurs="0" name="PremiumBalance" type="xs:decimal"/>
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="UpdateModeResponse" nillable="true" type="tns:UpdateModeResponse"/>
+    </xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/Arrays" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+      <xs:complexType name="ArrayOfKeyValueOfstringstring">
+        <xs:annotation>
+          <xs:appinfo>
+            <IsDictionary xmlns="http://schemas.microsoft.com/2003/10/Serialization/">true</IsDictionary>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="KeyValueOfstringstring">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Key" nillable="true" type="xs:string"/>
+                <xs:element name="Value" nillable="true" type="xs:string"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfKeyValueOfstringstring" nillable="true" type="tns:ArrayOfKeyValueOfstringstring"/>
+    </xs:schema>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts.Enums">
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/"/>
+      <xs:simpleType name="BankAccountTypeEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Unknown"/>
+          <xs:enumeration value="Checking"/>
+          <xs:enumeration value="Saving"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="BankAccountTypeEnum" nillable="true" type="tns:BankAccountTypeEnum"/>
+      <xs:simpleType name="BillingFrequencyEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Y"/>
+          <xs:enumeration value="H"/>
+          <xs:enumeration value="Q"/>
+          <xs:enumeration value="M"/>
+          <xs:enumeration value="F"/>
+          <xs:enumeration value="S"/>
+          <xs:enumeration value="T"/>
+          <xs:enumeration value="W"/>
+          <xs:enumeration value="N"/>
+          <xs:enumeration value="V"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="BillingFrequencyEnum" nillable="true" type="tns:BillingFrequencyEnum"/>
+      <xs:simpleType name="PaymentMethodEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="A"/>
+          <xs:enumeration value="B"/>
+          <xs:enumeration value="D"/>
+          <xs:enumeration value="F"/>
+          <xs:enumeration value="G"/>
+          <xs:enumeration value="I"/>
+          <xs:enumeration value="M"/>
+          <xs:enumeration value="N"/>
+          <xs:enumeration value="P"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="PaymentMethodEnum" nillable="true" type="tns:PaymentMethodEnum"/>
+      <xs:simpleType name="PolicyStatusEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="PendingSurrender"/>
+          <xs:enumeration value="PendingClaim"/>
+          <xs:enumeration value="InForceClaim"/>
+          <xs:enumeration value="InForce"/>
+          <xs:enumeration value="OutOfForceClaim"/>
+          <xs:enumeration value="OutOfForce"/>
+          <xs:enumeration value="NotYetInForce"/>
+          <xs:enumeration value="Rejected"/>
+          <xs:enumeration value="Terminated"/>
+          <xs:enumeration value="LetLapse"/>
+          <xs:enumeration value="OverageTerminated"/>
+          <xs:enumeration value="Death"/>
+          <xs:enumeration value="Cancelled"/>
+          <xs:enumeration value="Surrender"/>
+          <xs:enumeration value="Lapse"/>
+          <xs:enumeration value="SuspendedLapse"/>
+          <xs:enumeration value="SuspMilitary"/>
+          <xs:enumeration value="SuspBillLapse"/>
+          <xs:enumeration value="TerminatedClaim"/>
+          <xs:enumeration value="SuspUnemployment"/>
+          <xs:enumeration value="UpwWaiver"/>
+          <xs:enumeration value="ExtendPlacement"/>
+          <xs:enumeration value="ReqNfoDeathClaim"/>
+          <xs:enumeration value="Maturity"/>
+          <xs:enumeration value="Expiry"/>
+          <xs:enumeration value="SurrenderByCompany"/>
+          <xs:enumeration value="NotYetInForceClaim"/>
+          <xs:enumeration value="ConvertToInsurance"/>
+          <xs:enumeration value="DummyPolicy"/>
+          <xs:enumeration value="ConversionDummy"/>
+          <xs:enumeration value="RetainedHistory"/>
+          <xs:enumeration value="RemovedPolicy"/>
+          <xs:enumeration value="UnknownStatus"/>
+          <xs:enumeration value="ReqNfo"/>
+          <xs:enumeration value="AdvancedSuspend"/>
+          <xs:enumeration value="Advanced"/>
+          <xs:enumeration value="Unknown"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="PolicyStatusEnum" nillable="true" type="tns:PolicyStatusEnum"/>
+      <xs:simpleType name="ServiceFaultCodeEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Error"/>
+          <xs:enumeration value="Exception"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="ServiceFaultCodeEnum" nillable="true" type="tns:ServiceFaultCodeEnum"/>
+      <xs:simpleType name="SuspendLapseTypeEnum">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="RequestInformation">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">65</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="SuspendBillLapse">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">66</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="DeathInformation">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">67</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="SuspendLapse">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">76</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="LetLapse">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">76</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="SuspendLapseTypeEnum" nillable="true" type="tns:SuspendLapseTypeEnum"/>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="IPolicyBilling_GetBillDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillDetails"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_GetBillDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillDetailsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_GetBillDetails_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q1="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" name="detail" element="q1:ServiceFault"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_SuspendBill_InputMessage">
+    <wsdl:part name="parameters" element="tns:SuspendBill"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_SuspendBill_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SuspendBillResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_SuspendBill_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q2="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" name="detail" element="q2:ServiceFault"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_UpdateBillDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBillDetails"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_UpdateBillDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBillDetailsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_UpdateBillDetails_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q3="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" name="detail" element="q3:ServiceFault"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_GetBillQuotes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillQuotes"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_GetBillQuotes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillQuotesResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_GetBillQuotes_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q4="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" name="detail" element="q4:ServiceFault"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_GetAllBillQuotes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllBillQuotes"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_GetAllBillQuotes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllBillQuotesResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_GetAllBillQuotes_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q5="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" name="detail" element="q5:ServiceFault"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_UpdateMode_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateMode"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_UpdateMode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateModeResponse"/>
+  </wsdl:message>
+  <wsdl:message name="IPolicyBilling_UpdateMode_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/Guardian.Core.Services.MainframeServiceLibrary.DataContracts" name="detail" element="q6:ServiceFault"/>
+  </wsdl:message>
+  <wsdl:portType name="IPolicyBilling">
+    <wsdl:operation name="GetBillDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPolicyBilling/GetBillDetails" message="tns:IPolicyBilling_GetBillDetails_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IPolicyBilling/GetBillDetailsResponse" message="tns:IPolicyBilling_GetBillDetails_OutputMessage"/>
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPolicyBilling/GetBillDetailsServiceFaultFault" name="ServiceFaultFault" message="tns:IPolicyBilling_GetBillDetails_ServiceFaultFault_FaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="SuspendBill">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPolicyBilling/SuspendBill" message="tns:IPolicyBilling_SuspendBill_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IPolicyBilling/SuspendBillResponse" message="tns:IPolicyBilling_SuspendBill_OutputMessage"/>
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPolicyBilling/SuspendBillServiceFaultFault" name="ServiceFaultFault" message="tns:IPolicyBilling_SuspendBill_ServiceFaultFault_FaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateBillDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPolicyBilling/UpdateBillDetails" message="tns:IPolicyBilling_UpdateBillDetails_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IPolicyBilling/UpdateBillDetailsResponse" message="tns:IPolicyBilling_UpdateBillDetails_OutputMessage"/>
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPolicyBilling/UpdateBillDetailsServiceFaultFault" name="ServiceFaultFault" message="tns:IPolicyBilling_UpdateBillDetails_ServiceFaultFault_FaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetBillQuotes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPolicyBilling/GetBillQuotes" message="tns:IPolicyBilling_GetBillQuotes_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IPolicyBilling/GetBillQuotesResponse" message="tns:IPolicyBilling_GetBillQuotes_OutputMessage"/>
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPolicyBilling/GetBillQuotesServiceFaultFault" name="ServiceFaultFault" message="tns:IPolicyBilling_GetBillQuotes_ServiceFaultFault_FaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBillQuotes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPolicyBilling/GetAllBillQuotes" message="tns:IPolicyBilling_GetAllBillQuotes_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IPolicyBilling/GetAllBillQuotesResponse" message="tns:IPolicyBilling_GetAllBillQuotes_OutputMessage"/>
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPolicyBilling/GetAllBillQuotesServiceFaultFault" name="ServiceFaultFault" message="tns:IPolicyBilling_GetAllBillQuotes_ServiceFaultFault_FaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPolicyBilling/UpdateMode" message="tns:IPolicyBilling_UpdateMode_InputMessage"/>
+      <wsdl:output wsaw:Action="http://tempuri.org/IPolicyBilling/UpdateModeResponse" message="tns:IPolicyBilling_UpdateMode_OutputMessage"/>
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPolicyBilling/UpdateModeServiceFaultFault" name="ServiceFaultFault" message="tns:IPolicyBilling_UpdateMode_ServiceFaultFault_FaultMessage"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PolicyBillingHttp" type="tns:IPolicyBilling">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetBillDetails">
+      <soap12:operation soapAction="http://tempuri.org/IPolicyBilling/GetBillDetails" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SuspendBill">
+      <soap12:operation soapAction="http://tempuri.org/IPolicyBilling/SuspendBill" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateBillDetails">
+      <soap12:operation soapAction="http://tempuri.org/IPolicyBilling/UpdateBillDetails" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetBillQuotes">
+      <soap12:operation soapAction="http://tempuri.org/IPolicyBilling/GetBillQuotes" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBillQuotes">
+      <soap12:operation soapAction="http://tempuri.org/IPolicyBilling/GetAllBillQuotes" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMode">
+      <soap12:operation soapAction="http://tempuri.org/IPolicyBilling/UpdateMode" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace=""/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PolicyBillingService">
+    <wsdl:port name="PolicyBillingHttp" binding="tns:PolicyBillingHttp">
+      <soap12:address location="http://gbtvmnetapp1s.guardianlifeonline.pri:81/PolicyBillingService.svc"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

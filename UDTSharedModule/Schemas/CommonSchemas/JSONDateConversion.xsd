@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/JSONDateConversion" xmlns:tns="http://www.example.org/JSONDateConversion" elementFormDefault="qualified">
+
+    <element name="JSONDateConversionInput"
+    	type="tns:JSONDateConversionInputType">
+    </element>
+    
+    <element name="JSONDateConversionOutput"
+    	type="tns:JSONDateConversionOutputType">
+    </element>
+
+    <complexType name="JSONDateConversionInputType">
+    	<sequence>
+    		<element name="JSONDateInput"
+    			type="tns:JSONDateInputType" maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="JSONDateInputType">
+    	<sequence>
+    		<element name="RequestId" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="FieldName" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="JSONDate" type="string" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="JSONDateConversionOutputType">
+    	<sequence>
+    		<element name="JSONDateOutput"
+    			type="tns:JSONDateOutputType" maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="JSONDateOutputType">
+    	<sequence>
+    		<element name="FieldName" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    		<element name="Date" type="date" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+</schema>

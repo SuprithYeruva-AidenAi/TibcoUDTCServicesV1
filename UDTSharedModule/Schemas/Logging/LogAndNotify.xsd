@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/LogAndNotify" xmlns:tns="http://www.example.org/LogAndNotify" elementFormDefault="qualified">
+
+
+    <element name="LogNotifyHeader" type="tns:LogNotifyHeader"></element>
+    
+    <complexType name="LogNotifyHeader">
+    	<sequence>
+    		<element name="RequestID" type="string" />
+    		<element name="SourceRequestID" type="string" />
+    		<element name="RequestType" type="string" />
+    		<element name="RequestName" type="string"></element>
+    		<element name="RequestRcvdDatTime" type="dateTime" />
+    		<element name="RequestApplication" type="string" />
+    		<element name="RequestUser" type="string" />
+    		<element name="LOB" type="string" />
+    		<element name="RequestMessage" type="string" />
+    		<element name="ResponseMessage" type="string" />
+    		<element name="RequestStatus" type="string" />
+    		<element name="ErrorCode" type="string" />
+    		<element name="LastUpdateDateTime" type="dateTime" />
+    		<element name="LastUpdateUser" type="string" />
+    		<element name="TargetSystemName" type="string"/>
+    		<element name="RequestDetailName" type="string"/>
+    		<element name="RequestDetailsLogLevel" type="string"/>
+    		<element name="Message" type="string"/>
+    		<element name="Exception" type="string"/>
+    		<element name="StackTrace" type="string"/>
+    		<element name="MachineName" type="string"/>
+    	</sequence>
+    </complexType>
+</schema>

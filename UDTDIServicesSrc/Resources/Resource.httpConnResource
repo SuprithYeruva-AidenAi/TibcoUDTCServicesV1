@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:httpconnector="http://xsd.tns.tibco.com/bw/models/sharedresource/httpconnector" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmi:id="_FemNcVTeEee6zu1ebh_ttQ" name="Resource" type="httpconnector:HttpConnectorConfiguration">
+  <jndi:configuration xsi:type="httpconnector:HttpConnectorConfiguration" xmi:id="_Fev-cFTeEee6zu1ebh_ttQ">
+    <substitutionBindings xmi:id="_Fev-cVTeEee6zu1ebh_ttQ" template="host" propName="BW.HOST.NAME"/>
+    <substitutionBindings xmi:id="_l5KVcKQpEeepA83P2I0OSg" template="port" propName="/ServerDetails/AppPort"/>
+  </jndi:configuration>
+</jndi:namedResource>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/AnnuityPartyResponse" xmlns:tns="http://www.example.org/AnnuityPartyResponse" elementFormDefault="qualified">
+
+    <element name="PartySubArray" type="tns:PartySubArrayType"></element>
+    
+    <complexType name="PartySubArrayType">
+    	<sequence>
+    		<element nillable="true" name="PartySubElements"
+    			type="tns:PartySubElementsType" maxOccurs="unbounded" minOccurs="0">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="PartySubElementsType">
+    	<sequence>
+    		<element nillable="true" name="taxID" type="string"
+    			maxOccurs="1" minOccurs="0">
+    		</element>
+    		<element nillable="true" name="name" type="string"
+    			maxOccurs="1" minOccurs="0">
+    		</element>
+    		<element nillable="true" name="phoneNumber" type="string"
+    			maxOccurs="1" minOccurs="0">
+    		</element>
+    		<element nillable="true" name="emailAddresses"
+    			type="tns:emailAddressesType" maxOccurs="unbounded"
+    			minOccurs="0">
+    		</element>
+    		<element nillable="true" name="age" type="integer"
+    			maxOccurs="1" minOccurs="0">
+    		</element>
+    		<element name="birthDate" type="long" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="associationSubType" type="string"
+    			maxOccurs="1" minOccurs="0" nillable="true">
+    		</element>
+    		<element name="effectiveStartDate" type="long" maxOccurs="1"
+    			minOccurs="0" nillable="true">
+    		</element>
+    		<element name="gender" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="emailAddressesType">
+    	<sequence>
+    		<element nillable="true" name="emailAddress" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element nillable="true" name="emailType" type="string" maxOccurs="1" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+</schema>

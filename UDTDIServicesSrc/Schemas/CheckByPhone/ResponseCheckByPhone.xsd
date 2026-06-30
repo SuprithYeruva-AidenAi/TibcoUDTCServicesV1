@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/ResponseCheckByPhone" xmlns:tns="http://www.example.org/ResponseCheckByPhone" elementFormDefault="qualified">
+
+    
+
+    <complexType name="statusType">
+    	<sequence>
+    		<element name="statusCode" type="string" maxOccurs="1" minOccurs="1"></element>
+    		<element name="statusMessage" type="string" maxOccurs="1" minOccurs="1"></element>
+    	</sequence>
+    </complexType>
+    
+
+    
+    <element name="cbpReturnData" type="tns:cbpReturnDataType"></element>
+    
+    <complexType name="cbpReturnDataType">
+    	<sequence>
+    		<element name="status" type="tns:statusType" maxOccurs="1" minOccurs="1"></element>
+    		<element name="cbpBankName" type="string" maxOccurs="1"
+    			minOccurs="1" nillable="true">
+    		</element>
+    		<element name="cbpReturnMessage" type="string" maxOccurs="1"
+    			minOccurs="1" nillable="true">
+    		</element>
+    	</sequence>
+    </complexType>
+</schema>

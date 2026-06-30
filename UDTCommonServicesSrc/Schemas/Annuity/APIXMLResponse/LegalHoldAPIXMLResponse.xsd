@@ -1,0 +1,14 @@
+<schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns="http://www.w3.org/2001/XMLSchema">
+  <element name="JSON">
+    <complexType>
+      <sequence>
+        <element maxOccurs="1" minOccurs="0" name="ContractNumber" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="LegalHoldStatus" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="LegalHoldReason" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="LegalHoldReasonDescription" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="LegalHoldType" type="string" nillable="true"/>
+      <element maxOccurs="1" minOccurs="0" name="LegalHoldTypeDescription" type="string" nillable="true"/>
+      </sequence>
+    </complexType>
+  </element>
+</schema>

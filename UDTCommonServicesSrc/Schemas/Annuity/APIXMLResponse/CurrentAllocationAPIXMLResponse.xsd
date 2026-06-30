@@ -1,0 +1,51 @@
+<schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="CurrentAllocation">
+  <element name="JSON">
+    <complexType>
+      <sequence>
+        <element name="JSON" maxOccurs="unbounded" minOccurs="0">
+          <complexType>
+            <sequence>
+
+            	<element name="FundID" type="int" maxOccurs="1"
+            		minOccurs="0" nillable="true">
+            	</element>
+            	<element name="ShortName" type="string" maxOccurs="1"
+            		minOccurs="0" nillable="true">
+            	</element>
+            	<element name="LongName" type="string" maxOccurs="1"
+            		minOccurs="0" nillable="true">
+            	</element>
+            	<element name="AssetClass" type="string" maxOccurs="1"
+            		minOccurs="0" nillable="true">
+            	</element>
+            	<element name="EffectiveStartDate" type="string"
+            		maxOccurs="1" minOccurs="0" nillable="true">
+            	</element>
+            	<element name="EffectiveEndDate" type="string"
+            		maxOccurs="1" minOccurs="0" nillable="true">
+            	</element>
+            	<element name="FundType" type="string" maxOccurs="1"
+            		minOccurs="0" nillable="true">
+            	</element>
+            	<element name="CurrentInterestRate" type="string"
+            		maxOccurs="1" minOccurs="0" nillable="true">
+            	</element>
+            	<element name="FixedFundSequence" type="string"
+            		maxOccurs="1" minOccurs="0" nillable="true">
+            	</element>
+            	<element name="TotalFundValue" type="string"
+            		maxOccurs="1" minOccurs="0" nillable="true">
+            	</element>
+            	<element name="NumberOfUnits" type="string"
+            		maxOccurs="1" minOccurs="0" nillable="true">
+            	</element>
+            	<element name="Percentage" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+            	<element name="RunningPercentage" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+            	<element name="ContractValue" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+            </sequence>
+          </complexType>
+        </element>
+      </sequence>
+    </complexType>
+  </element>
+</schema>

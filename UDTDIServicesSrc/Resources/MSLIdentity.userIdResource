@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmlns:sp="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/securityprovider" xmlns:subject="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/identity/subject" xmi:id="_9Y5oQWI8EeeZ7rBQy_7NoQ" name="MSLIdentity" type="subject:SubjectConfiguration">
+  <jndi:configuration xsi:type="sp:IdentitySecurityProvider" xmi:id="_9Y6PUGI8EeeZ7rBQy_7NoQ">
+    <configuration xsi:type="subject:SubjectConfiguration" xmi:id="_9Y6PUWI8EeeZ7rBQy_7NoQ">
+      <substitutionBindings xmi:id="_r9bxQK87EeeKEswRx4n6hw" template="username" propName="/MSL/UserName"/>
+      <substitutionBindings xmi:id="_ttQwIK87EeeKEswRx4n6hw" template="userpassword" propName="/MSL/Password"/>
+    </configuration>
+  </jndi:configuration>
+</jndi:namedResource>

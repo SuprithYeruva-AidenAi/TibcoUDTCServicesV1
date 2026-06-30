@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://tns.tibco.com/bw/json/1504608933079" elementFormDefault="qualified" targetNamespace="http://tns.tibco.com/bw/json/1504608933079" xmlns:Q1="http://www.example.org/relatedPolicies">
+    <import namespace="http://www.example.org/relatedPolicies" schemaLocation="../PolicyCommonSchemas/relatedPolicies.xsd"></import>
+    <complexType name="ResponseGetPartyByIdElementType">
+    <sequence>
+    	<element name="status" type="tns:statusType" maxOccurs="1"
+    		minOccurs="1">
+    	</element>
+    	<element maxOccurs="1" minOccurs="0" name="enterprisePartyId"
+    		type="integer" nillable="true"/>
+    	<element maxOccurs="1" minOccurs="0" name="partyType"
+    		type="string" nillable="true"/>
+    	<element maxOccurs="1" minOccurs="0" name="firstName"
+    		type="string" nillable="true"/>
+    	<element maxOccurs="1" minOccurs="0" name="lastName"
+    		type="string" nillable="true"/>
+    	<element maxOccurs="1" minOccurs="0" name="organizationName"
+    		type="string" nillable="true"/>
+    	<element maxOccurs="1" minOccurs="0" name="taxId" type="string" nillable="true"/>
+    	<element maxOccurs="1" minOccurs="0" name="dateOfBirth"
+    		type="string" nillable="true"/>
+    	<element name="relatedPolicies" type="Q1:relatedPoliciesType" maxOccurs="unbounded" minOccurs="0" nillable="true"></element>
+    </sequence>
+  </complexType>
+  <element name="ResponseGetPartyByIdElement" type="tns:ResponseGetPartyByIdElementType"/>
+
+  <complexType name="statusType">
+  	<sequence>
+  		<element name="statusCode" type="string" maxOccurs="1" minOccurs="1"></element>
+  		<element name="statusMessage" type="string" maxOccurs="1" minOccurs="1"></element>
+  	</sequence>
+  </complexType>
+</schema>

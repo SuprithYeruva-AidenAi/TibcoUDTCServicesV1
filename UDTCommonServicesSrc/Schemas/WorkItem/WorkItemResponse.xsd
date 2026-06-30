@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/WorkItemResponse" xmlns:tns="http://www.example.org/WorkItemResponse" elementFormDefault="qualified">
+
+    <element name="WorkItemResponse" type="tns:WorkItemResponseType" nillable="true"></element>
+    
+    <complexType name="WorkItemResponseType">
+    	<sequence>
+    		<element name="status" type="tns:statusType" maxOccurs="1"
+    			minOccurs="1">
+    		</element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="statusType">
+    	<sequence>
+    		<element name="statusCode" type="string" maxOccurs="1"
+    			minOccurs="1">
+    		</element>
+    		<element name="statusMessage" type="string" maxOccurs="1" minOccurs="1"></element>
+    	</sequence>
+    </complexType>
+</schema>

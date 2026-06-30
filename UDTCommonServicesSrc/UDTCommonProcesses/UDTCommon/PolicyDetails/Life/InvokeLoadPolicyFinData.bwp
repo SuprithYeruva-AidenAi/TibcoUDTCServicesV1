@@ -1,0 +1,987 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpws:process exitOnStandardFault="no"
+    name="UDTCommon.PolicyDetails.Life.InvokeLoadPolicyFinData"
+    suppressJoinFailure="yes"
+    targetNamespace="http://xmlns.example.com/20171025003851"
+    xmlns:bpws="http://docs.oasis-open.org/wsbpel/2.0/process/executable"
+    xmlns:info="http://www.tibco.com/bw/process/info"
+    xmlns:ns="http://www.tibco.com/pe/EngineTypes"
+    xmlns:ns0="http://www.example.com/namespaces/tns/1499242829144"
+    xmlns:ns1="http://www.example.com/namespaces/tns/1500463127158"
+    xmlns:ns10="http://www.example.org/LogHeader"
+    xmlns:ns2="http://xmlns.example.com/20170714083154PLT"
+    xmlns:ns3="http://glic.com/ilservice/loadpolicy"
+    xmlns:ns4="http://glic.com/ilservice/bulkDataTransfer"
+    xmlns:ns5="http://glic.com/ilservice/policyfin"
+    xmlns:ns6="http://www.example.org/LifePolicyDetails"
+    xmlns:ns7="http://www.tibco.com/pe/WriteToLogActivitySchema"
+    xmlns:ns8="http://www.example.org/PolicyDetails"
+    xmlns:ns9="http://www.example.org/GetPolicyStatus"
+    xmlns:sca="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+    xmlns:sca-bpel="http://docs.oasis-open.org/ns/opencsa/sca-bpel/200801"
+    xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"
+    xmlns:tibprop="http://ns.tibco.com/bw/property" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <tibex:Types>
+        <xs:schema attributeFormDefault="unqualified"
+            elementFormDefault="qualified"
+            targetNamespace="http://www.tibco.com/pe/EngineTypes"
+            xmlns:tns="http://www.tibco.com/pe/EngineTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="ErrorReport">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Class" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="OptionalErrorReport">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Class" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="FaultDetail">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ActivityName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0" name="Data" type="tns:anydata"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Msg" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="MsgCode" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessStack" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="StackTrace" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="FullClass" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="Class" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="ProcessContext">
+                <xs:sequence>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="JobId" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ApplicationName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="EngineName" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" name="ProcessInstanceId" type="xs:string"/>
+                    <xs:element
+                        block="extension restriction substitution"
+                        form="unqualified" minOccurs="0"
+                        name="CustomJobId" type="xs:string"/>
+                    <!--xs:element name="RestartedFromCheckpoint" form="unqualified" block="extension restriction substitution" type="xs:boolean"/-->
+                    <!--xs:element minOccurs="0" maxOccurs="unbounded" name="TrackingInfo" form="unqualified" block="extension restriction substitution" type="xs:string"/-->
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType block="extension restriction"
+                final="extension restriction" name="anydata">
+                <xs:sequence>
+                    <xs:any namespace="##any" processContents="lax"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="OptionalErrorReport" type="tns:OptionalErrorReport"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="ErrorReport" type="tns:ErrorReport"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="FaultDetail" type="tns:FaultDetail"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="ProcessContext" type="tns:ProcessContext"/>
+            <xs:element block="extension restriction substitution"
+                final="extension restriction" name="CorrelationValue" type="xs:string"/>
+        </xs:schema>
+        <schema attributeFormDefault="unqualified"
+            elementFormDefault="unqualified"
+            targetNamespace="http://schemas.tibco.com/bw/pe/plugin/5.0/exceptions"
+            version="" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.tibco.com/bw/pe/plugin/5.0/exceptions">
+            <complexType name="ActivityExceptionType">
+                <sequence>
+                    <element name="msg" type="string"/>
+                    <element minOccurs="0" name="msgCode" type="string"/>
+                </sequence>
+            </complexType>
+            <element name="ActivityException" type="tns:ActivityExceptionType"/>
+            <complexType name="ActivityTimedOutExceptionType">
+                <complexContent>
+                    <extension base="tns:ActivityExceptionType"/>
+                </complexContent>
+            </complexType>
+            <element name="ActivityTimedOutException" type="tns:ActivityTimedOutExceptionType"/>
+            <complexType name="DuplicateKeyExceptionType">
+                <complexContent>
+                    <extension base="tns:ActivityExceptionType">
+                        <sequence>
+                            <element name="duplicateKey" type="string"/>
+                            <element minOccurs="0" name="previousJobID" type="string"/>
+                        </sequence>
+                    </extension>
+                </complexContent>
+            </complexType>
+            <element name="DuplicateKeyException" type="tns:DuplicateKeyExceptionType"/>
+        </schema>
+        <xs:schema attributeFormDefault="unqualified"
+            elementFormDefault="qualified"
+            targetNamespace="http://ns.tibco.com/bw/property"
+            xmlns:tns="http://ns.tibco.com/bw/property" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+            <xs:simpleType name="password">
+                <xs:restriction base="xs:string"/>
+            </xs:simpleType>
+        </xs:schema>
+        <schema attributeFormDefault="unqualified"
+            elementFormDefault="unqualified"
+            targetNamespace="http://schemas.tibco.com/bw/plugins/http/5.0/httpExceptions"
+            xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://schemas.tibco.com/bw/plugins/http/5.0/httpExceptions">
+            <complexType name="StatusLineType">
+                <sequence>
+                    <element name="httpVersion" type="string"/>
+                    <element name="statusCode" type="integer"/>
+                    <element name="reasonPhrase" type="string"/>
+                </sequence>
+            </complexType>
+            <complexType name="HeadersType">
+                <sequence>
+                    <any maxOccurs="unbounded" minOccurs="0" processContents="lax"/>
+                </sequence>
+            </complexType>
+            <complexType name="HttpMessageType">
+                <sequence>
+                    <element name="headers" type="tns:HeadersType"/>
+                    <element minOccurs="0" name="binaryContent" type="base64Binary"/>
+                    <element minOccurs="0" name="asciiContent" type="string"/>
+                </sequence>
+            </complexType>
+            <complexType name="BaseExceptionType">
+                <sequence>
+                    <element form="unqualified" name="msg" type="string"/>
+                    <element form="unqualified" name="msgCode" type="string"/>
+                </sequence>
+            </complexType>
+            <complexType name="HttpExceptionType">
+                <complexContent>
+                    <extension base="tns:BaseExceptionType"/>
+                </complexContent>
+            </complexType>
+            <complexType name="HttpClientExceptionType">
+                <complexContent>
+                    <extension base="tns:HttpResponseExceptionType"/>
+                </complexContent>
+            </complexType>
+            <complexType name="HttpCommunicationExceptionType">
+                <complexContent>
+                    <extension base="tns:BaseExceptionType"/>
+                </complexContent>
+            </complexType>
+            <complexType name="HttpResponseExceptionType">
+                <complexContent>
+                    <extension base="tns:BaseExceptionType">
+                        <sequence>
+                            <element name="statusLine" type="tns:StatusLineType"/>
+                            <element minOccurs="0" name="httpMessage" type="tns:HttpMessageType"/>
+                        </sequence>
+                    </extension>
+                </complexContent>
+            </complexType>
+            <complexType name="HttpServerExceptionType">
+                <complexContent>
+                    <extension base="tns:HttpResponseExceptionType"/>
+                </complexContent>
+            </complexType>
+            <element name="HttpClientException" type="tns:HttpClientExceptionType"/>
+            <element name="HttpCommunicationException" type="tns:HttpCommunicationExceptionType"/>
+            <element name="HttpException" type="tns:HttpExceptionType"/>
+            <element name="HttpResponseException" type="tns:HttpResponseExceptionType"/>
+            <element name="HttpServerException" type="tns:HttpServerExceptionType"/>
+            <element name="ActivityTimedOutException" type="tns:BaseExceptionType"/>
+        </schema>
+        <wsdl:definitions
+            targetNamespace="http://xmlns.example.com/20170714083154PLT"
+            xmlns:plnk="http://docs.oasis-open.org/wsbpel/2.0/plnktype"
+            xmlns:ptyp="http://glic.com/ilservice/loadpolicy"
+            xmlns:ptyp2="http://glic.com/ilservice/bulkDataTransfer"
+            xmlns:ptyp3="http://glic.com/ilservice/policyfin"
+            xmlns:tns="http://xmlns.example.com/20170714083154PLT"
+            xmlns:vprop="http://docs.oasis-open.org/wsbpel/2.0/varprop"
+            xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <plnk:partnerLinkType name="partnerLinkType">
+                <plnk:role name="use" portType="ptyp3:LoadPolicyFinData"/>
+            </plnk:partnerLinkType>
+            <wsdl:import namespace="http://glic.com/ilservice/policyfin"/>
+        </wsdl:definitions>
+    </tibex:Types>
+    <tibex:ProcessInfo callable="true" createdBy="vyerram"
+        createdOn="Fri Jul 14 08:31:54 EDT 2017" description=""
+        extraErrorVars="false" modifiers="public"
+        productVersion="6.3.5 HF2 V28 2017-04-10" scalable="true"
+        singleton="true" stateless="false" type="IT"/>
+    <tibex:ProcessInterface context=""
+        input="{http://www.example.com/namespaces/tns/1499242829144}Input" output="{http://www.example.org/PolicyDetails}PolicyDetails">
+        <tibex:errorList>
+            <tibex:error
+                error="{http://www.example.com/namespaces/tns/1500463127158}FaultMessage" name="FaultMessage"/>
+        </tibex:errorList>
+    </tibex:ProcessInterface>
+    <tibex:ProcessTemplateConfigurations/>
+    <notation:Diagram measurementUnit="Pixel" type="BWProcess"
+        xmlns:bwnotation="http://tns.tibco.com/bw/runtime/BWNotation"
+        xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.2/notation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <children type="2001">
+            <children type="5001">
+                <element href="//0/@process"/>
+            </children>
+            <children type="3002">
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+                <element href="//0/@process"/>
+            </children>
+            <children type="3003">
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+                <element href="//0/@process"/>
+            </children>
+            <children type="3004">
+                <children type="4018">
+                    <children type="3018">
+                        <children type="4020">
+                            <children type="3020">
+                                <children type="4005">
+                                    <children type="3007">
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint x="132"
+                                    xsi:type="notation:Bounds" y="-26"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.1"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.1"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.1"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.1"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.1"/>
+                                    <layoutConstraint x="132"
+                                    xsi:type="notation:Bounds" y="246"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.2"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.2"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.2"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.2"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.2"/>
+                                    <layoutConstraint x="132"
+                                    xsi:type="notation:Bounds" y="71"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.3"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.3"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.3"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.3"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.3"/>
+                                    <layoutConstraint x="132"
+                                    xsi:type="notation:Bounds" y="141"/>
+                                    </children>
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@activity/@activities.4"/>
+                                    <layoutConstraint x="252"
+                                    xsi:type="notation:Bounds" y="198"/>
+                                    </children>
+                                    <styles xsi:type="notation:DrawerStyle"/>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@activity"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@activity"/>
+                                    <layoutConstraint height="448"
+                                    width="515" xsi:type="notation:Bounds"/>
+                                </children>
+                                <styles xsi:type="notation:SortingStyle"/>
+                                <styles xsi:type="notation:FilteringStyle"/>
+                                <element href="//0/@process/@activity"/>
+                            </children>
+                            <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                            <styles xsi:type="bwnotation:BackgroundStyle"/>
+                            <styles xsi:type="bwnotation:ResizingStyle"/>
+                            <element href="//0/@process/@activity"/>
+                            <layoutConstraint height="448" width="518" xsi:type="notation:Bounds"/>
+                        </children>
+                        <children type="4022">
+                            <children type="3022">
+                                <children type="4029">
+                                    <children type="3031">
+                                    <children type="4033">
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll"/>
+                                    <layoutConstraint
+                                    height="34" width="34"
+                                    xsi:type="notation:Bounds" y="68"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll"/>
+                                    </children>
+                                    <children type="3032">
+                                    <children type="4005">
+                                    <children type="3007">
+                                    <children type="4002">
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <children type="4017">
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles
+                                    lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll/@activity/@activity/@activities.0"/>
+                                    <layoutConstraint
+                                    x="22"
+                                    xsi:type="notation:Bounds" y="44"/>
+                                    </children>
+                                    <styles xsi:type="notation:DrawerStyle"/>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll/@activity/@activity"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles
+                                    backgroundColor="16777215"
+                                    gradientEndColor="50431"
+                                    gradientStartColor="16777215" xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll/@activity/@activity"/>
+                                    <layoutConstraint
+                                    height="168" width="417" xsi:type="notation:Bounds"/>
+                                    </children>
+                                    <styles xsi:type="notation:SortingStyle"/>
+                                    <styles xsi:type="notation:FilteringStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll"/>
+                                    </children>
+                                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                                    <element href="//0/@process/@activity/@faultHandlers/@catchAll"/>
+                                    <layoutConstraint xsi:type="notation:Bounds"/>
+                                </children>
+                                <styles xsi:type="notation:SortingStyle"/>
+                                <styles xsi:type="notation:FilteringStyle"/>
+                                <element href="//0/@process/@activity/@faultHandlers"/>
+                            </children>
+                            <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                            <styles xsi:type="bwnotation:BackgroundStyle"/>
+                            <styles xsi:type="bwnotation:ResizingStyle"/>
+                            <element href="//0/@process/@activity/@faultHandlers"/>
+                            <layoutConstraint height="200" width="424" xsi:type="notation:Bounds"/>
+                        </children>
+                        <styles xsi:type="notation:SortingStyle"/>
+                        <styles xsi:type="notation:FilteringStyle"/>
+                        <element href="//0/@process/@activity"/>
+                    </children>
+                    <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+                    <styles xsi:type="bwnotation:BackgroundStyle"/>
+                    <styles xsi:type="bwnotation:ResizingStyle"/>
+                    <element href="//0/@process/@activity"/>
+                    <layoutConstraint height="649" width="518" x="1"
+                        xsi:type="notation:Bounds" y="1"/>
+                </children>
+                <styles xsi:type="notation:SortingStyle"/>
+                <styles xsi:type="notation:FilteringStyle"/>
+                <element href="//0/@process"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ShapeStyle"/>
+            <element href="//0/@process"/>
+            <layoutConstraint height="701" width="860" xsi:type="notation:Bounds"/>
+        </children>
+        <styles xsi:type="notation:DiagramStyle"/>
+        <element href="//0"/>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.0"/>
+            <bendpoints points="[0, 25, 0, -72]$[0, 73, 0, -24]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.2"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.1"/>
+            <bendpoints points="[10, 25, -31, -72]$[31, 73, -10, -24]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.3"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.4" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.2"/>
+            <bendpoints
+                points="[25, 0, -95, -57]$[120, 0, 0, -57]$[120, 33, 0, -24]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+        <edges
+            source="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.4"
+            target="//@children.0/@children.3/@children.0/@children.0/@children.0/@children.0/@children.0/@children.0/@children.1" type="4006">
+            <children type="6002">
+                <layoutConstraint xsi:type="notation:Location" y="40"/>
+            </children>
+            <styles lineColor="0" xsi:type="notation:ConnectorStyle"/>
+            <styles xsi:type="notation:FontStyle"/>
+            <element href="//0/@process/@activity/@activity/@links/@children.3"/>
+            <bendpoints
+                points="[0, 25, 120, -78]$[0, 103, 120, 0]$[-95, 103, 25, 0]" xsi:type="notation:RelativeBendpoints"/>
+        </edges>
+    </notation:Diagram>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://www.example.com/namespaces/tns/1499242829144"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://www.example.com/namespaces/tns/1500463127158"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://www.example.org/LifePolicyDetails"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://www.example.org/PolicyDetails"/>
+    <bpws:import importType="http://www.w3.org/2001/XMLSchema" namespace="http://www.example.org/LogHeader"/>
+    <bpws:import importType="http://schemas.xmlsoap.org/wsdl/"
+        location="../../../../Service%20Descriptors/Life/ILSMWeb/loadPolicyFinData.wsdl" namespace="http://glic.com/ilservice/policyfin"/>
+    <bpws:partnerLinks>
+        <bpws:partnerLink name="LoadPolicyFinData"
+            partnerLinkType="ns2:partnerLinkType" partnerRole="use"
+            sca-bpel:ignore="true"
+            sca-bpel:reference="LoadPolicyFinData" sca-bpel:wiredByImpl="false">
+            <tibex:ReferenceBinding>
+                <tibex:binding>
+                    <bwbinding:BWBaseBinding
+                        xmlns:axis2="http://xsd.tns.tibco.com/bw/models/binding/soap/axis2"
+                        xmlns:bwbinding="http://tns.tibco.com/bw/model/core/bwbinding"
+                        xmlns:pt="http://glic.com/ilservice/policyfin"
+                        xmlns:sca="http://www.osoa.org/xmlns/sca/1.0"
+                        xmlns:scact="http://xsd.tns.tibco.com/amf/models/sca/componentType"
+                        xmlns:scaext="http://xsd.tns.tibco.com/amf/models/sca/extensions" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                        <referenceBinding name="LoadPolicyFinData" xsi:type="scact:Reference">
+                            <sca:interface.wsdl
+                                interface="http://glic.com/ilservice/policyfin#wsdl.interface(LoadPolicyFinData)" scaext:wsdlLocation="../../../../Service%20Descriptors/Life/ILSMWeb/loadPolicyFinData.wsdl"/>
+                            <scaext:binding
+                                locationURI="http://stpadm1t.nro.glic.com:2012/ILSMDev/ilws/loadPolicyFinData"
+                                modelVersion="1.2.0"
+                                name="SOAPReferenceBinding"
+                                portName="LoadPolicyFinDataSoap11"
+                                portTypeQName="pt:LoadPolicyFinData"
+                                portTypeWSDLLocation="platform:/resource/UDTCommonServicesSrc/Service%20Descriptors/Life/ILSMWeb/loadPolicyFinData.wsdl"
+                                serviceBindingQName="pt:LoadPolicyFinDataSoap11"
+                                serviceQName="pt:LoadPolicyFinDataService"
+                                transportBindingType="HTTP"
+                                wsdlLocation="platform:/resource/UDTCommonServicesSrc/Service%20Descriptors/Life/ILSMWeb/loadPolicyFinData.wsdl" xsi:type="axis2:SOAPReferenceBinding">
+                                <bindingType style="DOCUMENT"/>
+                                <operationConfiguration action="" operationName="UserAuth">
+                                    <bindingType style="DOCUMENT"/>
+                                    <messageConfiguration
+                                    description="UserAuthRequest"
+                                    messageQName="pt:UserAuthRequest" wsdlLocation="platform:/resource/UDTCommonServicesSrc/Service%20Descriptors/Life/ILSMWeb/loadPolicyFinData.wsdl">
+                                    <messagePartConfigurations
+                                    encoding="literal"
+                                    partElementName="pt:UserAuthRequest"
+                                    partName="UserAuthRequest" xsi:type="axis2:BodyPartConfiguration"/>
+                                    </messageConfiguration>
+                                    <messageConfiguration
+                                    description="UserAuthResponse"
+                                    messageDirection="OUTPUT"
+                                    messageQName="pt:UserAuthResponse" wsdlLocation="platform:/resource/UDTCommonServicesSrc/Service%20Descriptors/Life/ILSMWeb/loadPolicyFinData.wsdl">
+                                    <messagePartConfigurations
+                                    encoding="literal"
+                                    partElementName="pt:UserAuthResponse"
+                                    partName="UserAuthResponse" xsi:type="axis2:BodyPartConfiguration"/>
+                                    </messageConfiguration>
+                                    <context>
+                                    <inputMapping/>
+                                    <outputMapping direction="OUTPUT"/>
+                                    </context>
+                                </operationConfiguration>
+                                <operationConfiguration action="" operationName="TXLife">
+                                    <bindingType style="DOCUMENT"/>
+                                    <messageConfiguration
+                                    description="TXLifeRequest"
+                                    messageQName="pt:TXLifeRequest" wsdlLocation="platform:/resource/UDTCommonServicesSrc/Service%20Descriptors/Life/ILSMWeb/loadPolicyFinData.wsdl">
+                                    <messagePartConfigurations
+                                    encoding="literal"
+                                    partElementName="pt:TXLifeRequest"
+                                    partName="TXLifeRequest" xsi:type="axis2:BodyPartConfiguration"/>
+                                    </messageConfiguration>
+                                    <messageConfiguration
+                                    description="TXLifeResponse"
+                                    messageDirection="OUTPUT"
+                                    messageQName="pt:TXLifeResponse" wsdlLocation="platform:/resource/UDTCommonServicesSrc/Service%20Descriptors/Life/ILSMWeb/loadPolicyFinData.wsdl">
+                                    <messagePartConfigurations
+                                    encoding="literal"
+                                    partElementName="pt:TXLifeResponse"
+                                    partName="TXLifeResponse" xsi:type="axis2:BodyPartConfiguration"/>
+                                    </messageConfiguration>
+                                    <context>
+                                    <inputMapping/>
+                                    <outputMapping direction="OUTPUT"/>
+                                    </context>
+                                </operationConfiguration>
+                                <operationConfiguration action="" operationName="PolicyFinData">
+                                    <bindingType style="DOCUMENT"/>
+                                    <messageConfiguration
+                                    description="PolicyFinDataRequest"
+                                    messageQName="pt:PolicyFinDataRequest" wsdlLocation="platform:/resource/UDTCommonServicesSrc/Service%20Descriptors/Life/ILSMWeb/loadPolicyFinData.wsdl">
+                                    <messagePartConfigurations
+                                    encoding="literal"
+                                    partElementName="pt:PolicyFinDataRequest"
+                                    partName="PolicyFinDataRequest" xsi:type="axis2:BodyPartConfiguration"/>
+                                    </messageConfiguration>
+                                    <messageConfiguration
+                                    description="PolicyFinDataResponse"
+                                    messageDirection="OUTPUT"
+                                    messageQName="pt:PolicyFinDataResponse" wsdlLocation="platform:/resource/UDTCommonServicesSrc/Service%20Descriptors/Life/ILSMWeb/loadPolicyFinData.wsdl">
+                                    <messagePartConfigurations
+                                    encoding="literal"
+                                    partElementName="pt:PolicyFinDataResponse"
+                                    partName="PolicyFinDataResponse" xsi:type="axis2:BodyPartConfiguration"/>
+                                    </messageConfiguration>
+                                    <context>
+                                    <inputMapping/>
+                                    <outputMapping direction="OUTPUT"/>
+                                    </context>
+                                </operationConfiguration>
+                                <outboundConfiguration
+                                    httpClient="UDTCommon.HttpClientResourceLife" xsi:type="axis2:HttpTransportConfiguration"/>
+                            </scaext:binding>
+                            <scact:bindingAdjunct bindingName="SOAPReferenceBinding">
+                                <sca:property name="endpointURI" scaext:simpleValue="/Life/FinDataEndPoint"/>
+                            </scact:bindingAdjunct>
+                        </referenceBinding>
+                    </bwbinding:BWBaseBinding>
+                </tibex:binding>
+            </tibex:ReferenceBinding>
+        </bpws:partnerLink>
+    </bpws:partnerLinks>
+    <bpws:variables>
+        <bpws:variable element="ns:ProcessContext"
+            name="_processContext" sca-bpel:internal="true"/>
+        <bpws:variable element="ns0:Input" name="Start"
+            sca-bpel:internal="true" tibex:parameter="in"/>
+        <bpws:variable name="FaultName" sca-bpel:internal="true" type="xsd:string"/>
+        <bpws:variable element="ns:FaultDetail" name="FaultDetails" sca-bpel:internal="true"/>
+        <bpws:variable messageType="ns5:PolicyFinDataRequest"
+            name="GetLoadPolicyFinData-input" sca-bpel:internal="true"/>
+        <bpws:variable messageType="ns5:PolicyFinDataResponse"
+            name="GetLoadPolicyFinData" sca-bpel:internal="true"/>
+        <bpws:variable name="Password" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/ILSMPassword" type="tibprop:password"/>
+        <bpws:variable name="Username" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/ILSMUsername" type="xsd:string"/>
+        <bpws:variable name="RefGUID" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/TransRefGUID" type="xsd:string"/>
+        <bpws:variable name="TransType" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/TransType" type="xsd:string"/>
+        <bpws:variable name="TransTypetc" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/TransTypetc" type="xsd:int"/>
+        <bpws:variable name="ObjectType" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/ObjectType" type="xsd:string"/>
+        <bpws:variable name="ObjectTypetc" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/ObjectTypetc" type="xsd:int"/>
+        <bpws:variable name="PropName" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/PropertyName" type="xsd:string"/>
+        <bpws:variable name="PropValuetc" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/PropertyValuetc" type="xsd:int"/>
+        <bpws:variable name="TargetSystem" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Common/TargetSystem" type="xsd:string"/>
+        <bpws:variable name="Currency" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Common/CurrencyType" type="xsd:string"/>
+        <bpws:variable name="Percentage" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Common/PercentType" type="xsd:string"/>
+        <bpws:variable element="ns10:RequestDetailsHeader"
+            name="LogFinData-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns10:RequestDetailsHeader"
+            name="LogFinData" sca-bpel:internal="true"/>
+        <bpws:variable element="ns10:RequestDetailsHeader"
+            name="LoadFinDatatException-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns8:PolicyDetails" name="End-input"
+            sca-bpel:internal="true" tibex:parameter="out"/>
+        <bpws:variable name="FinDataTimeOut" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/FinDataTimeOut" type="xsd:int"/>
+        <bpws:variable name="Lcs" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/LCSAdminSystem" type="xsd:string"/>
+        <bpws:variable name="Unity" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/UnityAdminSystem" type="xsd:string"/>
+        <bpws:variable name="Leverage" sca-bpel:hotUpdate="false"
+            sca-bpel:privateProperty="true" sca-bpel:property="yes"
+            tibex:propertySource="/Life/LeverageAdminSystem" type="xsd:string"/>
+        <bpws:variable element="ns8:PolicyDetails"
+            name="MapFindata-input" sca-bpel:internal="true"/>
+        <bpws:variable element="ns8:PolicyDetails" name="MapFindata" sca-bpel:internal="true"/>
+    </bpws:variables>
+    <bpws:extensions>
+        <bpws:extension mustUnderstand="no" namespace="http://www.eclipse.org/gmf/runtime/1.0.2/notation"/>
+        <bpws:extension mustUnderstand="no" namespace="http://www.tibco.com/bw/process/info"/>
+        <bpws:extension mustUnderstand="no" namespace="http://docs.oasis-open.org/ns/opencsa/sca-bpel/200801"/>
+        <bpws:extension mustUnderstand="no" namespace="http://docs.oasis-open.org/ns/opencsa/sca/200912"/>
+        <bpws:extension mustUnderstand="no" namespace="http://ns.tibco.com/bw/property"/>
+        <bpws:extension mustUnderstand="no" namespace="http://www.tibco.com/bpel/2007/extensions"/>
+    </bpws:extensions>
+    <bpws:scope name="scope">
+        <bpws:faultHandlers>
+            <bpws:catchAll tibex:faultDetailsVar="FaultDetails"
+                tibex:faultNameVar="FaultName" tibex:xpdlId="9e0c6f06-53bf-4f5a-9ebb-aa9d0c5aac91">
+                <bpws:scope name="scope1">
+                    <bpws:flow name="flow1">
+                        <bpws:links/>
+                        <bpws:extensionActivity>
+                            <tibex:extActivity
+                                inputVariable="LoadFinDatatException-input"
+                                name="LoadFinDatatException"
+                                tibex:xpdlId="c7193477-1232-4ed4-8525-87ef15556741"
+                                type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                                <bpws:sources/>
+                                <tibex:inputBindings>
+                                    <tibex:inputBinding
+                                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;http://www.example.org/LogHeader&quot; xmlns:tns1=&quot;http://www.example.com/namespaces/tns/1499242829144&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;Start&quot;/>&lt;xsl:param name=&quot;FaultDetails&quot;/>&lt;xsl:template name=&quot;LoadFinDatatException-input&quot; match=&quot;/&quot;>&lt;tns:RequestDetailsHeader>&lt;tns:RequestDetailID>&lt;xsl:value-of select=&quot;''&quot;/>&lt;/tns:RequestDetailID>&lt;tns:RequestID>&lt;xsl:value-of select=&quot;$Start/tns1:RequestID&quot;/>&lt;/tns:RequestID>&lt;tns:TargetSystemName>&lt;xsl:value-of select=&quot;'ILSM'&quot;/>&lt;/tns:TargetSystemName>&lt;tns:RequestDetailName>&lt;xsl:value-of select=&quot;'Invoke ILSM LoadPolicyFinData Service'&quot;/>&lt;/tns:RequestDetailName>&lt;tns:RequestDetailsLogLevel>&lt;xsl:value-of select=&quot;'Failed'&quot;/>&lt;/tns:RequestDetailsLogLevel>&lt;tns:Message>&lt;xsl:value-of select=&quot;concat('Error in InvokeLoadPolicyFinData Process at Activity', $FaultDetails/ActivityName)&quot;/>&lt;/tns:Message>&lt;tns:Exception>&lt;xsl:value-of select=&quot;$FaultDetails/StackTrace&quot;/>&lt;/tns:Exception>&lt;tns:StackTrace>&lt;xsl:value-of select=&quot;$FaultDetails/StackTrace&quot;/>&lt;/tns:StackTrace>&lt;tns:MachineName>&lt;xsl:value-of select=&quot;bw:getHostName()&quot;/>&lt;/tns:MachineName>&lt;/tns:RequestDetailsHeader>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                                </tibex:inputBindings>
+                                <tibex:CallProcess
+                                    moduleRef="UDTSharedModule"
+                                    subProcessName="LoggingProcesses.LogErrorMsg" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                            </tibex:extActivity>
+                        </bpws:extensionActivity>
+                    </bpws:flow>
+                </bpws:scope>
+            </bpws:catchAll>
+        </bpws:faultHandlers>
+        <bpws:flow name="flow">
+            <bpws:links>
+                <bpws:link name="StartToCopy_1_Invoke" tibex:linkType="SUCCESS"/>
+                <bpws:link
+                    name="GetLoadPolicyFinDataToLogLoadPolicyShort" tibex:linkType="SUCCESS"/>
+                <bpws:link name="LogFinDataToMapper" tibex:linkType="SUCCESS"/>
+                <bpws:link name="MapFindataToEnd" tibex:linkType="SUCCESS"/>
+            </bpws:links>
+            <bpws:extensionActivity>
+                <tibex:receiveEvent createInstance="yes"
+                    eventTimeout="0" name="Start"
+                    tibex:xpdlId="fe77f61b-ebdf-4f8d-8f33-244fc06d53e8"
+                    variable="Start" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:sources>
+                        <bpws:source linkName="StartToCopy_1_Invoke">
+                            <tibex:DesignExpression/>
+                        </bpws:source>
+                    </bpws:sources>
+                    <tibex:eventSource>
+                        <tibex:StartEvent xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                    </tibex:eventSource>
+                </tibex:receiveEvent>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:activityExtension inputVariable="End-input"
+                    name="End"
+                    tibex:xpdlId="0e0d2bae-0f84-4c07-8197-96c31695dc2b" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="MapFindataToEnd"/>
+                    </bpws:targets>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:tns=&quot;http://www.example.org/PolicyDetails&quot; xmlns:tns1=&quot;http://www.example.org/LifePolicyDetails&quot; xmlns:tns2=&quot;http://www.example.org/TypeValue&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;MapFindata&quot;/>&lt;xsl:template name=&quot;End-input&quot; match=&quot;/&quot;>&lt;tns:PolicyDetails>&lt;xsl:if test=&quot;$MapFindata/tns:lineofBusiness&quot;>&lt;tns:lineofBusiness>&lt;xsl:copy-of select=&quot;$MapFindata/tns:lineofBusiness/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$MapFindata/tns:lineofBusiness&quot;/>&lt;/tns:lineofBusiness>&lt;/xsl:if>&lt;xsl:copy-of select=&quot;$MapFindata/tns:status&quot;/>&lt;tns:ilPolicyDetails>&lt;tns1:billing>&lt;xsl:if test=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:frequency&quot;>&lt;tns1:frequency>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:frequency/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:frequency&quot;/>&lt;/tns1:frequency>&lt;/xsl:if>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:modalPremium&quot;/>&lt;xsl:if test=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:paidToDate&quot;>&lt;tns1:paidToDate>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:paidToDate/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:paidToDate&quot;/>&lt;/tns1:paidToDate>&lt;/xsl:if>&lt;xsl:if test=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:billType&quot;>&lt;tns1:billType>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:billType/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:billType&quot;/>&lt;/tns1:billType>&lt;/xsl:if>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:loanRepaymentAmount&quot;/>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:EPUAPaymentLimit&quot;/>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:maxEPUAPriortoMEC&quot;/>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:optionQDeficiencyPremium&quot;/>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:suspenseAmounts&quot;/>&lt;xsl:if test=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:billLeadTime&quot;>&lt;tns1:billLeadTime>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:billLeadTime/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:billLeadTime&quot;/>&lt;/tns1:billLeadTime>&lt;/xsl:if>&lt;xsl:if test=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:effectiveDate&quot;>&lt;tns1:effectiveDate>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:effectiveDate/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:effectiveDate&quot;/>&lt;/tns1:effectiveDate>&lt;/xsl:if>&lt;xsl:if test=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:billedToDate&quot;>&lt;tns1:billedToDate>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:billedToDate/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:billedToDate&quot;/>&lt;/tns1:billedToDate>&lt;/xsl:if>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:billing/tns1:loanRePaymentBilledAmount&quot;/>&lt;/tns1:billing>&lt;tns1:funds>&lt;xsl:for-each select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:funds/tns1:fund&quot;>&lt;tns1:fund>&lt;xsl:if test=&quot;tns1:fundName&quot;>&lt;tns1:fundName>&lt;xsl:copy-of select=&quot;tns1:fundName/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns1:fundName&quot;/>&lt;/tns1:fundName>&lt;/xsl:if>&lt;xsl:for-each select=&quot;tns1:fundPercentage&quot;>&lt;tns1:fundPercentage>&lt;xsl:if test=&quot;tns2:type&quot;>&lt;tns2:type>&lt;xsl:copy-of select=&quot;tns2:type/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns2:type&quot;/>&lt;/tns2:type>&lt;/xsl:if>&lt;xsl:if test=&quot;tns2:value&quot;>&lt;tns2:value>&lt;xsl:copy-of select=&quot;tns2:value/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns2:value&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/tns1:fundPercentage>&lt;/xsl:for-each>&lt;xsl:if test=&quot;tns1:noOfUnits&quot;>&lt;tns1:noOfUnits>&lt;xsl:copy-of select=&quot;tns1:noOfUnits/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns1:noOfUnits&quot;/>&lt;/tns1:noOfUnits>&lt;/xsl:if>&lt;xsl:for-each select=&quot;tns1:unitValue&quot;>&lt;tns1:unitValue>&lt;xsl:if test=&quot;tns2:type&quot;>&lt;tns2:type>&lt;xsl:copy-of select=&quot;tns2:type/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns2:type&quot;/>&lt;/tns2:type>&lt;/xsl:if>&lt;xsl:if test=&quot;tns2:value&quot;>&lt;tns2:value>&lt;xsl:copy-of select=&quot;tns2:value/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns2:value&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/tns1:unitValue>&lt;/xsl:for-each>&lt;xsl:for-each select=&quot;tns1:fundValue&quot;>&lt;tns1:fundValue>&lt;xsl:if test=&quot;tns2:type&quot;>&lt;tns2:type>&lt;xsl:copy-of select=&quot;tns2:type/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns2:type&quot;/>&lt;/tns2:type>&lt;/xsl:if>&lt;xsl:if test=&quot;tns2:value&quot;>&lt;tns2:value>&lt;xsl:copy-of select=&quot;tns2:value/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;tns2:value&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/tns1:fundValue>&lt;/xsl:for-each>&lt;/tns1:fund>&lt;/xsl:for-each>&lt;tns1:totalFundValue>&lt;xsl:if test=&quot;$MapFindata/tns:ilPolicyDetails/tns1:policyValue/tns1:netCashSurrenderValue/tns2:type&quot;>&lt;tns2:type>&lt;xsl:copy-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:policyValue/tns1:netCashSurrenderValue/tns2:type/@xsi:nil&quot;/>&lt;xsl:value-of select=&quot;$MapFindata/tns:ilPolicyDetails/tns1:policyValue/tns1:netCashSurrenderValue/tns2:type&quot;/>&lt;/tns2:type>&lt;/xsl:if>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string($MapFindata/tns:ilPolicyDetails/tns1:policyValue/tns1:netCashSurrenderValue/tns2:value))>0&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;xsd:decimal($MapFindata/tns:ilPolicyDetails/tns1:policyValue/tns1:netCashSurrenderValue/tns2:value)&quot;/>&lt;/tns2:value>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:totalFundValue>&lt;/tns1:funds>&lt;/tns:ilPolicyDetails>&lt;/tns:PolicyDetails>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:config>
+                        <bwext:BWActivity
+                            activityTypeID="bw.internal.end"
+                            xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                            xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext"
+                            xmlns:internalactivities="http://ns.tibco.com/bw/core/internalactivity" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                            <activityConfig>
+                                <properties name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/core/internalactivity#//End"/>
+                                    <value xsi:type="internalactivities:End"/>
+                                </properties>
+                            </activityConfig>
+                        </bwext:BWActivity>
+                    </tibex:config>
+                </tibex:activityExtension>
+            </bpws:extensionActivity>
+            <bpws:invoke inputVariable="GetLoadPolicyFinData-input"
+                name="GetLoadPolicyFinData" operation="PolicyFinData"
+                outputVariable="GetLoadPolicyFinData"
+                partnerLink="LoadPolicyFinData"
+                portType="ns5:LoadPolicyFinData" tibex:xpdlId="b5fdaf48-d8fd-4a98-8061-3bf77182acd7">
+                <tibex:inputBinding expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tns="http://glic.com/ilservice/policyfin" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns1="http://www.example.com/namespaces/tns/1499242829144" version="2.0"&gt;&lt;xsl:param name="Password"/&gt;&lt;xsl:param name="Username"/&gt;&lt;xsl:param name="RefGUID"/&gt;&lt;xsl:param name="TransType"/&gt;&lt;xsl:param name="TransTypetc"/&gt;&lt;xsl:param name="ObjectType"/&gt;&lt;xsl:param name="ObjectTypetc"/&gt;&lt;xsl:param name="PropName"/&gt;&lt;xsl:param name="PropValuetc"/&gt;&lt;xsl:param name="Start"/&gt;&lt;xsl:template name="GetLoadPolicyFinData-input" match="/"&gt;&lt;tns:PolicyFinDataRequest&gt;&lt;PolicyFinDataRequest&gt;&lt;tns:PolicyFinDataRequest&gt;&lt;tns:TXLife&gt;&lt;tns:UserAuthRequest&gt;&lt;tns:UserLoginName&gt;&lt;xsl:value-of select="$Username"/&gt;&lt;/tns:UserLoginName&gt;&lt;tns:UserPswd&gt;&lt;xsl:value-of select="$Password"/&gt;&lt;/tns:UserPswd&gt;&lt;/tns:UserAuthRequest&gt;&lt;tns:TXLifeRequest&gt;&lt;tns:TransRefGUID&gt;&lt;xsl:value-of select="$RefGUID"/&gt;&lt;/tns:TransRefGUID&gt;&lt;tns:TransType&gt;&lt;xsl:attribute name="tc"&gt;&lt;xsl:value-of select="xsd:nonNegativeInteger($TransTypetc)"/&gt;&lt;/xsl:attribute&gt;&lt;xsl:value-of select="$TransType"/&gt;&lt;/tns:TransType&gt;&lt;tns:CriteriaExpression&gt;&lt;tns:Criteria&gt;&lt;tns:ObjectType&gt;&lt;xsl:attribute name="tc"&gt;&lt;xsl:value-of select="xsd:nonNegativeInteger($ObjectTypetc)"/&gt;&lt;/xsl:attribute&gt;&lt;xsl:value-of select="$ObjectType"/&gt;&lt;/tns:ObjectType&gt;&lt;tns:PropertyName&gt;&lt;xsl:value-of select="$PropName"/&gt;&lt;/tns:PropertyName&gt;&lt;tns:PropertyValue&gt;&lt;xsl:attribute name="tc"&gt;&lt;xsl:value-of select="xsd:nonNegativeInteger($PropValuetc)"/&gt;&lt;/xsl:attribute&gt;&lt;xsl:value-of select="$Start/tns1:PolicyNumber"/&gt;&lt;/tns:PropertyValue&gt;&lt;tns:Operation&gt;&lt;xsl:attribute name="tc"&gt;&lt;xsl:value-of select="1"/&gt;&lt;/xsl:attribute&gt;&lt;xsl:value-of select="'1'"/&gt;&lt;/tns:Operation&gt;&lt;/tns:Criteria&gt;&lt;/tns:CriteriaExpression&gt;&lt;/tns:TXLifeRequest&gt;&lt;tns:OLifEExtension&gt;&lt;xsl:attribute name="VendorCode"&gt;&lt;xsl:value-of select="''"/&gt;&lt;/xsl:attribute&gt;&lt;/tns:OLifEExtension&gt;&lt;/tns:TXLife&gt;&lt;/tns:PolicyFinDataRequest&gt;&lt;/PolicyFinDataRequest&gt;&lt;/tns:PolicyFinDataRequest&gt;&lt;/xsl:template&gt;&lt;/xsl:stylesheet&gt;</tibex:inputBinding>
+                <tibex:inputBindings>
+                    <tibex:partBinding
+                        expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;http://glic.com/ilservice/policyfin&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:tns1=&quot;http://www.example.com/namespaces/tns/1499242829144&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;Password&quot;/>&#xa;    &lt;xsl:param name=&quot;Username&quot;/>&#xa;    &lt;xsl:param name=&quot;RefGUID&quot;/>&#xa;    &lt;xsl:param name=&quot;TransType&quot;/>&#xa;    &lt;xsl:param name=&quot;TransTypetc&quot;/>&#xa;    &lt;xsl:param name=&quot;ObjectType&quot;/>&#xa;    &lt;xsl:param name=&quot;ObjectTypetc&quot;/>&#xa;    &lt;xsl:param name=&quot;PropName&quot;/>&#xa;    &lt;xsl:param name=&quot;PropValuetc&quot;/>&#xa;    &lt;xsl:param name=&quot;Start&quot;/>&#xa;    &lt;xsl:template name=&quot;GetLoadPolicyFinData-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns:PolicyFinDataRequest>&#xa;            &lt;tns:TXLife>&#xa;                &lt;tns:UserAuthRequest>&#xa;                    &lt;tns:UserLoginName>&#xa;                        &lt;xsl:value-of select=&quot;$Username&quot;/>&#xa;                    &lt;/tns:UserLoginName>&#xa;                    &lt;tns:UserPswd>&#xa;                        &lt;xsl:value-of select=&quot;$Password&quot;/>&#xa;                    &lt;/tns:UserPswd>&#xa;                &lt;/tns:UserAuthRequest>&#xa;                &lt;tns:TXLifeRequest>&#xa;                    &lt;tns:TransRefGUID>&#xa;                        &lt;xsl:value-of select=&quot;$RefGUID&quot;/>&#xa;                    &lt;/tns:TransRefGUID>&#xa;                    &lt;tns:TransType>&#xa;                        &lt;xsl:attribute name=&quot;tc&quot;>&#xa;                            &lt;xsl:value-of select=&quot;xsd:nonNegativeInteger($TransTypetc)&quot;/>&#xa;                        &lt;/xsl:attribute>&#xa;                        &lt;xsl:value-of select=&quot;$TransType&quot;/>&#xa;                    &lt;/tns:TransType>&#xa;                    &lt;tns:CriteriaExpression>&#xa;                        &lt;tns:Criteria>&#xa;                            &lt;tns:ObjectType>&#xa;                                &lt;xsl:attribute name=&quot;tc&quot;>&#xa;                                    &lt;xsl:value-of select=&quot;xsd:nonNegativeInteger($ObjectTypetc)&quot;/>&#xa;                                &lt;/xsl:attribute>&#xa;                                &lt;xsl:value-of select=&quot;$ObjectType&quot;/>&#xa;                            &lt;/tns:ObjectType>&#xa;                            &lt;tns:PropertyName>&#xa;                                &lt;xsl:value-of select=&quot;$PropName&quot;/>&#xa;                            &lt;/tns:PropertyName>&#xa;                            &lt;tns:PropertyValue>&#xa;                                &lt;xsl:attribute name=&quot;tc&quot;>&#xa;                                    &lt;xsl:value-of select=&quot;xsd:nonNegativeInteger($PropValuetc)&quot;/>&#xa;                                &lt;/xsl:attribute>&#xa;                                &lt;xsl:value-of select=&quot;$Start/tns1:PolicyNumber&quot;/>&#xa;                            &lt;/tns:PropertyValue>&#xa;                            &lt;tns:Operation>&#xa;                                &lt;xsl:attribute name=&quot;tc&quot;>&#xa;                                    &lt;xsl:value-of select=&quot;1&quot;/>&#xa;                                &lt;/xsl:attribute>&#xa;                                &lt;xsl:value-of select=&quot;'1'&quot;/>&#xa;                            &lt;/tns:Operation>&#xa;                        &lt;/tns:Criteria>&#xa;                    &lt;/tns:CriteriaExpression>&#xa;                &lt;/tns:TXLifeRequest>&#xa;                &lt;tns:OLifEExtension>&#xa;                    &lt;xsl:attribute name=&quot;VendorCode&quot;>&#xa;                        &lt;xsl:value-of select=&quot;''&quot;/>&#xa;                    &lt;/xsl:attribute>&#xa;                &lt;/tns:OLifEExtension>&#xa;            &lt;/tns:TXLife>&#xa;        &lt;/tns:PolicyFinDataRequest>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                </tibex:inputBindings>
+                <bpws:targets>
+                    <bpws:target linkName="StartToCopy_1_Invoke"/>
+                </bpws:targets>
+                <bpws:sources>
+                    <bpws:source linkName="GetLoadPolicyFinDataToLogLoadPolicyShort"/>
+                </bpws:sources>
+                <bpws:correlations/>
+            </bpws:invoke>
+            <bpws:extensionActivity>
+                <tibex:extActivity inputVariable="LogFinData-input"
+                    name="LogFinData" outputVariable="LogFinData"
+                    tibex:xpdlId="79a1a2db-297b-4dd7-aa1c-a687676fa2b3"
+                    type="bw.generalactivities.callprocess" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="GetLoadPolicyFinDataToLogLoadPolicyShort"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="LogFinDataToMapper"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns1=&quot;http://www.example.org/LogHeader&quot; xmlns:tns=&quot;http://www.example.com/namespaces/tns/1499242829144&quot; xmlns:bw=&quot;http://www.tibco.com/bw/xpath/bw-custom-functions&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;Start&quot;/>&lt;xsl:template name=&quot;LogFinData-input&quot; match=&quot;/&quot;>&lt;tns1:RequestDetailsHeader>&lt;tns1:RequestDetailID>&lt;xsl:value-of select=&quot;''&quot;/>&lt;/tns1:RequestDetailID>&lt;tns1:RequestID>&lt;xsl:value-of select=&quot;$Start/tns:RequestID&quot;/>&lt;/tns1:RequestID>&lt;tns1:TargetSystemName>&lt;xsl:value-of select=&quot;'ILSM'&quot;/>&lt;/tns1:TargetSystemName>&lt;tns1:RequestDetailName>&lt;xsl:value-of select=&quot;'Invoke ILSM LoadPolicyFinData Service'&quot;/>&lt;/tns1:RequestDetailName>&lt;tns1:RequestDetailsLogLevel>&lt;xsl:value-of select=&quot;'Passed'&quot;/>&lt;/tns1:RequestDetailsLogLevel>&lt;tns1:Message>&lt;xsl:value-of select=&quot;'ILSM LoadPolicyFinData Service has been Responded Successfully'&quot;/>&lt;/tns1:Message>&lt;tns1:Exception>&lt;xsl:value-of select=&quot;''&quot;/>&lt;/tns1:Exception>&lt;tns1:StackTrace>&lt;xsl:value-of select=&quot;''&quot;/>&lt;/tns1:StackTrace>&lt;tns1:MachineName>&lt;xsl:value-of select=&quot;bw:getHostName()&quot;/>&lt;/tns1:MachineName>&lt;/tns1:RequestDetailsHeader>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:CallProcess moduleRef="UDTSharedModule"
+                        subProcessName="LoggingProcesses.LogMsg" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions"/>
+                </tibex:extActivity>
+            </bpws:extensionActivity>
+            <bpws:extensionActivity>
+                <tibex:activityExtension
+                    expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;http://www.example.org/PolicyDetails&quot; xmlns:tns1=&quot;http://www.example.org/LifePolicyDetails&quot; xmlns:tns2=&quot;http://www.example.org/TypeValue&quot; xmlns:ns=&quot;http://glic.com/ilservice/policyfin&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:tns3=&quot;http://www.example.com/namespaces/tns/1499242829144&quot; xmlns:tib=&quot;http://www.tibco.com/bw/xslt/custom-functions&quot; version=&quot;2.0&quot;>&#xa;    &lt;xsl:param name=&quot;Currency&quot;/>&#xa;    &lt;xsl:param name=&quot;GetLoadPolicyFinData&quot;/>&#xa;    &lt;xsl:param name=&quot;Percentage&quot;/>&#xa;    &lt;xsl:param name=&quot;Lcs&quot;/>&#xa;    &lt;xsl:param name=&quot;Leverage&quot;/>&#xa;    &lt;xsl:param name=&quot;Start&quot;/>&#xa;    &lt;xsl:param name=&quot;Unity&quot;/>&#xa;    &lt;xsl:template name=&quot;MapFindata-input&quot; match=&quot;/&quot;>&#xa;        &lt;tns:PolicyDetails>&#xa;            &lt;tns:lineofBusiness>&#xa;                &lt;xsl:value-of select=&quot;'IL'&quot;/>&#xa;            &lt;/tns:lineofBusiness>&#xa;            &lt;tns:status>&#xa;                &lt;tns:statusCode>&#xa;                    &lt;xsl:value-of select=&quot;'0'&quot;/>&#xa;                &lt;/tns:statusCode>&#xa;                &lt;tns:statusMessage>&#xa;                    &lt;xsl:value-of select=&quot;'Success'&quot;/>&#xa;                &lt;/tns:statusMessage>&#xa;            &lt;/tns:status>&#xa;            &lt;xsl:choose>&#xa;                &lt;xsl:when test=&quot;upper-case($Start/tns3:adminSystem)=$Lcs&quot;>&#xa;                    &lt;tns:ilPolicyDetails>&#xa;                        &lt;tns1:policyValue>&#xa;                            &lt;tns1:netCashSurrenderValue>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;xsl:choose>&#xa;                                    &lt;xsl:when test=&quot;sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)=xsd:decimal(0) and string-length(xsd:string(sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)))>0&quot;>&#xa;                                        &lt;tns2:value>&#xa;                                            &lt;xsl:value-of select=&quot;xsd:decimal(0)&quot;/>&#xa;                                        &lt;/tns2:value>&#xa;                                    &lt;/xsl:when>&#xa;                                    &lt;xsl:when test=&quot;sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)>0.0 or sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&amp;lt;0.0&quot;>&#xa;                                        &lt;tns2:value>&#xa;                                            &lt;xsl:value-of select=&quot;sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&quot;/>&#xa;                                        &lt;/tns2:value>&#xa;                                    &lt;/xsl:when>&#xa;                                    &lt;xsl:otherwise>&#xa;                                        &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                    &lt;/xsl:otherwise>&#xa;                                &lt;/xsl:choose>&#xa;                            &lt;/tns1:netCashSurrenderValue>&#xa;                        &lt;/tns1:policyValue>&#xa;                        &lt;tns1:billing>&#xa;                            &lt;tns1:loanRepaymentAmount>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;xsl:choose>&#xa;                                    &lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt))=0&quot;>&#xa;                                        &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                    &lt;/xsl:when>&#xa;                                    &lt;xsl:otherwise>&#xa;                                        &lt;xsl:if test=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;>&#xa;                                            &lt;tns2:value>&#xa;                                                &lt;xsl:value-of select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;/>&#xa;                                            &lt;/tns2:value>&#xa;                                        &lt;/xsl:if>&#xa;                                    &lt;/xsl:otherwise>&#xa;                                &lt;/xsl:choose>&#xa;                            &lt;/tns1:loanRepaymentAmount>&#xa;                            &lt;tns1:EPUAPaymentLimit>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;xsl:choose>&#xa;                                    &lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxContractualAmt))=0&quot;>&#xa;                                        &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                    &lt;/xsl:when>&#xa;                                    &lt;xsl:otherwise>&#xa;                                        &lt;xsl:if test=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxContractualAmt&quot;>&#xa;                                            &lt;tns2:value>&#xa;                                                &lt;xsl:value-of select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxContractualAmt&quot;/>&#xa;                                            &lt;/tns2:value>&#xa;                                        &lt;/xsl:if>&#xa;                                    &lt;/xsl:otherwise>&#xa;                                &lt;/xsl:choose>&#xa;                            &lt;/tns1:EPUAPaymentLimit>&#xa;                            &lt;tns1:maxEPUAPriortoMEC>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;xsl:choose>&#xa;                                    &lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxBeforeMECAmt))=0&quot;>&#xa;                                        &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                    &lt;/xsl:when>&#xa;                                    &lt;xsl:otherwise>&#xa;                                        &lt;xsl:if test=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxBeforeMECAmt&quot;>&#xa;                                            &lt;tns2:value>&#xa;                                                &lt;xsl:value-of select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxBeforeMECAmt&quot;/>&#xa;                                            &lt;/tns2:value>&#xa;                                        &lt;/xsl:if>&#xa;                                    &lt;/xsl:otherwise>&#xa;                                &lt;/xsl:choose>&#xa;                            &lt;/tns1:maxEPUAPriortoMEC>&#xa;                            &lt;xsl:for-each select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Policy/ns:OLifEExtension[1]/SuspenseAmts&quot;>&#xa;                                &lt;tns1:suspenseAmounts>&#xa;                                    &lt;tns1:suspenseAmount>&#xa;                                        &lt;tns2:type>&#xa;                                            &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                        &lt;/tns2:type>&#xa;                                        &lt;xsl:choose>&#xa;                                            &lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmt))=0&quot;>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/xsl:when>&#xa;                                            &lt;xsl:otherwise>&#xa;                                                &lt;xsl:if test=&quot;SuspenseAmt&quot;>&#xa;                                                    &lt;tns2:value>&#xa;                                                        &lt;xsl:value-of select=&quot;SuspenseAmt&quot;/>&#xa;                                                    &lt;/tns2:value>&#xa;                                                &lt;/xsl:if>&#xa;                                            &lt;/xsl:otherwise>&#xa;                                        &lt;/xsl:choose>&#xa;                                    &lt;/tns1:suspenseAmount>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmtDate))=0&quot;>&#xa;                                            &lt;tns1:suspenseDate xsi:nil=&quot;true&quot;/>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;xsl:if test=&quot;SuspenseAmtDate&quot;>&#xa;                                                &lt;tns1:suspenseDate>&#xa;                                                    &lt;xsl:value-of select=&quot;SuspenseAmtDate&quot;/>&#xa;                                                &lt;/tns1:suspenseDate>&#xa;                                            &lt;/xsl:if>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                &lt;/tns1:suspenseAmounts>&#xa;                            &lt;/xsl:for-each>&#xa;                            &lt;tns1:billLeadTime xsi:nil=&quot;true&quot;/>&#xa;                            &lt;tns1:effectiveDate xsi:nil=&quot;true&quot;/>&#xa;                            &lt;tns1:billedToDate xsi:nil=&quot;true&quot;/>&#xa;                            &lt;tns1:loanRePaymentBilledAmount>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                            &lt;/tns1:loanRePaymentBilledAmount>&#xa;                        &lt;/tns1:billing>&#xa;                        &lt;tns1:funds>&#xa;                            &lt;xsl:for-each select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount&quot;>&#xa;                                &lt;tns1:fund>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(ns:ProductFullName)=0&quot;>&#xa;                                            &lt;tns1:fundName xsi:nil=&quot;true&quot;/>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;xsl:if test=&quot;ns:ProductFullName&quot;>&#xa;                                                &lt;tns1:fundName>&#xa;                                                    &lt;xsl:value-of select=&quot;ns:ProductFullName&quot;/>&#xa;                                                &lt;/tns1:fundName>&#xa;                                            &lt;/xsl:if>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                    &lt;tns1:fundPercentage>&#xa;                                        &lt;tns2:type>&#xa;                                            &lt;xsl:value-of select=&quot;$Percentage&quot;/>&#xa;                                        &lt;/tns2:type>&#xa;                                        &lt;xsl:choose>&#xa;                                            &lt;xsl:when test=&quot;number(ns:AllocPercent) or ns:AllocPercent='0'&quot;>&#xa;                                                &lt;tns2:value>&#xa;                                                    &lt;xsl:value-of select=&quot;xsd:decimal(ns:AllocPercent)&quot;/>&#xa;                                                &lt;/tns2:value>&#xa;                                            &lt;/xsl:when>&#xa;                                            &lt;xsl:otherwise>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/xsl:otherwise>&#xa;                                        &lt;/xsl:choose>&#xa;                                    &lt;/tns1:fundPercentage>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(ns:CurrNumberUnits)=0&quot;>&#xa;                                            &lt;tns1:noOfUnits xsi:nil=&quot;true&quot;/>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;xsl:if test=&quot;ns:CurrNumberUnits&quot;>&#xa;                                                &lt;tns1:noOfUnits>&#xa;                                                    &lt;xsl:value-of select=&quot;ns:CurrNumberUnits&quot;/>&#xa;                                                &lt;/tns1:noOfUnits>&#xa;                                            &lt;/xsl:if>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(xsd:string(ns:UnitValue))>0&quot;>&#xa;                                            &lt;tns1:unitValue>&#xa;                                                &lt;tns2:type>&#xa;                                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                                &lt;/tns2:type>&#xa;                                                &lt;xsl:if test=&quot;ns:UnitValue&quot;>&#xa;                                                    &lt;tns2:value>&#xa;                                                        &lt;xsl:value-of select=&quot;ns:UnitValue&quot;/>&#xa;                                                    &lt;/tns2:value>&#xa;                                                &lt;/xsl:if>&#xa;                                            &lt;/tns1:unitValue>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;tns1:unitValue>&#xa;                                                &lt;tns2:type>&#xa;                                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                                &lt;/tns2:type>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/tns1:unitValue>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                    &lt;tns1:fundValue>&#xa;                                        &lt;tns2:type>&#xa;                                            &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                        &lt;/tns2:type>&#xa;                                        &lt;xsl:choose>&#xa;                                            &lt;xsl:when test=&quot;string-length(xsd:string(ns:TotValue))>0&quot;>&#xa;                                                &lt;xsl:if test=&quot;ns:TotValue&quot;>&#xa;                                                    &lt;tns2:value>&#xa;                                                        &lt;xsl:value-of select=&quot;ns:TotValue&quot;/>&#xa;                                                    &lt;/tns2:value>&#xa;                                                &lt;/xsl:if>&#xa;                                            &lt;/xsl:when>&#xa;                                            &lt;xsl:otherwise>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/xsl:otherwise>&#xa;                                        &lt;/xsl:choose>&#xa;                                    &lt;/tns1:fundValue>&#xa;                                &lt;/tns1:fund>&#xa;                            &lt;/xsl:for-each>&#xa;                        &lt;/tns1:funds>&#xa;                    &lt;/tns:ilPolicyDetails>&#xa;                &lt;/xsl:when>&#xa;                &lt;xsl:when test=&quot;upper-case($Start/tns3:adminSystem)=$Unity&quot;>&#xa;                    &lt;tns:ilPolicyDetails>&#xa;                        &lt;tns1:policyValue>&#xa;                            &lt;tns1:netCashSurrenderValue>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;xsl:choose>&#xa;                                    &lt;xsl:when test=&quot;sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)=xsd:decimal(0) and string-length(xsd:string(sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)))>0&quot;>&#xa;                                        &lt;tns2:value>&#xa;                                            &lt;xsl:value-of select=&quot;xsd:decimal(0)&quot;/>&#xa;                                        &lt;/tns2:value>&#xa;                                    &lt;/xsl:when>&#xa;                                    &lt;xsl:when test=&quot;sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)>0.0 or sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&amp;lt;0.0&quot;>&#xa;                                        &lt;tns2:value>&#xa;                                            &lt;xsl:value-of select=&quot;sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&quot;/>&#xa;                                        &lt;/tns2:value>&#xa;                                    &lt;/xsl:when>&#xa;                                    &lt;xsl:otherwise>&#xa;                                        &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                    &lt;/xsl:otherwise>&#xa;                                &lt;/xsl:choose>&#xa;                            &lt;/tns1:netCashSurrenderValue>&#xa;                        &lt;/tns1:policyValue>&#xa;                        &lt;tns1:billing>&#xa;                            &lt;tns1:loanRepaymentAmount xsi:nil=&quot;true&quot;/>&#xa;                            &lt;tns1:EPUAPaymentLimit>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                            &lt;/tns1:EPUAPaymentLimit>&#xa;                            &lt;tns1:maxEPUAPriortoMEC>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                            &lt;/tns1:maxEPUAPriortoMEC>&#xa;                            &lt;xsl:for-each select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Policy/ns:OLifEExtension[1]/SuspenseAmts&quot;>&#xa;                                &lt;tns1:suspenseAmounts>&#xa;                                    &lt;tns1:suspenseAmount>&#xa;                                        &lt;tns2:type>&#xa;                                            &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                        &lt;/tns2:type>&#xa;                                        &lt;xsl:choose>&#xa;                                            &lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmt))=0&quot;>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/xsl:when>&#xa;                                            &lt;xsl:otherwise>&#xa;                                                &lt;xsl:if test=&quot;SuspenseAmt&quot;>&#xa;                                                    &lt;tns2:value>&#xa;                                                        &lt;xsl:value-of select=&quot;SuspenseAmt&quot;/>&#xa;                                                    &lt;/tns2:value>&#xa;                                                &lt;/xsl:if>&#xa;                                            &lt;/xsl:otherwise>&#xa;                                        &lt;/xsl:choose>&#xa;                                    &lt;/tns1:suspenseAmount>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmtDate))=0&quot;>&#xa;                                            &lt;tns1:suspenseDate xsi:nil=&quot;true&quot;/>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;xsl:if test=&quot;SuspenseAmtDate&quot;>&#xa;                                                &lt;tns1:suspenseDate>&#xa;                                                    &lt;xsl:value-of select=&quot;SuspenseAmtDate&quot;/>&#xa;                                                &lt;/tns1:suspenseDate>&#xa;                                            &lt;/xsl:if>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                &lt;/tns1:suspenseAmounts>&#xa;                            &lt;/xsl:for-each>&#xa;                            &lt;xsl:choose>&#xa;                                &lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:NumMonthsBilled))>0&quot;>&#xa;                                    &lt;xsl:if test=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:NumMonthsBilled&quot;>&#xa;                                        &lt;tns1:billLeadTime>&#xa;                                            &lt;xsl:value-of select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:NumMonthsBilled&quot;/>&#xa;                                        &lt;/tns1:billLeadTime>&#xa;                                    &lt;/xsl:if>&#xa;                                &lt;/xsl:when>&#xa;                                &lt;xsl:otherwise>&#xa;                                    &lt;tns1:billLeadTime xsi:nil=&quot;true&quot;/>&#xa;                                &lt;/xsl:otherwise>&#xa;                            &lt;/xsl:choose>&#xa;                            &lt;xsl:choose>&#xa;                                &lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:StatusChangeDate))=0&quot;>&#xa;                                    &lt;tns1:effectiveDate xsi:nil=&quot;true&quot;/>&#xa;                                &lt;/xsl:when>&#xa;                                &lt;xsl:otherwise>&#xa;                                    &lt;xsl:if test=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:StatusChangeDate&quot;>&#xa;                                        &lt;tns1:effectiveDate>&#xa;                                            &lt;xsl:value-of select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:StatusChangeDate&quot;/>&#xa;                                        &lt;/tns1:effectiveDate>&#xa;                                    &lt;/xsl:if>&#xa;                                &lt;/xsl:otherwise>&#xa;                            &lt;/xsl:choose>&#xa;                            &lt;xsl:choose>&#xa;                                &lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate))=0&quot;>&#xa;                                    &lt;tns1:billedToDate xsi:nil=&quot;true&quot;/>&#xa;                                &lt;/xsl:when>&#xa;                                &lt;xsl:otherwise>&#xa;                                    &lt;xsl:if test=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate&quot;>&#xa;                                        &lt;tns1:billedToDate>&#xa;                                            &lt;xsl:value-of select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate&quot;/>&#xa;                                        &lt;/tns1:billedToDate>&#xa;                                    &lt;/xsl:if>&#xa;                                &lt;/xsl:otherwise>&#xa;                            &lt;/xsl:choose>&#xa;                            &lt;tns1:loanRePaymentBilledAmount xsi:nil=&quot;true&quot;/>&#xa;                        &lt;/tns1:billing>&#xa;                        &lt;tns1:funds>&#xa;                            &lt;xsl:for-each select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount&quot;>&#xa;                                &lt;tns1:fund>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(ns:ProductFullName)=0&quot;>&#xa;                                            &lt;tns1:fundName xsi:nil=&quot;true&quot;/>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;xsl:if test=&quot;ns:ProductFullName&quot;>&#xa;                                                &lt;tns1:fundName>&#xa;                                                    &lt;xsl:value-of select=&quot;ns:ProductFullName&quot;/>&#xa;                                                &lt;/tns1:fundName>&#xa;                                            &lt;/xsl:if>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                    &lt;tns1:fundPercentage>&#xa;                                        &lt;tns2:type>&#xa;                                            &lt;xsl:value-of select=&quot;$Percentage&quot;/>&#xa;                                        &lt;/tns2:type>&#xa;                                        &lt;xsl:choose>&#xa;                                            &lt;xsl:when test=&quot;number(ns:AllocPercent) or ns:AllocPercent='0'&quot;>&#xa;                                                &lt;tns2:value>&#xa;                                                    &lt;xsl:value-of select=&quot;xsd:decimal(ns:AllocPercent)&quot;/>&#xa;                                                &lt;/tns2:value>&#xa;                                            &lt;/xsl:when>&#xa;                                            &lt;xsl:otherwise>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/xsl:otherwise>&#xa;                                        &lt;/xsl:choose>&#xa;                                    &lt;/tns1:fundPercentage>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(ns:CurrNumberUnits)=0&quot;>&#xa;                                            &lt;tns1:noOfUnits xsi:nil=&quot;true&quot;/>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;xsl:if test=&quot;ns:CurrNumberUnits&quot;>&#xa;                                                &lt;tns1:noOfUnits>&#xa;                                                    &lt;xsl:value-of select=&quot;ns:CurrNumberUnits&quot;/>&#xa;                                                &lt;/tns1:noOfUnits>&#xa;                                            &lt;/xsl:if>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(xsd:string(ns:UnitValue))>0&quot;>&#xa;                                            &lt;tns1:unitValue>&#xa;                                                &lt;tns2:type>&#xa;                                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                                &lt;/tns2:type>&#xa;                                                &lt;xsl:if test=&quot;ns:UnitValue&quot;>&#xa;                                                    &lt;tns2:value>&#xa;                                                        &lt;xsl:value-of select=&quot;ns:UnitValue&quot;/>&#xa;                                                    &lt;/tns2:value>&#xa;                                                &lt;/xsl:if>&#xa;                                            &lt;/tns1:unitValue>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;tns1:unitValue>&#xa;                                                &lt;tns2:type>&#xa;                                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                                &lt;/tns2:type>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/tns1:unitValue>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                    &lt;tns1:fundValue>&#xa;                                        &lt;tns2:type>&#xa;                                            &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                        &lt;/tns2:type>&#xa;                                        &lt;xsl:choose>&#xa;                                            &lt;xsl:when test=&quot;string-length(xsd:string(ns:TotValue))>0&quot;>&#xa;                                                &lt;xsl:if test=&quot;ns:TotValue&quot;>&#xa;                                                    &lt;tns2:value>&#xa;                                                        &lt;xsl:value-of select=&quot;ns:TotValue&quot;/>&#xa;                                                    &lt;/tns2:value>&#xa;                                                &lt;/xsl:if>&#xa;                                            &lt;/xsl:when>&#xa;                                            &lt;xsl:otherwise>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/xsl:otherwise>&#xa;                                        &lt;/xsl:choose>&#xa;                                    &lt;/tns1:fundValue>&#xa;                                &lt;/tns1:fund>&#xa;                            &lt;/xsl:for-each>&#xa;                        &lt;/tns1:funds>&#xa;                    &lt;/tns:ilPolicyDetails>&#xa;                &lt;/xsl:when>&#xa;                &lt;xsl:when test=&quot;upper-case($Start/tns3:adminSystem)=$Leverage&quot;>&#xa;                    &lt;tns:ilPolicyDetails>&#xa;                        &lt;tns1:policyValue>&#xa;                            &lt;tns1:netCashSurrenderValue>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;xsl:choose>&#xa;                                    &lt;xsl:when test=&quot;sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)=xsd:decimal(0) and string-length(xsd:string(sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)))>0&quot;>&#xa;                                        &lt;tns2:value>&#xa;                                            &lt;xsl:value-of select=&quot;xsd:decimal(0)&quot;/>&#xa;                                        &lt;/tns2:value>&#xa;                                    &lt;/xsl:when>&#xa;                                    &lt;xsl:when test=&quot;sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)>0.0 or sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&amp;lt;0.0&quot;>&#xa;                                        &lt;tns2:value>&#xa;                                            &lt;xsl:value-of select=&quot;sum($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&quot;/>&#xa;                                        &lt;/tns2:value>&#xa;                                    &lt;/xsl:when>&#xa;                                    &lt;xsl:otherwise>&#xa;                                        &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                    &lt;/xsl:otherwise>&#xa;                                &lt;/xsl:choose>&#xa;                            &lt;/tns1:netCashSurrenderValue>&#xa;                        &lt;/tns1:policyValue>&#xa;                        &lt;tns1:billing>&#xa;                            &lt;tns1:loanRepaymentAmount>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;xsl:choose>&#xa;                                    &lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt))=0&quot;>&#xa;                                        &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                    &lt;/xsl:when>&#xa;                                    &lt;xsl:otherwise>&#xa;                                        &lt;xsl:if test=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;>&#xa;                                            &lt;tns2:value>&#xa;                                                &lt;xsl:value-of select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;/>&#xa;                                            &lt;/tns2:value>&#xa;                                        &lt;/xsl:if>&#xa;                                    &lt;/xsl:otherwise>&#xa;                                &lt;/xsl:choose>&#xa;                            &lt;/tns1:loanRepaymentAmount>&#xa;                            &lt;tns1:EPUAPaymentLimit>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                            &lt;/tns1:EPUAPaymentLimit>&#xa;                            &lt;tns1:maxEPUAPriortoMEC>&#xa;                                &lt;tns2:type>&#xa;                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                &lt;/tns2:type>&#xa;                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                            &lt;/tns1:maxEPUAPriortoMEC>&#xa;                            &lt;xsl:for-each select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Policy/ns:OLifEExtension[1]/SuspenseAmts&quot;>&#xa;                                &lt;tns1:suspenseAmounts>&#xa;                                    &lt;tns1:suspenseAmount>&#xa;                                        &lt;tns2:type>&#xa;                                            &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                        &lt;/tns2:type>&#xa;                                        &lt;xsl:choose>&#xa;                                            &lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmt))=0&quot;>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/xsl:when>&#xa;                                            &lt;xsl:otherwise>&#xa;                                                &lt;xsl:if test=&quot;SuspenseAmt&quot;>&#xa;                                                    &lt;tns2:value>&#xa;                                                        &lt;xsl:value-of select=&quot;SuspenseAmt&quot;/>&#xa;                                                    &lt;/tns2:value>&#xa;                                                &lt;/xsl:if>&#xa;                                            &lt;/xsl:otherwise>&#xa;                                        &lt;/xsl:choose>&#xa;                                    &lt;/tns1:suspenseAmount>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmtDate))=0&quot;>&#xa;                                            &lt;tns1:suspenseDate xsi:nil=&quot;true&quot;/>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;xsl:if test=&quot;SuspenseAmtDate&quot;>&#xa;                                                &lt;tns1:suspenseDate>&#xa;                                                    &lt;xsl:value-of select=&quot;SuspenseAmtDate&quot;/>&#xa;                                                &lt;/tns1:suspenseDate>&#xa;                                            &lt;/xsl:if>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                &lt;/tns1:suspenseAmounts>&#xa;                            &lt;/xsl:for-each>&#xa;                            &lt;tns1:billLeadTime xsi:nil=&quot;true&quot;/>&#xa;                            &lt;tns1:effectiveDate xsi:nil=&quot;true&quot;/>&#xa;                            &lt;xsl:choose>&#xa;                                &lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate))=0&quot;>&#xa;                                    &lt;tns1:billedToDate xsi:nil=&quot;true&quot;/>&#xa;                                &lt;/xsl:when>&#xa;                                &lt;xsl:otherwise>&#xa;                                    &lt;xsl:if test=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate&quot;>&#xa;                                        &lt;tns1:billedToDate>&#xa;                                            &lt;xsl:value-of select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate&quot;/>&#xa;                                        &lt;/tns1:billedToDate>&#xa;                                    &lt;/xsl:if>&#xa;                                &lt;/xsl:otherwise>&#xa;                            &lt;/xsl:choose>&#xa;                            &lt;tns1:loanRePaymentBilledAmount>&#xa;                                &lt;xsl:choose>&#xa;                                    &lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt))>0&quot;>&#xa;                                        &lt;xsl:if test=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;>&#xa;                                            &lt;tns2:value>&#xa;                                                &lt;xsl:value-of select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;/>&#xa;                                            &lt;/tns2:value>&#xa;                                        &lt;/xsl:if>&#xa;                                    &lt;/xsl:when>&#xa;                                    &lt;xsl:otherwise>&#xa;                                        &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                    &lt;/xsl:otherwise>&#xa;                                &lt;/xsl:choose>&#xa;                            &lt;/tns1:loanRePaymentBilledAmount>&#xa;                        &lt;/tns1:billing>&#xa;                        &lt;tns1:funds>&#xa;                            &lt;xsl:for-each select=&quot;$GetLoadPolicyFinData/PolicyFinDataResponse/ns:PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount&quot;>&#xa;                                &lt;tns1:fund>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(ns:ProductFullName)=0&quot;>&#xa;                                            &lt;tns1:fundName xsi:nil=&quot;true&quot;/>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;xsl:if test=&quot;ns:ProductFullName&quot;>&#xa;                                                &lt;tns1:fundName>&#xa;                                                    &lt;xsl:value-of select=&quot;ns:ProductFullName&quot;/>&#xa;                                                &lt;/tns1:fundName>&#xa;                                            &lt;/xsl:if>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                    &lt;tns1:fundPercentage>&#xa;                                        &lt;tns2:type>&#xa;                                            &lt;xsl:value-of select=&quot;$Percentage&quot;/>&#xa;                                        &lt;/tns2:type>&#xa;                                        &lt;xsl:choose>&#xa;                                            &lt;xsl:when test=&quot;number(ns:AllocPercent) or ns:AllocPercent='0'&quot;>&#xa;                                                &lt;tns2:value>&#xa;                                                    &lt;xsl:value-of select=&quot;xsd:decimal(ns:AllocPercent)&quot;/>&#xa;                                                &lt;/tns2:value>&#xa;                                            &lt;/xsl:when>&#xa;                                            &lt;xsl:otherwise>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/xsl:otherwise>&#xa;                                        &lt;/xsl:choose>&#xa;                                    &lt;/tns1:fundPercentage>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(ns:CurrNumberUnits)=0&quot;>&#xa;                                            &lt;tns1:noOfUnits xsi:nil=&quot;true&quot;/>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;tns1:noOfUnits>&#xa;                                                &lt;xsl:value-of select=&quot;tib:string-round-fraction(xsd:double(ns:CurrNumberUnits),3)&quot;/>&#xa;                                            &lt;/tns1:noOfUnits>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                    &lt;xsl:choose>&#xa;                                        &lt;xsl:when test=&quot;string-length(xsd:string(ns:UnitValue))>0&quot;>&#xa;                                            &lt;tns1:unitValue>&#xa;                                                &lt;tns2:type>&#xa;                                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                                &lt;/tns2:type>&#xa;                                                &lt;xsl:if test=&quot;ns:UnitValue&quot;>&#xa;                                                    &lt;tns2:value>&#xa;                                                        &lt;xsl:value-of select=&quot;ns:UnitValue&quot;/>&#xa;                                                    &lt;/tns2:value>&#xa;                                                &lt;/xsl:if>&#xa;                                            &lt;/tns1:unitValue>&#xa;                                        &lt;/xsl:when>&#xa;                                        &lt;xsl:otherwise>&#xa;                                            &lt;tns1:unitValue>&#xa;                                                &lt;tns2:type>&#xa;                                                    &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                                &lt;/tns2:type>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/tns1:unitValue>&#xa;                                        &lt;/xsl:otherwise>&#xa;                                    &lt;/xsl:choose>&#xa;                                    &lt;tns1:fundValue>&#xa;                                        &lt;tns2:type>&#xa;                                            &lt;xsl:value-of select=&quot;$Currency&quot;/>&#xa;                                        &lt;/tns2:type>&#xa;                                        &lt;xsl:choose>&#xa;                                            &lt;xsl:when test=&quot;string-length(xsd:string(ns:TotValue))>0&quot;>&#xa;                                                &lt;xsl:if test=&quot;ns:TotValue&quot;>&#xa;                                                    &lt;tns2:value>&#xa;                                                        &lt;xsl:value-of select=&quot;ns:TotValue&quot;/>&#xa;                                                    &lt;/tns2:value>&#xa;                                                &lt;/xsl:if>&#xa;                                            &lt;/xsl:when>&#xa;                                            &lt;xsl:otherwise>&#xa;                                                &lt;tns2:value xsi:nil=&quot;true&quot;/>&#xa;                                            &lt;/xsl:otherwise>&#xa;                                        &lt;/xsl:choose>&#xa;                                    &lt;/tns1:fundValue>&#xa;                                &lt;/tns1:fund>&#xa;                            &lt;/xsl:for-each>&#xa;                        &lt;/tns1:funds>&#xa;                    &lt;/tns:ilPolicyDetails>&#xa;                &lt;/xsl:when>&#xa;                &lt;xsl:otherwise>&#xa;                    &lt;tns:ilPolicyDetails xsi:nil=&quot;true&quot;/>&#xa;                &lt;/xsl:otherwise>&#xa;            &lt;/xsl:choose>&#xa;        &lt;/tns:PolicyDetails>&#xa;    &lt;/xsl:template>&#xa;&lt;/xsl:stylesheet>"
+                    expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"
+                    inputVariable="MapFindata-input" name="MapFindata"
+                    outputVariable="MapFindata"
+                    tibex:xpdlId="89f52a53-b1d5-4554-b192-261d3533d1ab" xmlns:tibex="http://www.tibco.com/bpel/2007/extensions">
+                    <bpws:targets>
+                        <bpws:target linkName="LogFinDataToMapper"/>
+                    </bpws:targets>
+                    <bpws:sources>
+                        <bpws:source linkName="MapFindataToEnd"/>
+                    </bpws:sources>
+                    <tibex:inputBindings>
+                        <tibex:inputBinding
+                            expression="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xa;&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; xmlns:tns=&quot;http://www.example.org/PolicyDetails&quot; xmlns:tns1=&quot;http://www.example.org/LifePolicyDetails&quot; xmlns:tns2=&quot;http://www.example.org/TypeValue&quot; xmlns:ns=&quot;http://glic.com/ilservice/policyfin&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:tns3=&quot;http://www.example.com/namespaces/tns/1499242829144&quot; xmlns:tib=&quot;http://www.tibco.com/bw/xslt/custom-functions&quot; version=&quot;2.0&quot;>&lt;xsl:param name=&quot;GetLoadPolicyFinData.PolicyFinDataResponse&quot;/>&lt;xsl:param name=&quot;Currency&quot;/>&lt;xsl:param name=&quot;Percentage&quot;/>&lt;xsl:param name=&quot;Lcs&quot;/>&lt;xsl:param name=&quot;Leverage&quot;/>&lt;xsl:param name=&quot;Start&quot;/>&lt;xsl:param name=&quot;Unity&quot;/>&lt;xsl:template name=&quot;MapFindata-input&quot; match=&quot;/&quot;>&lt;tns:PolicyDetails>&lt;tns:lineofBusiness>&lt;xsl:value-of select=&quot;'IL'&quot;/>&lt;/tns:lineofBusiness>&lt;tns:status>&lt;tns:statusCode>&lt;xsl:value-of select=&quot;'0'&quot;/>&lt;/tns:statusCode>&lt;tns:statusMessage>&lt;xsl:value-of select=&quot;'Success'&quot;/>&lt;/tns:statusMessage>&lt;/tns:status>&lt;xsl:choose>&lt;xsl:when test=&quot;upper-case($Start/tns3:adminSystem)=$Lcs&quot;>&lt;tns:ilPolicyDetails>&lt;tns1:policyValue>&lt;tns1:netCashSurrenderValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)=xsd:decimal(0) and string-length(xsd:string(sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)))>0&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;xsd:decimal(0)&quot;/>&lt;/tns2:value>&lt;/xsl:when>&lt;xsl:when test=&quot;sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)>0.0 or sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&amp;lt;0.0&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&quot;/>&lt;/tns2:value>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:netCashSurrenderValue>&lt;/tns1:policyValue>&lt;tns1:billing>&lt;tns1:loanRepaymentAmount>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt))=0&quot;>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:loanRepaymentAmount>&lt;tns1:EPUAPaymentLimit>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxContractualAmt))=0&quot;>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxContractualAmt&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxContractualAmt&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:EPUAPaymentLimit>&lt;tns1:maxEPUAPriortoMEC>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxBeforeMECAmt))=0&quot;>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxBeforeMECAmt&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@UPUAMaxBeforeMECAmt&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:maxEPUAPriortoMEC>&lt;xsl:for-each select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Policy/ns:OLifEExtension[1]/SuspenseAmts&quot;>&lt;tns1:suspenseAmounts>&lt;tns1:suspenseAmount>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmt))=0&quot;>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;SuspenseAmt&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;SuspenseAmt&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:suspenseAmount>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmtDate))=0&quot;>&lt;tns1:suspenseDate xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;SuspenseAmtDate&quot;>&lt;tns1:suspenseDate>&lt;xsl:value-of select=&quot;SuspenseAmtDate&quot;/>&lt;/tns1:suspenseDate>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:suspenseAmounts>&lt;/xsl:for-each>&lt;tns1:billLeadTime xsi:nil=&quot;true&quot;/>&lt;tns1:effectiveDate xsi:nil=&quot;true&quot;/>&lt;tns1:billedToDate xsi:nil=&quot;true&quot;/>&lt;tns1:loanRePaymentBilledAmount>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/tns1:loanRePaymentBilledAmount>&lt;/tns1:billing>&lt;tns1:funds>&lt;xsl:for-each select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount&quot;>&lt;tns1:fund>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(ns:ProductFullName)=0&quot;>&lt;tns1:fundName xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;ns:ProductFullName&quot;>&lt;tns1:fundName>&lt;xsl:value-of select=&quot;ns:ProductFullName&quot;/>&lt;/tns1:fundName>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;tns1:fundPercentage>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Percentage&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;number(ns:AllocPercent) or ns:AllocPercent='0'&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;xsd:decimal(ns:AllocPercent)&quot;/>&lt;/tns2:value>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:fundPercentage>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(ns:CurrNumberUnits)=0&quot;>&lt;tns1:noOfUnits xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;ns:CurrNumberUnits&quot;>&lt;tns1:noOfUnits>&lt;xsl:value-of select=&quot;ns:CurrNumberUnits&quot;/>&lt;/tns1:noOfUnits>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(ns:UnitValue))>0&quot;>&lt;tns1:unitValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:if test=&quot;ns:UnitValue&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;ns:UnitValue&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/tns1:unitValue>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns1:unitValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/tns1:unitValue>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;tns1:fundValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(ns:TotValue))>0&quot;>&lt;xsl:if test=&quot;ns:TotValue&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;ns:TotValue&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:fundValue>&lt;/tns1:fund>&lt;/xsl:for-each>&lt;/tns1:funds>&lt;/tns:ilPolicyDetails>&lt;/xsl:when>&lt;xsl:when test=&quot;upper-case($Start/tns3:adminSystem)=$Unity&quot;>&lt;tns:ilPolicyDetails>&lt;tns1:policyValue>&lt;tns1:netCashSurrenderValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)=xsd:decimal(0) and string-length(xsd:string(sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)))>0&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;xsd:decimal(0)&quot;/>&lt;/tns2:value>&lt;/xsl:when>&lt;xsl:when test=&quot;sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)>0.0 or sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&amp;lt;0.0&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&quot;/>&lt;/tns2:value>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:netCashSurrenderValue>&lt;/tns1:policyValue>&lt;tns1:billing>&lt;tns1:loanRepaymentAmount xsi:nil=&quot;true&quot;/>&lt;tns1:EPUAPaymentLimit>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/tns1:EPUAPaymentLimit>&lt;tns1:maxEPUAPriortoMEC>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/tns1:maxEPUAPriortoMEC>&lt;xsl:for-each select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Policy/ns:OLifEExtension[1]/SuspenseAmts&quot;>&lt;tns1:suspenseAmounts>&lt;tns1:suspenseAmount>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmt))=0&quot;>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;SuspenseAmt&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;SuspenseAmt&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:suspenseAmount>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmtDate))=0&quot;>&lt;tns1:suspenseDate xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;SuspenseAmtDate&quot;>&lt;tns1:suspenseDate>&lt;xsl:value-of select=&quot;SuspenseAmtDate&quot;/>&lt;/tns1:suspenseDate>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:suspenseAmounts>&lt;/xsl:for-each>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:NumMonthsBilled))>0&quot;>&lt;xsl:if test=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:NumMonthsBilled&quot;>&lt;tns1:billLeadTime>&lt;xsl:value-of select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:NumMonthsBilled&quot;/>&lt;/tns1:billLeadTime>&lt;/xsl:if>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns1:billLeadTime xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:StatusChangeDate))=0&quot;>&lt;tns1:effectiveDate xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:StatusChangeDate&quot;>&lt;tns1:effectiveDate>&lt;xsl:value-of select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:StatusChangeDate&quot;/>&lt;/tns1:effectiveDate>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate))=0&quot;>&lt;tns1:billedToDate xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate&quot;>&lt;tns1:billedToDate>&lt;xsl:value-of select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate&quot;/>&lt;/tns1:billedToDate>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;tns1:loanRePaymentBilledAmount xsi:nil=&quot;true&quot;/>&lt;/tns1:billing>&lt;tns1:funds>&lt;xsl:for-each select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount&quot;>&lt;tns1:fund>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(ns:ProductFullName)=0&quot;>&lt;tns1:fundName xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;ns:ProductFullName&quot;>&lt;tns1:fundName>&lt;xsl:value-of select=&quot;ns:ProductFullName&quot;/>&lt;/tns1:fundName>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;tns1:fundPercentage>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Percentage&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;number(ns:AllocPercent) or ns:AllocPercent='0'&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;xsd:decimal(ns:AllocPercent)&quot;/>&lt;/tns2:value>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:fundPercentage>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(ns:CurrNumberUnits)=0&quot;>&lt;tns1:noOfUnits xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;ns:CurrNumberUnits&quot;>&lt;tns1:noOfUnits>&lt;xsl:value-of select=&quot;ns:CurrNumberUnits&quot;/>&lt;/tns1:noOfUnits>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(ns:UnitValue))>0&quot;>&lt;tns1:unitValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:if test=&quot;ns:UnitValue&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;ns:UnitValue&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/tns1:unitValue>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns1:unitValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/tns1:unitValue>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;tns1:fundValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(ns:TotValue))>0&quot;>&lt;xsl:if test=&quot;ns:TotValue&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;ns:TotValue&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:fundValue>&lt;/tns1:fund>&lt;/xsl:for-each>&lt;/tns1:funds>&lt;/tns:ilPolicyDetails>&lt;/xsl:when>&lt;xsl:when test=&quot;upper-case($Start/tns3:adminSystem)=$Leverage&quot;>&lt;tns:ilPolicyDetails>&lt;tns1:policyValue>&lt;tns1:netCashSurrenderValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)=xsd:decimal(0) and string-length(xsd:string(sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)))>0&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;xsd:decimal(0)&quot;/>&lt;/tns2:value>&lt;/xsl:when>&lt;xsl:when test=&quot;sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)>0.0 or sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&amp;lt;0.0&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;sum($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount/ns:TotValue)&quot;/>&lt;/tns2:value>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:netCashSurrenderValue>&lt;/tns1:policyValue>&lt;tns1:billing>&lt;tns1:loanRepaymentAmount>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt))=0&quot;>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:loanRepaymentAmount>&lt;tns1:EPUAPaymentLimit>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/tns1:EPUAPaymentLimit>&lt;tns1:maxEPUAPriortoMEC>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/tns1:maxEPUAPriortoMEC>&lt;xsl:for-each select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Policy/ns:OLifEExtension[1]/SuspenseAmts&quot;>&lt;tns1:suspenseAmounts>&lt;tns1:suspenseAmount>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmt))=0&quot;>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;SuspenseAmt&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;SuspenseAmt&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:suspenseAmount>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(SuspenseAmtDate))=0&quot;>&lt;tns1:suspenseDate xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;SuspenseAmtDate&quot;>&lt;tns1:suspenseDate>&lt;xsl:value-of select=&quot;SuspenseAmtDate&quot;/>&lt;/tns1:suspenseDate>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:suspenseAmounts>&lt;/xsl:for-each>&lt;tns1:billLeadTime xsi:nil=&quot;true&quot;/>&lt;tns1:effectiveDate xsi:nil=&quot;true&quot;/>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate))=0&quot;>&lt;tns1:billedToDate xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate&quot;>&lt;tns1:billedToDate>&lt;xsl:value-of select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:BillingDetail[1]/ns:BilledToDate&quot;/>&lt;/tns1:billedToDate>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;tns1:loanRePaymentBilledAmount>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string($GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt))>0&quot;>&lt;xsl:if test=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:FinancialStatement[1]/ns:BillingStatement/ns:OLifEExtension[1]/@LoanPayoffAmt&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:loanRePaymentBilledAmount>&lt;/tns1:billing>&lt;tns1:funds>&lt;xsl:for-each select=&quot;$GetLoadPolicyFinData.PolicyFinDataResponse/ns:TXLife/ns:TXLifeResponse[1]/ns:OLifE[1]/ns:Holding[1]/ns:Investment/ns:SubAccount&quot;>&lt;tns1:fund>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(ns:ProductFullName)=0&quot;>&lt;tns1:fundName xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;xsl:if test=&quot;ns:ProductFullName&quot;>&lt;tns1:fundName>&lt;xsl:value-of select=&quot;ns:ProductFullName&quot;/>&lt;/tns1:fundName>&lt;/xsl:if>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;tns1:fundPercentage>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Percentage&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;number(ns:AllocPercent) or ns:AllocPercent='0'&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;xsd:decimal(ns:AllocPercent)&quot;/>&lt;/tns2:value>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:fundPercentage>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(ns:CurrNumberUnits)=0&quot;>&lt;tns1:noOfUnits xsi:nil=&quot;true&quot;/>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns1:noOfUnits>&lt;xsl:value-of select=&quot;tib:string-round-fraction(xsd:double(ns:CurrNumberUnits),3)&quot;/>&lt;/tns1:noOfUnits>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(ns:UnitValue))>0&quot;>&lt;tns1:unitValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:if test=&quot;ns:UnitValue&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;ns:UnitValue&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/tns1:unitValue>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns1:unitValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/tns1:unitValue>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;tns1:fundValue>&lt;tns2:type>&lt;xsl:value-of select=&quot;$Currency&quot;/>&lt;/tns2:type>&lt;xsl:choose>&lt;xsl:when test=&quot;string-length(xsd:string(ns:TotValue))>0&quot;>&lt;xsl:if test=&quot;ns:TotValue&quot;>&lt;tns2:value>&lt;xsl:value-of select=&quot;ns:TotValue&quot;/>&lt;/tns2:value>&lt;/xsl:if>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns2:value xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns1:fundValue>&lt;/tns1:fund>&lt;/xsl:for-each>&lt;/tns1:funds>&lt;/tns:ilPolicyDetails>&lt;/xsl:when>&lt;xsl:otherwise>&lt;tns:ilPolicyDetails xsi:nil=&quot;true&quot;/>&lt;/xsl:otherwise>&lt;/xsl:choose>&lt;/tns:PolicyDetails>&lt;/xsl:template>&lt;/xsl:stylesheet>" expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xslt1.0"/>
+                    </tibex:inputBindings>
+                    <tibex:config>
+                        <bwext:BWActivity
+                            activityTypeID="bw.generalactivities.mapper"
+                            version="6.0.0.001"
+                            xmlns:PolicyDetails="http://www.example.org/PolicyDetails"
+                            xmlns:activityconfig="http://tns.tibco.com/bw/model/activityconfig"
+                            xmlns:bwext="http://tns.tibco.com/bw/model/core/bwext"
+                            xmlns:generalactivities="http://ns.tibco.com/bw/palette/generalactivities" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                            <activityConfig>
+                                <properties name="config" xsi:type="activityconfig:EMFProperty">
+                                    <type href="http://ns.tibco.com/bw/palette/generalactivities#//Mapper"/>
+                                    <value
+                                    inputQName="PolicyDetails:PolicyDetails" xsi:type="generalactivities:Mapper"/>
+                                </properties>
+                            </activityConfig>
+                        </bwext:BWActivity>
+                    </tibex:config>
+                </tibex:activityExtension>
+            </bpws:extensionActivity>
+        </bpws:flow>
+    </bpws:scope>
+</bpws:process>

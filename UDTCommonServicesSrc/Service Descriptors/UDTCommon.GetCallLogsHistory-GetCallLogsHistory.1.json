@@ -1,0 +1,208 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "Summary about the new REST service.",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/loghistory/policy/{policynumber}" : {
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "get-udt-api-v1-loghistory-policy",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "appname",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "policynumber",
+          "in" : "path",
+          "description" : "",
+          "type" : "string",
+          "required" : true
+        }, {
+          "name" : "requestid",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "username",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a logsHistoryResponse to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/logsHistoryResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "policyValue" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "logsHistoryResponse" : {
+      "type" : "object",
+      "required" : [ "status" ],
+      "properties" : {
+        "status" : {
+          "$ref" : "#/definitions/status"
+        },
+        "incident" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/incident",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "parties" : {
+      "type" : "object",
+      "properties" : {
+        "firstName" : {
+          "type" : "string"
+        },
+        "lastName" : {
+          "type" : "string"
+        },
+        "Name" : {
+          "type" : "string"
+        },
+        "Role" : {
+          "type" : "string"
+        },
+        "phoneNumber" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string",
+            "uniqueItems" : false
+          }
+        },
+        "emailAddress" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "policyDetails" : {
+      "type" : "object",
+      "properties" : {
+        "number" : {
+          "type" : "string"
+        },
+        "policyStatus" : {
+          "type" : "string"
+        },
+        "policyValue" : {
+          "$ref" : "#/definitions/policyValue"
+        },
+        "teamCode" : {
+          "type" : "string"
+        },
+        "lineofBusiness" : {
+          "type" : "string"
+        },
+        "SpecialHandlingIndicator" : {
+          "type" : "string"
+        },
+        "parties" : {
+          "$ref" : "#/definitions/parties"
+        },
+        "ServicingAgent" : {
+          "type" : "string"
+        },
+        "servicingAgency" : {
+          "type" : "string"
+        },
+        "agentCategory" : {
+          "type" : "string"
+        }
+      }
+    },
+    "incident" : {
+      "type" : "object",
+      "properties" : {
+        "incidentNumber" : {
+          "type" : "string"
+        },
+        "creationDate" : {
+          "type" : "string"
+        },
+        "completionDate" : {
+          "type" : "string"
+        },
+        "incidentStatus" : {
+          "type" : "string"
+        },
+        "callReason" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string",
+            "uniqueItems" : false
+          }
+        },
+        "note" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string",
+            "uniqueItems" : false
+          }
+        },
+        "disposition" : {
+          "type" : "string"
+        },
+        "contactMethod" : {
+          "type" : "string"
+        },
+        "surveyIndicator" : {
+          "type" : "string"
+        },
+        "csrName" : {
+          "type" : "string"
+        },
+        "policyDetails" : {
+          "$ref" : "#/definitions/policyDetails"
+        }
+      }
+    },
+    "status" : {
+      "type" : "object",
+      "required" : [ "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    }
+  }
+}

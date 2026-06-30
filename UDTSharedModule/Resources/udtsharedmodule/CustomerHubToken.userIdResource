@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jndi:namedResource xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jndi="http://xsd.tns.tibco.com/amf/models/sharedresource/jndi" xmlns:sp="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/securityprovider" xmlns:subject="http://xsd.tns.tibco.com/bw/sharedresource/trinity/models/identity/subject" xmi:id="_Zw9T0J8GEeu496epft_TMg" name="udtsharedmodule.CustomerHubToken" type="subject:SubjectConfiguration">
+  <jndi:configuration xsi:type="sp:IdentitySecurityProvider" xmi:id="_Zw9T0Z8GEeu496epft_TMg">
+    <configuration xsi:type="subject:SubjectConfiguration" xmi:id="_Zw9T0p8GEeu496epft_TMg" userpassword="#!RN3XAdb5rtNE5wQ4oeT4R7Khon66Bk+n5cy8o04ePawnZrYNTnwsS/5tXVXPZz0E">
+      <substitutionBindings xmi:id="_l8JeUJ8GEeu496epft_TMg" template="username" propName="/MDM/Authentication/UserName"/>
+    </configuration>
+  </jndi:configuration>
+</jndi:namedResource>

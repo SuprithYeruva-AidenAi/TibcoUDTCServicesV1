@@ -1,0 +1,272 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "PolicySearch",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/contracts/search" : {
+      "post" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "post-v1-contracts-searchpagesize",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "body",
+          "in" : "body",
+          "description" : "",
+          "schema" : {
+            "$ref" : "#/definitions/PolicyContractSearchRequest"
+          },
+          "required" : true
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a PolicyContractSearchResponse to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/PolicyContractSearchResponse"
+            },
+            "headers" : {
+              "Access-Control-Allow-Origin" : {
+                "description" : "",
+                "type" : "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "PolicyContractSearchRequest" : {
+      "type" : "object",
+      "required" : [ "searchFilters" ],
+      "properties" : {
+        "requestHeader" : {
+          "$ref" : "#/definitions/requestHeader"
+        },
+        "searchFilters" : {
+          "$ref" : "#/definitions/contractSearchFilters"
+        }
+      }
+    },
+    "policyList" : {
+      "type" : "object",
+      "required" : [ "lineofBusiness", "planType", "policyNumber", "teamCode", "billingNumber", "policyStatus", "caseNo", "sourcesystem" ],
+      "properties" : {
+        "policyNumber" : {
+          "type" : "string"
+        },
+        "planType" : {
+          "type" : "string"
+        },
+        "caseNo" : {
+          "type" : "string"
+        },
+        "policyStatus" : {
+          "type" : "string"
+        },
+        "teamCode" : {
+          "type" : "string"
+        },
+        "lineofBusiness" : {
+          "type" : "string"
+        },
+        "sourcesystem" : {
+          "type" : "string"
+        },
+        "billingNumber" : {
+          "type" : "string"
+        },
+        "parties" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/parties",
+            "uniqueItems" : false
+          }
+        },
+        "AgentInformation" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/AgentInformation",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "parties" : {
+      "type" : "object",
+      "required" : [ "party" ],
+      "properties" : {
+        "party" : {
+          "$ref" : "#/definitions/party"
+        }
+      }
+    },
+    "requestHeader" : {
+      "type" : "object",
+      "properties" : {
+        "appName" : {
+          "type" : "string"
+        },
+        "requestId" : {
+          "type" : "string"
+        },
+        "userName" : {
+          "type" : "string"
+        }
+      }
+    },
+    "AgentInformation" : {
+      "type" : "object",
+      "required" : [ "agentLastName", "role", "agentCode", "agentFirstName" ],
+      "properties" : {
+        "agentCode" : {
+          "type" : "string"
+        },
+        "agentFirstName" : {
+          "type" : "string"
+        },
+        "agentLastName" : {
+          "type" : "string"
+        },
+        "role" : {
+          "type" : "string"
+        },
+        "orgName" : {
+          "type" : "string"
+        },
+        "writingCodeActive" : {
+          "type" : "string"
+        },
+        "writingCodeTerminationDate" : {
+          "type" : "string",
+          "format" : "date"
+        }
+      }
+    },
+    "party" : {
+      "type" : "object",
+      "required" : [ "enterprisePartyId", "firstName", "lastName", "role", "orgName", "taxId", "dateOfBirth", "partyType" ],
+      "properties" : {
+        "enterprisePartyId" : {
+          "type" : "string"
+        },
+        "partyType" : {
+          "type" : "string"
+        },
+        "firstName" : {
+          "type" : "string"
+        },
+        "lastName" : {
+          "type" : "string"
+        },
+        "taxId" : {
+          "type" : "string"
+        },
+        "dateOfBirth" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "role" : {
+          "type" : "string"
+        },
+        "orgName" : {
+          "type" : "string"
+        }
+      }
+    },
+    "PolicyContractSearchResponse" : {
+      "type" : "object",
+      "required" : [ "status" ],
+      "properties" : {
+        "status" : {
+          "$ref" : "#/definitions/status"
+        },
+        "policyList" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/policyList",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "contractSearchFilters" : {
+      "type" : "object",
+      "properties" : {
+        "policyNumber" : {
+          "type" : "string"
+        },
+        "ownersTaxId" : {
+          "type" : "string"
+        },
+        "LOB" : {
+          "type" : "string"
+        },
+        "policyOwnerFirstName" : {
+          "type" : "string"
+        },
+        "policyOwnerLastName" : {
+          "type" : "string"
+        },
+        "companyName" : {
+          "type" : "string"
+        },
+        "caseNo" : {
+          "type" : "string"
+        },
+        "BillingNo" : {
+          "type" : "string"
+        },
+        "agentFirstName" : {
+          "type" : "string"
+        },
+        "agentLastName" : {
+          "type" : "string"
+        },
+        "agentCode" : {
+          "type" : "string"
+        },
+        "teamCode" : {
+          "type" : "string"
+        },
+        "agentTaxId" : {
+          "type" : "string"
+        },
+        "excludeInactivePolicy" : {
+          "type" : "boolean"
+        }
+      }
+    },
+    "status" : {
+      "type" : "object",
+      "required" : [ "statusMessage", "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    }
+  }
+}

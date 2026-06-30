@@ -1,0 +1,359 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "1.0",
+    "title" : "GetContractbyContractNumber",
+    "description" : "Summary about the new REST service."
+  },
+  "host" : "localhost:8080",
+  "basePath" : "/",
+  "schemes" : [ "http" ],
+  "paths" : {
+    "/udt/api/v1/contract/{contractNumber}" : {
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "get-v1-contracts",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "name" : "requestID",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "appName",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        }, {
+          "name" : "contractNumber",
+          "in" : "path",
+          "description" : "",
+          "type" : "string",
+          "required" : true
+        }, {
+          "name" : "userName",
+          "in" : "query",
+          "description" : "",
+          "type" : "string",
+          "required" : false
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "a GetContractbyContractNumber to be returned",
+            "schema" : {
+              "$ref" : "#/definitions/GetContractbyContractNumber"
+            },
+            "headers" : {
+              "Access-Control-Allow-Origin" : {
+                "description" : "",
+                "type" : "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "addresses" : {
+      "type" : "object",
+      "properties" : {
+        "addressLine1" : {
+          "type" : "string"
+        },
+        "addressLine2" : {
+          "type" : "string"
+        },
+        "addressLine3" : {
+          "type" : "string"
+        },
+        "addressLine4" : {
+          "type" : "string"
+        },
+        "addressLine5" : {
+          "type" : "string"
+        },
+        "addressType" : {
+          "type" : "string"
+        },
+        "city" : {
+          "type" : "string"
+        },
+        "country" : {
+          "type" : "string"
+        },
+        "postalCode" : {
+          "type" : "string"
+        },
+        "state" : {
+          "type" : "string"
+        },
+        "addressBlob" : {
+          "type" : "string"
+        },
+        "flipIndicator" : {
+          "type" : "string"
+        },
+        "clientLocationNumberDI" : {
+          "type" : "string"
+        }
+      }
+    },
+    "emailAddresses" : {
+      "type" : "object",
+      "properties" : {
+        "emailAddress" : {
+          "type" : "string"
+        },
+        "emailType" : {
+          "type" : "string"
+        }
+      }
+    },
+    "parties" : {
+      "type" : "object",
+      "properties" : {
+        "addresses" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/addresses",
+            "uniqueItems" : false
+          }
+        },
+        "birthDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "emailAddresses" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/emailAddresses",
+            "uniqueItems" : false
+          }
+        },
+        "enterprisePartyId" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "firstName" : {
+          "type" : "string"
+        },
+        "lastName" : {
+          "type" : "string"
+        },
+        "organizationName" : {
+          "type" : "string"
+        },
+        "partyType" : {
+          "type" : "string"
+        },
+        "phoneNumbers" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/phoneNumbers",
+            "uniqueItems" : false
+          }
+        },
+        "taxId" : {
+          "type" : "string"
+        },
+        "role" : {
+          "type" : "string"
+        },
+        "associationSubType" : {
+          "type" : "string"
+        },
+        "effectiveStartDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "age" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "issueAge" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "percentage" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "gender" : {
+          "type" : "string"
+        },
+        "clientReferenceNumberDI" : {
+          "type" : "string"
+        },
+        "currentAge" : {
+          "type" : "integer",
+          "format" : "int32"
+        }
+      }
+    },
+    "typeValuePair" : {
+      "type" : "object",
+      "properties" : {
+        "type" : {
+          "type" : "string"
+        },
+        "value" : {
+          "type" : "integer"
+        }
+      }
+    },
+    "contractDetails" : {
+      "type" : "object",
+      "required" : [ "lineofBusiness", "contractDate", "planType", "listBillNumber", "caseNumber", "sourceSystem", "policyNumber", "teamCode", "gomControlNumber", "policyStatus", "asOfDate", "productName" ],
+      "properties" : {
+        "caseNumber" : {
+          "type" : "string"
+        },
+        "lineofBusiness" : {
+          "type" : "string"
+        },
+        "contractDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "policyNumber" : {
+          "type" : "string"
+        },
+        "policyStatus" : {
+          "type" : "string"
+        },
+        "gomControlNumber" : {
+          "type" : "string"
+        },
+        "listBillNumber" : {
+          "type" : "string"
+        },
+        "planType" : {
+          "type" : "string"
+        },
+        "productName" : {
+          "type" : "string"
+        },
+        "sourceSystem" : {
+          "type" : "string"
+        },
+        "teamCode" : {
+          "type" : "string"
+        },
+        "asOfDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "agents" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/agents",
+            "uniqueItems" : false
+          }
+        },
+        "parties" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/parties",
+            "uniqueItems" : false
+          }
+        }
+      }
+    },
+    "GetContractbyContractNumber" : {
+      "type" : "object",
+      "required" : [ "policyDetails", "status" ],
+      "properties" : {
+        "status" : {
+          "$ref" : "#/definitions/status"
+        },
+        "policyDetails" : {
+          "$ref" : "#/definitions/contractDetails"
+        }
+      }
+    },
+    "phoneNumbers" : {
+      "type" : "object",
+      "properties" : {
+        "phoneNumber" : {
+          "type" : "string"
+        },
+        "phoneType" : {
+          "type" : "string"
+        }
+      }
+    },
+    "status" : {
+      "type" : "object",
+      "required" : [ "statusMessage", "statusCode" ],
+      "properties" : {
+        "statusCode" : {
+          "type" : "string"
+        },
+        "statusMessage" : {
+          "type" : "string"
+        }
+      }
+    },
+    "agents" : {
+      "type" : "object",
+      "properties" : {
+        "agentType" : {
+          "type" : "string"
+        },
+        "enterprisePartyId" : {
+          "type" : "string"
+        },
+        "firstName" : {
+          "type" : "string"
+        },
+        "lastName" : {
+          "type" : "string"
+        },
+        "organizationName" : {
+          "type" : "string"
+        },
+        "taxId" : {
+          "type" : "string"
+        },
+        "role" : {
+          "type" : "string"
+        },
+        "isAgentTransferAuthorized" : {
+          "type" : "boolean"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "agentCode" : {
+          "type" : "string"
+        },
+        "agentPercentageSplit" : {
+          "$ref" : "#/definitions/typeValuePair"
+        },
+        "vipIndicator" : {
+          "type" : "string"
+        },
+        "agencyCode" : {
+          "type" : "string"
+        },
+        "teamCode" : {
+          "type" : "string"
+        },
+        "writingCodeActive" : {
+          "type" : "string"
+        },
+        "writingCodeTerminationDate" : {
+          "type" : "string",
+          "format" : "date"
+        }
+      }
+    }
+  }
+}

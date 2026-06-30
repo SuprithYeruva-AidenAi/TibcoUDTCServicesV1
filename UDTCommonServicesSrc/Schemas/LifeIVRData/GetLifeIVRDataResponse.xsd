@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.example.org/GetLifeIVRDataResponse"
+	xmlns:tns="http://www.example.org/GetLifeIVRDataResponse"
+	elementFormDefault="qualified" xmlns:pref="http://www.example.org/TypeValue">
+
+	<import schemaLocation="../Common/TypeValue.xsd" namespace="http://www.example.org/TypeValue"></import>
+	<element name="LifeIVRDataResponse"
+		type="tns:LifeIVRDataResponseType">
+	</element>
+
+	<complexType name="LifeIVRDataResponseType">
+		<sequence>
+			<element name="status" type="tns:statusType"></element>
+			<element name="policyDetails"
+				type="tns:LifeIVRPolicyDetailsType" maxOccurs="1" minOccurs="0"
+				nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="statusType">
+		<sequence>
+			<element name="statusCode" type="string" nillable="true"></element>
+			<element name="statusMessage" type="string"
+				nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="LifeIVRPolicyDetailsType">
+		<sequence>
+			<element name="contractNumber" type="string"
+				nillable="true">
+			</element>
+			<element name="contractStatus" type="string"
+				nillable="true">
+			</element>
+			<element name="modelFrequency" type="string"
+				nillable="true">
+			</element>
+			<element name="paidToDate" type="date" nillable="true"></element>
+			<element name="policySurrenderValue" type="string"
+				nillable="true">
+			</element>
+			<element name="currentLoanAmount" type="pref:typeValuePair"
+				nillable="true">
+			</element>
+			<element name="specialHandlingIndicator" type="string"
+				nillable="true">
+			</element>
+			<element name="billingMode" type="string" nillable="true"></element>
+			<element name="freezeCode" type="string" nillable="true"></element>
+			<element name="totalCashValue" type="pref:typeValuePair"
+				maxOccurs="1" minOccurs="0" nillable="true">
+			</element>
+		</sequence>
+	</complexType>
+</schema>

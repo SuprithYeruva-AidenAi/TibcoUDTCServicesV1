@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:tibex="http://www.tibco.com/bpel/2007/extensions" xmlns:tns="http://www.example.com/namespaces/tns/1502344123497" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.example.com/namespaces/tns/1502344123497">
+  <xsd:element name="InputParameters">
+    <xsd:complexType>
+      <xsd:sequence>
+      	<xsd:element maxOccurs="1" minOccurs="1" name="id"
+      		type="xsd:string" />
+      	<xsd:element maxOccurs="1" minOccurs="0" name="request_id"
+      		type="xsd:string" />
+      	<xsd:element maxOccurs="1" minOccurs="0" name="app_name"
+      		type="xsd:string" />
+      	<xsd:element minOccurs="0" name="user_name" type="xsd:string" />
+      	<xsd:element name="logRequestId" type="xsd:string"></xsd:element>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+</xsd:schema>

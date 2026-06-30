@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+   <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+         <xs:element name="JSON">
+               <xs:complexType>
+                     <xs:sequence>
+                           <xs:element name="ContractNumber" type="xs:string"></xs:element>
+                           <xs:element name="PayorName" type="xs:string"></xs:element>
+                           <xs:element name="PayorSuffix" type="xs:string"></xs:element>
+                           <xs:element name="GroupStatus" type="xs:string"></xs:element>
+                           <xs:element name="GroupNumber" type="xs:string"></xs:element>
+                           <xs:element name="DraftAmount" type="xs:string"></xs:element>
+                           <xs:element name="AccountNumber" type="xs:string"></xs:element>
+                           <xs:element name="AccountType" type="xs:string"></xs:element>
+                           <xs:element name="BankRouting" type="xs:string"></xs:element>
+                           <xs:element name="BankTransit" type="xs:string"></xs:element>
+                           <xs:element name="DueDate" type="xs:string"></xs:element>
+                           <xs:element name="InstitutionName" type="xs:string"></xs:element>
+                     </xs:sequence>
+               </xs:complexType>
+         </xs:element>
+   </xs:schema>
+ 

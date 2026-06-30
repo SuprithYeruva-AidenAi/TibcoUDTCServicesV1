@@ -1,0 +1,330 @@
+<schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns="http://www.w3.org/2001/XMLSchema">
+  <element name="JSON">
+    <complexType>
+      <sequence>
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="ValuationDate" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="CoverageSequence" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="ProductCode" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="ProductName" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="ShortPlanName" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="PrimaryAnnuitant" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="PrimaryAnnuitantSuffix" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="TaxQualCode" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="TaxQualCodeDescription" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="CoverageStatusDescription" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="AccumulatedValue" type="double" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="CommutedValue" type="double" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="CurrentDeathBenefit" type="double" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="GMWBRiderOption" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="GMWBOption" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="EnhancedGMWBOption" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="GMWBRiderVersion" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="RiderType" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="RiderCount" type="integer" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="IssueDate" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="AssociationCode" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="AnniversaryYear" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="ContractStatus" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="CoverageStatus" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="PlanSequence" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="PrimaryAnnuitantTaxID" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="ProcessStatus" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="AssociatedTaxID" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="DIARiderActive" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="DIARiderElected" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="PolicySequence" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="TotalCoverages" type="integer" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="TotalCoverageValue" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="TotalPremiums" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="SettlementStatus" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="AnnuitantExternalAccessCode" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="IsFixedProduct" type="boolean" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="PayoutType" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="PayoutOption" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="AssociatedNameSequence" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="EarliestDIARiderTransferDate" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="DIARiderTransferQuoteDate" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="HasFixedRateOption" type="boolean" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="AssetReallocationStatus" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="DeathClaimIndicator" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="LivingBenefitOption" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="NextAnnuityPaymentDate" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="TotalFundUnits" type="double" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="ApplicationSignedDate" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="DCAExchangeStatus" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="FixedDCAExchangeStatus" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="MarketTimingStatus" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="CurrentInterestRate" type="double" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="GuaranteedInterestRate" type="double" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="GuaranteedEffectiveDate" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="CurrentEffectiveDate" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="LegalHoldStatus" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="NoteType" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="HasAnnuitantFullAccess" type="boolean" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="HasAnnuitantReadOnlyAccess" type="boolean" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="PinNumber" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="AnnuitantIssueAge" type="integer" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="CFTGEndorsementCode" type="string" />
+    	<element maxOccurs="1" minOccurs="0" nillable="true"
+    		name="HasCFTGEndorsement" type="boolean" />
+	  	       <element name="NIGOIndicator" type="string" maxOccurs="1"
+    		minOccurs="0" nillable="true">
+    	</element>
+    	<element name="GroupCaseNumber" type="string" maxOccurs="1"
+    		minOccurs="0" nillable="true">
+    	</element>
+  
+		<element name="BadAddressIndicator" type="string" maxOccurs="1"
+    		minOccurs="0" nillable="true">
+    	</element>
+    	<element name="DormantAddressIndicator" type="string"
+    		maxOccurs="1" minOccurs="0" nillable="true">
+    	</element>
+    	<element name="BrokerTransferAuthorization" type="string" maxOccurs="1" minOccurs="0" nillable="true"></element>
+		<element name="OptionalRiders" maxOccurs="unbounded" minOccurs="0">
+		  <complexType>
+            <sequence>
+			  		<element maxOccurs="1" minOccurs="0" nillable="true" name="Version" type="string"/>
+        <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderVersion" type="string"/>
+  		<element  nillable="true" name="Code" type="string" maxOccurs="1" minOccurs="0"></element>
+  		<element nillable="true" name="Name" type="string" maxOccurs="1" minOccurs="0"></element>
+  		<element maxOccurs="1" minOccurs="0" nillable="true" name="RiderStatus" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderPolicyNumber" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderCoverageSeq" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderPolicySeq" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="ValueDate" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="ContractValue" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="CurrentQuarterDate" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="GuaranteedWithdrawalBalance" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="GuaranteedWithdrawalBalanceQtr" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="GuaranteedWithdrawalAmount" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="GuaranteedWithdrawalAmountQtr" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="GuaranteedWithdrawalAmtLeft" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimeWithdrawalAmount" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimeWithdrawalAmountQtr" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimewithdrawalAmtLeft" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimeWdrlEligibilityAge" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimeWdrlEligibilityDate" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="NextStepUpOpportunity" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="NextBonusOpportunity" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="NextBonusOpportunityPct" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="OneTimeBonusOpp" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="OneTimeBonusOppPct" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="TwoHundPctCumulGuarDate" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="TwoHundredPercentLbl" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="TwoFiftyThreeHundCumulGuarDate" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="TwoFiftyThreeHundredPercentLbl" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="DeathBenefitAmount" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="DeathBenefitAmountLabel" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="ElectedInvestmentModel" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="IsGMWBRider" type="boolean"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="IsDIARider" type="boolean"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderFee" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderFeePercentage" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderFeeChargedAtDeath" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="RiderFeeChargedAtDeathPct" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="LastStepUpDate" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="LastStepUpDateEligible" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="LifetimeWithdrawalPercentage" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="GWBBaseForLWAGWA" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="GLWBRiderActivated" type="string"/>			
+			</sequence>
+		</complexType>
+		</element>
+        <element maxOccurs="unbounded" minOccurs="0" nillable="true"
+    		name="AdditionalCoverages" type="anySimpleType" />
+        <element name="Owners" maxOccurs="unbounded" minOccurs="0">
+          <complexType>
+            <sequence>
+					<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="Age" type="integer" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="BirthDate" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="EmailAddressCorporate" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="EmailAddressGuardian" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="EmailAddressPersonal" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="Id" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="IsOver59AndAHalf" type="boolean" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="Name" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="SexCodeIndicator" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="SexCodeType" type="integer" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="Suffix" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="TaxID" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="TimeCreated" type="integer" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="FormattedTaxID" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="DateCreated" type="string" />
+    				   			
+              <element name="Address">
+                <complexType>
+                  <sequence>
+              <element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="AddressType" type="integer" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="City" type="string" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="CountryCode" type="string" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="IsForeignAddress" type="boolean" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="IsMilitaryAddress" type="boolean" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="State" type="string" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="StreetAddress1" type="string" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="StreetAddress2" type="string" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="StreetAddress3" type="string" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="StreetAddress4" type="string" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="StreetAddress5" type="string" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="ZipCode" type="string" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="FirstName" type="string" />
+    							<element maxOccurs="1" minOccurs="0"
+    								nillable="true" name="LastName" type="string" />    </sequence>
+                </complexType>
+              </element>
+              <element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="CombinedPhoneNumber" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="AssociationSubType" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="Gender" type="string" />
+    				<element maxOccurs="1" minOccurs="0" nillable="true"
+    					name="EffectiveDate" type="string" />
+            </sequence>
+          </complexType>
+        </element>
+        <element name="Annuitants" maxOccurs="unbounded" minOccurs="0">
+		 <complexType>
+                  <sequence>
+				        <element maxOccurs="1" minOccurs="0" nillable="true" name="IsPrimary" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Age" type="integer"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="BirthDate" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="EmailAddressCorporate" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="EmailAddressGuardian" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="EmailAddressPersonal" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Id" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="IsOver59AndAHalf" type="boolean"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Name" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="SexCodeIndicator" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="SexCodeType" type="integer"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Suffix" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="TaxID" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="TimeCreated" type="integer"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="FormattedTaxID" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="DateCreated" type="string"/>
+      <element maxOccurs="unbounded" minOccurs="0" nillable="true" name="Address">
+        <complexType>
+          <sequence>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="AddressType" type="integer"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="City" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="CountryCode" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="IsForeignAddress" type="boolean"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="IsMilitaryAddress" type="boolean"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="State" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="StreetAddress1" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="StreetAddress2" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="StreetAddress3" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="StreetAddress4" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="StreetAddress5" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="ZipCode" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="FirstName" type="string"/>
+            <element maxOccurs="1" minOccurs="0" nillable="true" name="LastName" type="string"/>
+          </sequence>
+        </complexType>
+      </element>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="CombinedPhoneNumber" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="AssociationSubType" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="Gender" type="string"/>
+      <element maxOccurs="1" minOccurs="0" nillable="true" name="EffectiveDate" type="string"/>
+				  </sequence>
+		</complexType>
+		</element>
+        <element name="IsInPayout" nillable="true" maxOccurs="1" minOccurs="0" type="boolean">
+        </element>
+        <element type="int" name="ContractNumber" maxOccurs="1" minOccurs="0"/>
+        <element type="byte" name="ContractType" maxOccurs="1" minOccurs="0"/>
+      </sequence>
+    </complexType>
+  </element>
+</schema>
